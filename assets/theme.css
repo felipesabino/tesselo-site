@@ -38,7 +38,8 @@ h3 { font-size: 16px; }
 .ts-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
 .ts-brand:hover { text-decoration: none; }
 .ts-mark { width: 26px; height: 26px; flex: none; }
-.ts-product { color: var(--muted); font-weight: 500; padding-left: 10px; border-left: 1px solid var(--line); }
+.ts-product { color: var(--muted); font-weight: 500; padding-left: 10px; border-left: 1px solid var(--line); text-decoration: none; }
+a.ts-product:hover { color: var(--ink); }
 .ts-header nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; }
 .ts-header nav a { color: var(--ink); }
 
