@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Une boulangerie qui ferme : vendue ou en faillite ? Paris, les grandes villes et les campagnes · Tesselo</title>
+    <meta name="description" content="25 135 boulangeries ont fermé en France en huit ans. 34 % ont vendu leur fonds, 22 % sont passées par une procédure collective. À Paris, les procédures sont deux fois plus rares, et 72 % des fonds vendus ont encore une boulangerie à la même adresse, contre 51 % dans les communes rurales." />
+    <meta property="og:title" content="Une boulangerie qui ferme : vendue ou en faillite ? Paris, les grandes villes et les campagnes · Tesselo" />
+    <meta property="og:description" content="25 135 boulangeries ont fermé en France en huit ans. 34 % ont vendu leur fonds, 22 % sont passées par une procédure collective. À Paris, les procédures sont deux fois plus rares, et 72 % des fonds vendus ont encore une boulangerie à la même adresse, contre 51 % dans les communes rurales." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/closed-bakeries-sold-or-bankrupt/" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/closed-bakeries-sold-or-bankrupt/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 1 décembre 2026</p><h1>Une boulangerie qui ferme : vendue ou en faillite ? Paris, les grandes villes et les campagnes</h1><p class="lead">25 135 boulangeries ont fermé en France en huit ans. 34 % ont vendu leur fonds, 22 % sont passées par une procédure collective. À Paris, les procédures sont deux fois plus rares, et 72 % des fonds vendus ont encore une boulangerie à la même adresse, contre 51 % dans les communes rurales.</p></header>
+        <p>Quand vous étudiez une rue pour y ouvrir une boulangerie, la liste des boutiques fermées fait peur. Une boulangerie a fermé à cette adresse il y a deux ans : la rue serait-elle mauvaise ? Les annonces légales des entreprises permettent de nuancer. En France, une boulangerie qui ferme est plus souvent vendue qu’en faillite. Mais l’écart dépend beaucoup de l’endroit : il est très net à Paris, plus faible dans les villages, et il disparaît dans quelques grandes villes.</p>
+
+<h2>25 135 fermetures en huit ans</h2>
+<p>Le répertoire SIRENE de l’INSEE enregistre l’ouverture et la fermeture de chaque établissement. De novembre 2018 à novembre 2026, <strong>25 135 boulangeries</strong> y ont fermé en France, dont 1 010 à Paris. Au 1er novembre 2026, 42 774 étaient ouvertes.</p>
+
+<h2>Ce que disent les annonces légales</h2>
+<p>Les sociétés publient au BODACC (Bulletin officiel des annonces civiles et commerciales) leurs procédures collectives, les ventes de leur fonds de commerce et leurs radiations. Pour chaque fermeture, nous retenons l’annonce la plus grave publiée entre trois ans avant et un an après la date de fermeture : liquidation, puis redressement ou sauvegarde, puis vente, puis radiation. C’est la règle qu’applique la carte Pignon.</p>
+
+<p>Sur toute la France :</p>
+<ul>
+  <li><strong>34 % des boulangeries fermées ont vendu leur fonds.</strong> La société cède sa boulangerie à un repreneur, qui l’enregistre sous un nouveau numéro.</li>
+  <li><strong>22 % sont passées par une procédure collective</strong> : 21 % de liquidations, 1 % de redressements ou sauvegardes.</li>
+  <li><strong>17 % ont été radiées</strong> du registre sans procédure ni vente publiée.</li>
+  <li><strong>27 % n’ont aucune annonce.</strong> Ce sont souvent des artisans ou des entrepreneurs individuels, qui ne publient rien au BODACC. Leur motif reste inconnu : cela ne veut pas dire que tout allait bien.</li>
+</ul>
+
+<h2>Paris, les grandes villes, les campagnes</h2>
+
+<figure class="chart">
+  <p class="chart-title">Boulangeries fermées : fonds vendu ou procédure collective, selon le lieu</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Nantes", "Lyon", "Toulouse", "Marseille", "Bordeaux", "Lille", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "Fonds vendu", "values": [38, 47, 45, 33, 23, 28, 22, 28, 33, 35, 34]}, {"name": "Liquidation, redressement ou sauvegarde", "values": [10, 16, 16, 19, 20, 28, 24, 20, 24, 24, 23]}], "unit": "%"}</script>
+  <figcaption class="note">Part des boulangeries fermées de novembre 2018 à novembre 2026, selon l’annonce la plus grave de leur société. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent pas les dix grandes villes du tableau. De 88 fermetures (Nantes) à 9 783 (communes rurales). Sources : INSEE, répertoire SIRENE ; IGN, communes ; DILA, BODACC (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>À Paris, les procédures collectives sont deux fois plus rares qu’ailleurs :</strong> 10 % des fermetures, contre 23 % dans le reste de la France. 38 % des boulangeries fermées ont vendu leur fonds.</li>
+  <li><strong>Lyon et Nantes vendent encore plus :</strong> 45 % et 47 % de fonds vendus, pour 16 % de procédures.</li>
+  <li><strong>Dans les communes rurales et intermédiaires, l’écart se resserre :</strong> environ 34 % de ventes pour 23 % de procédures.</li>
+  <li><strong>À Bordeaux et à Lille, il disparaît :</strong> autant ou plus de procédures que de ventes (28 % et 28 % ; 24 % et 22 %). À Marseille, près d’une fermeture sur trois (31 %) est une simple radiation.</li>
+</ul>
+<p>Les chiffres d’une grande ville reposent sur 88 à 481 fermetures : un écart de quelques points n’y est pas significatif. Paris, avec 1 010 fermetures, et les classes de communes, avec plusieurs milliers, sont plus solides.</p>
+
+<h2>Après la vente, une boulangerie à la même adresse ?</h2>
+<p>Nous avons cherché, pour chaque fermeture, une boulangerie ouverte aujourd’hui à la même adresse et enregistrée après celle qui a fermé.</p>
+
+<figure class="chart">
+  <p class="chart-title">Fonds vendus suivis d’une boulangerie encore ouverte à la même adresse</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Nantes", "Lyon", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "Part des fonds vendus", "values": [72, 71, 69, 66, 62, 58, 51]}], "unit": "%"}</script>
+  <figcaption class="note">Une boulangerie ouverte au 1er novembre 2026, enregistrée après celle qui a fermé, au même numéro, dans la même rue et la même commune. C’est un minimum : une adresse écrite autrement dans le registre n’est pas reconnue, et le cas est plus fréquent hors des villes. Source : INSEE, répertoire SIRENE (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>À Paris, <strong>72 % des fonds vendus</strong> ont aujourd’hui une boulangerie à la même adresse. Dans les communes rurales, c’est le cas pour la moitié (51 %). Plus la commune est dense, plus le local d’une boulangerie fermée trouve un autre boulanger. Même après une liquidation, c’est le cas pour 42 % des adresses à Paris, et 25 % dans les communes rurales. Ce qu’un fonds de boulangerie vaut à Paris est dans notre article sur le <a href="../../blog/prix-fonds-de-commerce-paris/">prix des fonds de commerce</a>.</p>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>Une vente n’est pas toujours une bonne nouvelle.</strong> Certains vendent sous la contrainte, avant d’en arriver à une procédure.</li>
+  <li><strong>Une liquidation n’efface pas la boutique.</strong> Le fonds peut être repris pendant la procédure.</li>
+  <li><strong>Le registre apprend les fermetures tard,</strong> et une boulangerie fermée sans formalité n’est pas comptée.</li>
+  <li><strong>Une adresse mal écrite cache une reprise.</strong> Les parts « même adresse » sont des minimums, sans doute plus bas que la réalité à la campagne.</li>
+  <li><strong>À Paris, 42 % des fermetures n’ont aucune annonce,</strong> contre 26 % ailleurs : la comparaison porte sur les fermetures dont on connaît le motif, et une partie des fermetures parisiennes reste inexpliquée.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>Une fermeture dans le registre n’est donc pas toujours un échec : c’est souvent un changement de propriétaire, surtout dans les grandes villes. Avant de juger une rue sur ses boutiques fermées, regardez pourquoi elles ont fermé, et ce qui a ouvert après.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, choisissez « Boulangerie » et cliquez sur un quartier : le panneau montre combien de boulangeries ont fermé à proximité depuis huit ans, et pour quel motif, à côté de leur taux de survie à trois ans.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.55 · bc689df</small>
+      </div>
+    </footer>
+  </body>
+</html>
