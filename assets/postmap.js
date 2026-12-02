@@ -1,9 +1,10 @@
-// Maps in blog posts. Fills every <figure class="postmap" data-src="…json" data-label="…"> with a map of Paris and a legend,
+// Maps in blog posts. Fills every <figure class="postmap" data-src="…json" data-label="…"> with a map and a legend,
 // placed before the figure's own <figcaption> (source and licence, written in the post). Needs maplibre-gl.
 // Data (apps/site/tools/street-rules-map-data.mjs):
 //   { "type": "lines" | "points" | "areas", "outline": true (areas as thin as a street: also draws their outline),
+//     "bounds": [[west, south], [east, north]] (the area shown: a city, a région, France; Paris when left out),
 //     "categories": [{ "fr": "…", "en": "…", "color": "accent" | "indep" | "gold" | "#rrggbb", "dash": true, "wide": true, "hollow": true }],
-//     "features": [{ "c": 0, "g": [[lon, lat], …] or [lon, lat] or [ring], "t": "name", "d": ["détail", "detail"] }] }
+//     "features": [{ "c": 0, "g": [[lon, lat], …] or [lon, lat] or [ring, hole…] or [[ring, hole…], …] (several parts), "t": "name", "d": ["détail", "detail"] }] }
 // "color" is a CSS variable of style.css, or a hex colour when a map needs more than three (checked for colour-blind readers). Hovering or clicking a feature shows its name (or its category) and detail.
 (() => {
   const fr = document.documentElement.lang !== 'en';
@@ -35,7 +36,8 @@
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    map.fitBounds([[2.2242, 48.8156], [2.4699, 48.9022]], { padding: 12, animate: false });
+    const PARIS = [[2.2242, 48.8156], [2.4699, 48.9022]];
+    map.fitBounds(PARIS, { padding: 12, animate: false });
     if (fig.dataset.label) map.getCanvas().setAttribute('aria-label', fig.dataset.label);
 
     const loaded = new Promise((done) => map.on('load', done));
@@ -43,6 +45,7 @@
       .then((r) => r.json())
       .then(async (data) => {
         const lines = data.type === 'lines', areas = data.type === 'areas';
+        if (data.bounds) map.fitBounds(data.bounds, { padding: 12, animate: false });
         const hex = (c) => (c.color[0] === '#' ? c.color : `var(--${c.color})`);
         const css = getComputedStyle(fig);
         legend.innerHTML = data.categories
@@ -57,7 +60,7 @@
               type: 'FeatureCollection',
               features: data.features
                 .filter((f) => f.c === i)
-                .map((f) => ({ type: 'Feature', properties: { t: f.t ?? '', d: f.d?.[fr ? 0 : 1] ?? '' }, geometry: { type: lines ? 'LineString' : areas ? 'Polygon' : 'Point', coordinates: f.g } })),
+                .map((f) => ({ type: 'Feature', properties: { t: f.t ?? '', d: f.d?.[fr ? 0 : 1] ?? '' }, geometry: { type: lines ? 'LineString' : areas ? (Array.isArray(f.g[0][0][0]) ? 'MultiPolygon' : 'Polygon') : 'Point', coordinates: f.g } })),
             },
           });
           const grow = (a, b) => ['interpolate', ['linear'], ['zoom'], 10, a, 15, b];

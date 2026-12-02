@@ -81,17 +81,17 @@
   </style>
   <section class="hero">
     <p class="eyebrow">Données publiques · France</p>
-    <h1>Nous utilisons <em>55 sources de données publiques</em></h1>
-    <p class="lead">52 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
+    <h1>Nous utilisons <em>57 sources de données publiques</em></h1>
+    <p class="lead">54 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
   </section>
   <section aria-label="Territoire">
     <div class="filters">
       <div class="chips" role="group" aria-label="Territoire"><span class="group-label">Territoire</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">55</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">48</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">57</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">50</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
       <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="region">Par région</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
       <label>Produit<select id="f-product"><option value="">Toutes</option><option value="pignon">Pignon</option><option value="search">Recherche</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">55</span> sources affichées</p>
+    <p class="count-line" aria-live="polite"><span id="shown">57</span> sources affichées</p>
     <p class="note" id="none" hidden>Aucune source ne correspond à ces filtres.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="address" data-products="search">
@@ -122,6 +122,10 @@
         <a class="src" href="#insee-tourism-capacity" aria-haspopup="dialog"><span class="src-name">Capacité d’hébergement touristique (INSEE)</span>
         <span class="src-by">INSEE</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
+<li data-level="country" data-resolution="list" data-products="">
+        <a class="src" href="#insee-cj" aria-haspopup="dialog"><span class="src-name">Catégories juridiques des entreprises</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Liste de référence</span></span></a></li>
 <li data-level="country" data-resolution="point" data-products="pignon">
         <a class="src" href="#osm-places" aria-haspopup="dialog"><span class="src-name">Commerces et lieux sur OpenStreetMap</span>
         <span class="src-by">Contributeurs OpenStreetMap</span>
@@ -177,6 +181,10 @@
 <li data-level="country" data-resolution="point" data-products="search pignon">
         <a class="src" href="#sirene" aria-haspopup="dialog"><span class="src-name">Établissements et commerces (SIRENE)</span>
         <span class="src-by">INSEE (répertoire SIRENE)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Lieu précis</span></span></a></li>
+<li data-level="country" data-resolution="point" data-products="">
+        <a class="src" href="#sncf-stations" aria-haspopup="dialog"><span class="src-name">Fréquentation des gares SNCF</span>
+        <span class="src-by">SNCF Gares &amp; Connexions</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Lieu précis</span></span></a></li>
 <li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#museum-attendance" aria-haspopup="dialog"><span class="src-name">Fréquentation des Musées de France</span>
@@ -404,6 +412,18 @@
         <h3>Mises à jour</h3><p>Période des données : Au 1er janvier 2026<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : pas encore chargée</p>
         <h3>Territoire et précision</h3><p>France entière · Par commune</p>
       </article>
+<article class="panel-src" id="panel-insee-cj" data-id="insee-cj" hidden>
+        <p class="eyebrow">officielle</p>
+        <h2 id="title-insee-cj" tabindex="-1">Catégories juridiques des entreprises</h2>
+        <p>La forme juridique de chaque entreprise en toutes lettres : SAS, SARL, association…, à trois niveaux de détail.</p>
+        <h3>Ce qu’elle contient</h3><p>code, niveau, libellé</p>
+        <p class="small muted">Tables de données : <code>legal_forms</code></p>
+        <h3>À savoir</h3><p>Libellés en français seulement.</p>
+        <h3>Producteur</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/2028129" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Nomenclature du 1er septembre 2022<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Liste de référence</p>
+      </article>
 <article class="panel-src" id="panel-osm-places" data-id="osm-places" hidden>
         <p class="eyebrow">collaborative</p>
         <h2 id="title-osm-places" tabindex="-1">Commerces et lieux sur OpenStreetMap</h2>
@@ -570,6 +590,18 @@
         <h3>Producteur</h3><p>INSEE (répertoire SIRENE) · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (répertoire SIRENE)</span></p>
         <h3>Mises à jour</h3><p>Période des données : Répertoire au 1er du mois<br/>Vérifiée chaque mois<br/>Notre dernière copie : 23 novembre 2026</p>
+        <h3>Territoire et précision</h3><p>France entière · Lieu précis</p>
+      </article>
+<article class="panel-src" id="panel-sncf-stations" data-id="sncf-stations" hidden>
+        <p class="eyebrow">officielle</p>
+        <h2 id="title-sncf-stations" tabindex="-1">Fréquentation des gares SNCF</h2>
+        <p>Le nombre de voyageurs de chaque gare SNCF sur une année, et celui des personnes qui la traversent sans prendre le train.</p>
+        <h3>Ce qu’elle contient</h3><p>nom de la gare, code postal, catégorie (nationale, régionale, locale), voyageurs, voyageurs et visiteurs</p>
+        <p class="small muted">Tables de données : <code>station_passengers</code></p>
+        <h3>À savoir</h3><p>Pas de position dans le fichier : la gare est reliée par son code UIC ou son code postal. Sous licence ODbL : ce qui en est tiré reste sous ODbL.</p>
+        <h3>Producteur</h3><p>SNCF Gares &amp; Connexions · <a href="https://ressources.data.sncf.com/explore/dataset/frequentation-gares/" rel="noopener">ressources.data.sncf.com ↗</a></p>
+        <h3>Licence</h3><p><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0 : réutilisation libre en citant la source ; une base de données qui en dérive reste sous ODbL.</a><br/><span class="small muted">Crédit : SNCF Gares &amp; Connexions</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Comptages annuels (2025 dans le fichier de novembre 2026)<br/>Vérifiée chaque mois<br/>Notre dernière copie : pas encore chargée</p>
         <h3>Territoire et précision</h3><p>France entière · Lieu précis</p>
       </article>
 <article class="panel-src" id="panel-museum-attendance" data-id="museum-attendance" hidden>
@@ -1038,7 +1070,7 @@
       <div class="wrap">
         <span>Tesselo · données publiques officielles</span>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.55 · bc689df</small>
+        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.71 · ee37beb</small>
       </div>
     </footer>
   </body>

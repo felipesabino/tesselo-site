@@ -66,6 +66,12 @@
       .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
       .pm-popup span { color: var(--muted); }
 
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
       /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
       .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
       .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
@@ -250,7 +256,7 @@
     <footer class="ts-footer">
       <div class="wrap">
         <span>Tesselo · official public data</span>
-        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.55 · bc689df</small>
+        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.71 · ee37beb</small>
       </div>
     </footer>
   </body>

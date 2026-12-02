@@ -81,17 +81,17 @@
   </style>
   <section class="hero">
     <p class="eyebrow">Public data · France</p>
-    <h1>We use <em>55 public data sources</em></h1>
-    <p class="lead">52 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
+    <h1>We use <em>57 public data sources</em></h1>
+    <p class="lead">54 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
   </section>
   <section aria-label="Area">
     <div class="filters">
       <div class="chips" role="group" aria-label="Area"><span class="group-label">Area</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">55</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">48</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">57</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">50</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
       <label>Detail<select id="f-resolution"><option value="">All</option><option value="country">National figures</option><option value="region">Per region</option><option value="commune">Per commune</option><option value="iris">Per neighbourhood (about 2,000 residents)</option><option value="grid">200 m squares</option><option value="parcel">Per land parcel</option><option value="address">At the address</option><option value="point">Exact place</option><option value="street">Per street segment</option><option value="record">Per record (company, notice, contract)</option><option value="list">Reference list</option></select></label>
       <label>Product<select id="f-product"><option value="">All</option><option value="pignon">Pignon</option><option value="search">Search</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">55</span> sources shown</p>
+    <p class="count-line" aria-live="polite"><span id="shown">57</span> sources shown</p>
     <p class="note" id="none" hidden>No source matches these filters.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="list" data-products="">
@@ -194,6 +194,10 @@
         <a class="src" href="#insee-jobs" aria-haspopup="dialog"><span class="src-name">Jobs by place of work</span>
         <span class="src-by">INSEE (census)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per commune</span></span></a></li>
+<li data-level="country" data-resolution="list" data-products="">
+        <a class="src" href="#insee-cj" aria-haspopup="dialog"><span class="src-name">Legal categories of companies</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Reference list</span></span></a></li>
 <li data-level="country" data-resolution="list" data-products="search">
         <a class="src" href="#insee-naf" aria-haspopup="dialog"><span class="src-name">List of activities (NAF rev. 2)</span>
         <span class="src-by">INSEE</span>
@@ -230,6 +234,10 @@
         <a class="src" href="#bdtopo" aria-haspopup="dialog"><span class="src-name">Parks, cemeteries, water, railways: where no shop can stand (BD TOPO)</span>
         <span class="src-by">IGN</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per land parcel</span></span></a></li>
+<li data-level="country" data-resolution="point" data-products="">
+        <a class="src" href="#sncf-stations" aria-haspopup="dialog"><span class="src-name">Passengers per SNCF station</span>
+        <span class="src-by">SNCF Gares &amp; Connexions</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Exact place</span></span></a></li>
 <li data-level="commune" data-resolution="point" data-products="pignon">
         <a class="src" href="#paris-terraces" aria-haspopup="dialog"><span class="src-name">Permitted terraces and displays in Paris</span>
         <span class="src-by">City of Paris</span>
@@ -620,6 +628,18 @@
         <h3>Updates</h3><p>Data period: Censuses 2012–2023<br/>Checked every 6 months<br/>Our last copy: 24 November 2026</p>
         <h3>Area and detail</h3><p>All of France · Per commune</p>
       </article>
+<article class="panel-src" id="panel-insee-cj" data-id="insee-cj" hidden>
+        <p class="eyebrow">official</p>
+        <h2 id="title-insee-cj" tabindex="-1">Legal categories of companies</h2>
+        <p>Each company’s legal form in words: SAS, SARL, association…, at three levels of detail.</p>
+        <h3>What it holds</h3><p>code, level, label</p>
+        <p class="small muted">Data tables: <code>legal_forms</code></p>
+        <h3>Good to know</h3><p>Labels in French only.</p>
+        <h3>Publisher</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/2028129" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE</span></p>
+        <h3>Updates</h3><p>Data period: Nomenclature of 1 September 2022<br/>Checked every 6 months<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Reference list</p>
+      </article>
 <article class="panel-src" id="panel-insee-naf" data-id="insee-naf" hidden>
         <p class="eyebrow">official</p>
         <h2 id="title-insee-naf" tabindex="-1">List of activities (NAF rev. 2)</h2>
@@ -727,6 +747,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: IGN</span></p>
         <h3>Updates</h3><p>Data period: Edition of 15 September 2026<br/>Checked every 3 months<br/>Our last copy: not loaded yet</p>
         <h3>Area and detail</h3><p>All of France · Per land parcel</p>
+      </article>
+<article class="panel-src" id="panel-sncf-stations" data-id="sncf-stations" hidden>
+        <p class="eyebrow">official</p>
+        <h2 id="title-sncf-stations" tabindex="-1">Passengers per SNCF station</h2>
+        <p>The number of passengers at each SNCF station over a year, and the number of people who pass through without taking a train.</p>
+        <h3>What it holds</h3><p>station name, postcode, category (national, regional, local), passengers, passengers and visitors</p>
+        <p class="small muted">Data tables: <code>station_passengers</code></p>
+        <h3>Good to know</h3><p>No position in the file: a station is linked by its UIC code or postcode. Under the ODbL: what is built from it stays under the ODbL.</p>
+        <h3>Publisher</h3><p>SNCF Gares &amp; Connexions · <a href="https://ressources.data.sncf.com/explore/dataset/frequentation-gares/" rel="noopener">ressources.data.sncf.com ↗</a></p>
+        <h3>Licence</h3><p><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0: free reuse crediting the source; a database derived from it stays under ODbL.</a><br/><span class="small muted">Credit: SNCF Gares &amp; Connexions</span></p>
+        <h3>Updates</h3><p>Data period: Yearly counts (2025 in the November 2026 file)<br/>Checked every month<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Exact place</p>
       </article>
 <article class="panel-src" id="panel-paris-terraces" data-id="paris-terraces" hidden>
         <p class="eyebrow">official</p>
@@ -1038,7 +1070,7 @@
       <div class="wrap">
         <span>Tesselo · official public data</span>
         <p><a href="../blog/">The blog</a></p>
-        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.55 · bc689df</small>
+        <small class="version-note" style="opacity:.55;font-size:11px">v0.2.71 · ee37beb</small>
       </div>
     </footer>
   </body>
