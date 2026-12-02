@@ -84,3 +84,29 @@ a.ts-product:hover { color: var(--ink); }
 .info { position: relative; display: inline-block; margin-left: 6px; }
 .info-btn { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 11px; cursor: pointer; color: var(--muted); }
 .info-pop { position: absolute; left: 0; top: 24px; width: 260px; background: var(--ink); color: #fff; font-size: 13px; padding: 8px 10px; border-radius: 6px; z-index: 2; }
+
+/* A section the visitor's access does not include (Withheld.tsx). */
+.ts-withheld { background: var(--bg); border: 1px dashed var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.ts-withheld h3 { margin: 0 0 4px; }
+.ts-withheld p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.ts-withheld p:last-child { margin-bottom: 0; }
+
+/* Charts (YearBars): data in the accent, text in ink tokens, a recessive grid (dataviz rules). */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.year-bars { position: relative; margin: 8px 0 12px; max-width: 640px; }
+.year-bars svg { display: block; overflow: visible; }
+.yb-bar { fill: var(--accent); }
+.yb-on .yb-bar { fill: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.yb-missing { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; }
+.yb-grid, .yb-axis { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.yb-tick-label, .yb-label { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.yb-label { fill: var(--ink); font-weight: 600; }
+.year-bars rect[tabindex]:focus { outline: none; }
+.year-bars rect[tabindex]:focus-visible { outline: 2px solid var(--ink); }
+.yb-tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--ink); color: var(--surface); padding: 3px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+.yb-tip b { font-weight: 600; margin-right: 4px; }
+.yb-hollow { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.yb-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.yb-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); vertical-align: -1px; }
+.yb-key.hollow { background: var(--surface); border: 1.5px dashed var(--accent); }
+.yb-partial .yb-bar { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
