@@ -7,6 +7,18 @@
   const fr = document.documentElement.lang !== 'en';
   const t_ = (f, e) => (fr ? f : e);
   const locale = fr ? 'fr-FR' : 'en-GB';
+  // No WebGL (an old device, a browser setting): one line in place of the map, not an empty box.
+  const newMap = (box, opts) => {
+    try {
+      return new maplibregl.Map(opts);
+    } catch {
+      box.classList.add('map-off');
+      box.textContent = fr
+        ? 'La carte ne peut pas s’afficher : votre navigateur a désactivé WebGL. Les chiffres du texte restent valables.'
+        : 'The map cannot be shown: your browser has WebGL turned off. The figures in the text still hold.';
+      return null;
+    }
+  };
   const mercX = (lon) => (lon + 180) / 360;
   const mercY = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
 
@@ -49,7 +61,7 @@
     const slider = fig.querySelector('input');
     const svg = fig.querySelector('.tl-chart svg');
     const [cIn, cOut] = fig.querySelectorAll('.tl-legend b');
-    const map = new maplibregl.Map({
+    const map = newMap(fig.querySelector('.tl-map'), {
       container: fig.querySelector('.tl-base'),
       style: 'https://tiles.openfreemap.org/styles/positron',
       center: [2.3488, 48.8589],
@@ -66,6 +78,10 @@
           }
         : {},
     });
+    if (!map) {
+      fig.querySelectorAll('.tl-panel, .tl-chart').forEach((e) => e.remove()); // no controls without a map
+      continue;
+    }
     map.touchZoomRotate.disableRotation(); // the dot layer assumes north up, no tilt
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.fitBounds([[2.2242, 48.8156], [2.4699, 48.9022]], { padding: 12, animate: false });

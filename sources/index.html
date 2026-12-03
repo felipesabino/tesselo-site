@@ -16,7 +16,7 @@
       .hero .lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; }
       section h2 { margin: 48px 0 16px; }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-      .product { border-top: 4px solid var(--product); display: flex; flex-direction: column; }
+      .product { display: flex; flex-direction: column; }
       .product p { color: var(--muted); margin: 6px 0 0; flex: 1; }
       .product .ts-actions { justify-content: space-between; align-items: center; }
       :root { --accent: #c03f1c; --product: #c03f1c; }
@@ -32,6 +32,7 @@
       details.faq { margin-bottom: 8px; } details.faq summary { cursor: pointer; font-weight: 600; }
       .closing { margin: 56px 0 24px; }
       .back { font-size: 13px; }
+      main p, main li { max-width: 70ch; } /* a readable measure */
     </style>
   </head>
   <body>
@@ -84,17 +85,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>Nous utilisons <em>60 sources de données publiques</em></h1>
-    <p class="lead">57 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
+    <h1>Nous utilisons <em>68 sources de données publiques</em></h1>
+    <p class="lead">65 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
   </section>
   <section aria-label="Territoire">
     <div class="filters">
       <div class="chips" role="group" aria-label="Territoire"><span class="group-label">Territoire</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">60</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">53</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
       <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="region">Par région</option><option value="departement">Par département</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
       <label>Produit<select id="f-product"><option value="">Toutes</option><option value="pignon">Pignon</option><option value="search">Recherche</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">60</span> sources affichées</p>
+    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources affichées</p>
     <p class="note" id="none" hidden>Aucune source ne correspond à ces filtres.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="address" data-products="search">
@@ -121,6 +122,10 @@
         <a class="src" href="#libraries" aria-haspopup="dialog"><span class="src-name">Bibliothèques publiques</span>
         <span class="src-by">Ministère de la Culture, Service du livre et de la lecture</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Lieu précis</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#ademe-bilan-ges" aria-haspopup="dialog"><span class="src-name">Bilans d’émissions de gaz à effet de serre (Bilans GES)</span>
+        <span class="src-by">ADEME</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
 <li data-level="country" data-resolution="commune" data-products="search">
         <a class="src" href="#insee-tourism-capacity" aria-haspopup="dialog"><span class="src-name">Capacité d’hébergement touristique (INSEE)</span>
         <span class="src-by">INSEE</span>
@@ -145,6 +150,10 @@
         <a class="src" href="#alimconfiance" aria-haspopup="dialog"><span class="src-name">Contrôles d’hygiène des commerces alimentaires (Alim’confiance)</span>
         <span class="src-by">Ministère de l’Agriculture (DGAL)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Lieu précis</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#siret2idcc" aria-haspopup="dialog"><span class="src-name">Conventions collectives déclarées par établissement</span>
+        <span class="src-by">DARES (Ministère du Travail), d’après la DSN</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
 <li data-level="country" data-resolution="address" data-products="search">
         <a class="src" href="#rnic" aria-haspopup="dialog"><span class="src-name">Copropriétés (RNIC)</span>
         <span class="src-by">ANAH (Registre national des copropriétés)</span>
@@ -177,6 +186,10 @@
         <a class="src" href="#insee-esane" aria-haspopup="dialog"><span class="src-name">Entreprises et chiffre d’affaires par activité (Ésane)</span>
         <span class="src-by">INSEE (Ésane)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Chiffres nationaux</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#ademe-rge" aria-haspopup="dialog"><span class="src-name">Entreprises RGE (Reconnu garant de l’environnement)</span>
+        <span class="src-by">ADEME</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
 <li data-level="country" data-resolution="point" data-products="search pignon">
         <a class="src" href="#insee-bpe" aria-haspopup="dialog"><span class="src-name">Équipements et services (BPE)</span>
         <span class="src-by">INSEE (Base permanente des équipements)</span>
@@ -212,6 +225,14 @@
 <li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#sirene-history" aria-haspopup="dialog"><span class="src-name">Historique des entreprises et établissements (SIRENE)</span>
         <span class="src-by">INSEE, répertoire SIRENE</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#gleif-lei" aria-haspopup="dialog"><span class="src-name">Identifiants LEI et sociétés mères déclarées</span>
+        <span class="src-by">GLEIF (Global Legal Entity Identifier Foundation)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#egapro" aria-haspopup="dialog"><span class="src-name">Index de l’égalité professionnelle femmes-hommes (Egapro)</span>
+        <span class="src-by">Ministère du Travail</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
 <li data-level="commune" data-resolution="point" data-products="pignon">
         <a class="src" href="#apur-bdcom" aria-haspopup="dialog"><span class="src-name">Inventaire des commerces de Paris (BDCOM)</span>
@@ -261,6 +282,14 @@
         <a class="src" href="#insee-births" aria-haspopup="dialog"><span class="src-name">Naissances par commune</span>
         <span class="src-by">INSEE (état civil)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#dgfip-vat" aria-haspopup="dialog"><span class="src-name">Numéros de TVA intracommunautaire actifs</span>
+        <span class="src-by">DGFiP (Direction générale des Finances publiques)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
+<li data-level="country" data-resolution="record" data-products="search">
+        <a class="src" href="#qualiopi" aria-haspopup="dialog"><span class="src-name">Organismes de formation certifiés Qualiopi</span>
+        <span class="src-by">Ministère du Travail (DGEFP)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
 <li data-level="country" data-resolution="parcel" data-products="search">
         <a class="src" href="#cadastre-parcels" aria-haspopup="dialog"><span class="src-name">Parcelles cadastrales</span>
         <span class="src-by">DGFiP (plan cadastral), mis en forme par Etalab</span>
@@ -325,6 +354,10 @@
         <a class="src" href="#paris-terraces" aria-haspopup="dialog"><span class="src-name">Terrasses et étalages autorisés à Paris</span>
         <span class="src-by">Ville de Paris</span>
         <span class="src-tags"><span class="ts-tag">Ville : Paris</span><span class="ts-tag">Lieu précis</span></span></a></li>
+<li data-level="country" data-resolution="list" data-products="search">
+        <a class="src" href="#kali-idcc" aria-haspopup="dialog"><span class="src-name">Titres des conventions collectives (KALI)</span>
+        <span class="src-by">DILA (base KALI, Légifrance)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Liste de référence</span></span></a></li>
 <li data-level="country" data-resolution="commune" data-products="pignon">
         <a class="src" href="#insee-commuting" aria-haspopup="dialog"><span class="src-name">Trajets domicile–travail</span>
         <span class="src-by">INSEE (recensement)</span>
@@ -415,6 +448,18 @@
         <h3>Mises à jour</h3><p>Période des données : Activité 2023<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : pas encore chargée</p>
         <h3>Territoire et précision</h3><p>France entière · Lieu précis</p>
       </article>
+<article class="panel-src" id="panel-ademe-bilan-ges" data-id="ademe-bilan-ges" hidden>
+        <h2 id="title-ademe-bilan-ges" tabindex="-1">Bilans d’émissions de gaz à effet de serre (Bilans GES)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les émissions que les organisations publient dans leur bilan carbone réglementaire.</p>
+        <h3>Ce qu’elle contient</h3><p>année, émissions directes (scope 1), liées à l’énergie (scope 2), autres indirectes (scope 3, si déclarées), entités consolidées, lien vers le rapport</p>
+        <p class="small muted">Tables de données : <code>ghg_reports</code></p>
+        <h3>À savoir</h3><p>La personne chargée du suivi, ses coordonnées et les textes libres ne sont jamais gardés.</p>
+        <h3>Producteur</h3><p>ADEME · <a href="https://data.ademe.fr/datasets/bilan-ges" rel="noopener">data.ademe.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : ADEME</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Bilans publiés sur la plateforme de l’ADEME<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
+      </article>
 <article class="panel-src" id="panel-insee-tourism-capacity" data-id="insee-tourism-capacity" hidden>
         <h2 id="title-insee-tourism-capacity" tabindex="-1">Capacité d’hébergement touristique (INSEE)</h2>
         <p class="kind"><span class="ts-tag">officielle</span></p>
@@ -486,6 +531,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère de l’Agriculture (DGAL)</span></p>
         <h3>Mises à jour</h3><p>Période des données : Contrôles des 12 derniers mois<br/>Vérifiée chaque semaine<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · Lieu précis</p>
+      </article>
+<article class="panel-src" id="panel-siret2idcc" data-id="siret2idcc" hidden>
+        <h2 id="title-siret2idcc" tabindex="-1">Conventions collectives déclarées par établissement</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>La ou les conventions collectives que chaque établissement employeur déclare chaque mois.</p>
+        <h3>Ce qu’elle contient</h3><p>établissement (SIRET), code IDCC de la convention, « sans convention collective » quand c’est déclaré, mois</p>
+        <p class="small muted">Tables de données : <code>site_agreements</code></p>
+        <h3>À savoir</h3><p>Uniquement ce qui est déclaré : aucune convention n’est devinée à partir de l’activité. Environ 15 % des établissements employeurs n’ont rien déclaré.</p>
+        <h3>Producteur</h3><p>DARES (Ministère du Travail), d’après la DSN · <a href="https://www.data.gouv.fr/datasets/liste-des-conventions-collectives-par-entreprise-siret" rel="noopener">www.data.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : DARES (Ministère du Travail), d’après la DSN</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Le mois du fichier (septembre 2026 dans celui de novembre)<br/>Vérifiée chaque mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
       </article>
 <article class="panel-src" id="panel-rnic" data-id="rnic" hidden>
         <h2 id="title-rnic" tabindex="-1">Copropriétés (RNIC)</h2>
@@ -582,6 +639,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (Ésane)</span></p>
         <h3>Mises à jour</h3><p>Période des données : Année 2023<br/>Vérifiée chaque année<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · Chiffres nationaux</p>
+      </article>
+<article class="panel-src" id="panel-ademe-rge" data-id="ademe-rge" hidden>
+        <h2 id="title-ademe-rge" tabindex="-1">Entreprises RGE (Reconnu garant de l’environnement)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les entreprises qualifiées RGE pour des travaux de rénovation énergétique, domaine par domaine.</p>
+        <h3>Ce qu’elle contient</h3><p>établissement (SIRET), qualification, domaine, organisme, dates de validité, travaux pour les particuliers</p>
+        <p class="small muted">Tables de données : <code>rge_qualifications</code></p>
+        <h3>À savoir</h3><p>Personnes morales uniquement. Ni nom, ni adresse, ni téléphone, ni e-mail ne sont lus.</p>
+        <h3>Producteur</h3><p>ADEME · <a href="https://data.ademe.fr/datasets/liste-des-entreprises-rge-2" rel="noopener">data.ademe.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : ADEME</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Qualifications valides au jour de la lecture<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
       </article>
 <article class="panel-src" id="panel-insee-bpe" data-id="insee-bpe" hidden>
         <h2 id="title-insee-bpe" tabindex="-1">Équipements et services (BPE)</h2>
@@ -689,6 +758,30 @@
         <h3>Producteur</h3><p>INSEE, répertoire SIRENE · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE, répertoire SIRENE</span></p>
         <h3>Mises à jour</h3><p>Période des données : Toutes les périodes depuis la création du répertoire<br/>Vérifiée chaque mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
+      </article>
+<article class="panel-src" id="panel-gleif-lei" data-id="gleif-lei" hidden>
+        <h2 id="title-gleif-lei" tabindex="-1">Identifiants LEI et sociétés mères déclarées</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>L’identifiant international LEI des entités françaises, et la société qui les consolide quand elles l’ont déclarée.</p>
+        <h3>Ce qu’elle contient</h3><p>code LEI, statut (actif, expiré…), dates d’enregistrement et de renouvellement, société mère directe ou tête de groupe</p>
+        <p class="small muted">Tables de données : <code>company_leis</code>, <code>lei_parents</code></p>
+        <h3>À savoir</h3><p>Seules les entités qui ont demandé un LEI y figurent. Les entrepreneurs individuels ne sont pas gardés. Aucun nom n’est repris : la société est nommée d’après SIRENE.</p>
+        <h3>Producteur</h3><p>GLEIF (Global Legal Entity Identifier Foundation) · <a href="https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy" rel="noopener">www.gleif.org ↗</a></p>
+        <h3>Licence</h3><p><a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0 1.0 : domaine public, réutilisation libre sans condition ; nous citons GLEIF.</a><br/><span class="small muted">Crédit : GLEIF (Global Legal Entity Identifier Foundation)</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Copie de référence du jour<br/>Vérifiée chaque mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
+      </article>
+<article class="panel-src" id="panel-egapro" data-id="egapro" hidden>
+        <h2 id="title-egapro" tabindex="-1">Index de l’égalité professionnelle femmes-hommes (Egapro)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>La note sur 100 que chaque entreprise d’au moins 50 salariés déclare chaque année.</p>
+        <h3>Ce qu’elle contient</h3><p>note ou « non calculable », année, tranche d’effectifs, entreprises d’une UES</p>
+        <p class="small muted">Tables de données : <code>equality_indexes</code></p>
+        <h3>À savoir</h3><p>Aucun nom n’est repris : l’entreprise est nommée d’après SIRENE.</p>
+        <h3>Producteur</h3><p>Ministère du Travail · <a href="https://egapro.travail.gouv.fr/" rel="noopener">egapro.travail.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère du Travail</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Index déclarés depuis 2018<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
         <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
       </article>
 <article class="panel-src" id="panel-apur-bdcom" data-id="apur-bdcom" hidden>
@@ -834,6 +927,30 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (état civil)</span></p>
         <h3>Mises à jour</h3><p>Période des données : Naissances 2008–2025<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · Par commune</p>
+      </article>
+<article class="panel-src" id="panel-dgfip-vat" data-id="dgfip-vat" hidden>
+        <h2 id="title-dgfip-vat" tabindex="-1">Numéros de TVA intracommunautaire actifs</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les numéros de TVA intracommunautaire en vigueur des sociétés françaises.</p>
+        <h3>Ce qu’elle contient</h3><p>numéro de TVA, date depuis laquelle il est en vigueur</p>
+        <p class="small muted">Tables de données : <code>vat_numbers</code></p>
+        <h3>À savoir</h3><p>Personnes morales uniquement : les numéros des entrepreneurs individuels ne sont pas gardés. Une société absente du fichier peut ne pas avoir de numéro actif (franchise en base, cessation).</p>
+        <h3>Producteur</h3><p>DGFiP (Direction générale des Finances publiques) · <a href="https://data.economie.gouv.fr/explore/dataset/numeros-de-tva-intracommunautaires-francais/" rel="noopener">data.economie.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : DGFiP (Direction générale des Finances publiques)</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Numéros actifs au jour de l’export (publié chaque jour ouvré)<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
+      </article>
+<article class="panel-src" id="panel-qualiopi" data-id="qualiopi" hidden>
+        <h2 id="title-qualiopi" tabindex="-1">Organismes de formation certifiés Qualiopi</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les organismes de formation déclarés et leur certification Qualiopi.</p>
+        <h3>Ce qu’elle contient</h3><p>numéro de déclaration, certification par type (formation, bilan de compétences, VAE, apprentissage), dernier bilan déclaré</p>
+        <p class="small muted">Tables de données : <code>training_bodies</code></p>
+        <h3>À savoir</h3><p>Personnes morales uniquement : les formateurs indépendants ne sont pas gardés. Le fichier ne donne pas de date de fin de certificat.</p>
+        <h3>Producteur</h3><p>Ministère du Travail (DGEFP) · <a href="https://www.data.gouv.fr/datasets/liste-publique-des-organismes-de-formation-l-6351-7-1-du-code-du-travail" rel="noopener">www.data.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère du Travail (DGEFP)</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Liste du jour<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
       </article>
 <article class="panel-src" id="panel-cadastre-parcels" data-id="cadastre-parcels" hidden>
         <h2 id="title-cadastre-parcels" tabindex="-1">Parcelles cadastrales</h2>
@@ -1027,6 +1144,18 @@
         <h3>Mises à jour</h3><p>Période des données : Autorisations en cours<br/>Vérifiée chaque mois<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>Ville : Paris · Lieu précis</p>
       </article>
+<article class="panel-src" id="panel-kali-idcc" data-id="kali-idcc" hidden>
+        <h2 id="title-kali-idcc" tabindex="-1">Titres des conventions collectives (KALI)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Le titre de chaque convention collective et son lien vers Légifrance, par code IDCC.</p>
+        <h3>Ce qu’elle contient</h3><p>code IDCC, titre, nature, état, lien Légifrance</p>
+        <p class="small muted">Tables de données : <code>collective_agreements</code></p>
+        <h3>À savoir</h3><p>Liste de 2023 : certains codes plus récents n’y ont pas de titre et sont montrés par leur numéro.</p>
+        <h3>Producteur</h3><p>DILA (base KALI, Légifrance) · <a href="https://www.data.gouv.fr/datasets/liste-des-conventions-collectives-et-de-leur-code-idcc" rel="noopener">www.data.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : DILA (base KALI, Légifrance)</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Liste du 6 mars 2023<br/>Vérifiée chaque année<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Liste de référence</p>
+      </article>
 <article class="panel-src" id="panel-insee-commuting" data-id="insee-commuting" hidden>
         <h2 id="title-insee-commuting" tabindex="-1">Trajets domicile–travail</h2>
         <p class="kind"><span class="ts-tag">officielle</span></p>
@@ -1122,7 +1251,7 @@
         <span>Tesselo · données publiques officielles</span>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.89 · 8f9f863</small>
+        <small class="version-note">v0.2.97 · 9f3cfe1</small>
       </div>
     </footer>
   </body>

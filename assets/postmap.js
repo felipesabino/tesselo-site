@@ -8,6 +8,18 @@
 // "color" is a CSS variable of style.css, or a hex colour when a map needs more than three (checked for colour-blind readers). Hovering or clicking a feature shows its name (or its category) and detail.
 (() => {
   const fr = document.documentElement.lang !== 'en';
+  // No WebGL (an old device, a browser setting): one line in place of the map, not an empty box.
+  const newMap = (box, opts) => {
+    try {
+      return new maplibregl.Map(opts);
+    } catch {
+      box.classList.add('map-off');
+      box.textContent = fr
+        ? 'La carte ne peut pas s’afficher : votre navigateur a désactivé WebGL. Les chiffres du texte restent valables.'
+        : 'The map cannot be shown: your browser has WebGL turned off. The figures in the text still hold.';
+      return null;
+    }
+  };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
   for (const fig of document.querySelectorAll('figure.postmap')) {
@@ -17,7 +29,7 @@
     legend.className = 'pm-legend';
     fig.querySelector('figcaption').before(box, legend);
 
-    const map = new maplibregl.Map({
+    const map = newMap(box, {
       container: box,
       style: 'https://tiles.openfreemap.org/styles/positron',
       center: [2.3488, 48.8589],
@@ -34,6 +46,10 @@
           }
         : {},
     });
+    if (!map) {
+      legend.remove();
+      continue;
+    }
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     const PARIS = [[2.2242, 48.8156], [2.4699, 48.9022]];

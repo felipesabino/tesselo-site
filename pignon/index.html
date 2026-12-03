@@ -16,7 +16,7 @@
       .hero .lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; }
       section h2 { margin: 48px 0 16px; }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-      .product { border-top: 4px solid var(--product); display: flex; flex-direction: column; }
+      .product { display: flex; flex-direction: column; }
       .product p { color: var(--muted); margin: 6px 0 0; flex: 1; }
       .product .ts-actions { justify-content: space-between; align-items: center; }
       :root { --accent: #c03f1c; --product: #c03f1c; }
@@ -32,6 +32,7 @@
       details.faq { margin-bottom: 8px; } details.faq summary { cursor: pointer; font-weight: 600; }
       .closing { margin: 56px 0 24px; }
       .back { font-size: 13px; }
+      main p, main li { max-width: 70ch; } /* a readable measure */
     </style>
   </head>
   <body>
@@ -91,7 +92,7 @@
         <span>Tesselo · données publiques officielles</span>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.89 · 8f9f863</small>
+        <small class="version-note">v0.2.97 · 9f3cfe1</small>
       </div>
     </footer>
   </body>

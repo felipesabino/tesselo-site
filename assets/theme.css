@@ -24,7 +24,9 @@
 body { margin: 0; font: 15px/1.5 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
+::placeholder { color: var(--muted); opacity: 1; }
 h1 { font-size: 34px; letter-spacing: -0.02em; }
 h2 { font-size: 20px; letter-spacing: -0.01em; }
 h3 { font-size: 16px; }
@@ -41,7 +43,13 @@ h3 { font-size: 16px; }
 .ts-product { color: var(--muted); font-weight: 500; padding-left: 10px; border-left: 1px solid var(--line); text-decoration: none; }
 a.ts-product:hover { color: var(--ink); }
 .ts-header nav { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; }
-.ts-header nav a { color: var(--ink); }
+.ts-header nav a { color: var(--ink); white-space: nowrap; }
+/* Phones: the product's name, the account link and the language switch fit in one row (critique F4). */
+@media (max-width: 480px) {
+  .ts-header .wrap { gap: 10px; }
+  .ts-header nav { gap: 10px; }
+  .ts-header .flag { display: none; }
+}
 
 /* Footer: sources, links, version. */
 .ts-footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 32px; font-size: 13px; color: var(--muted); }
@@ -86,10 +94,14 @@ a.ts-product:hover { color: var(--ink); }
 .info-pop { position: absolute; left: 0; top: 24px; width: 260px; background: var(--ink); color: #fff; font-size: 13px; padding: 8px 10px; border-radius: 6px; z-index: 2; }
 
 /* A section the visitor's access does not include (Withheld.tsx). */
-.ts-withheld { background: var(--bg); border: 1px dashed var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.ts-withheld { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; max-width: 560px; }
 .ts-withheld h3 { margin: 0 0 4px; }
 .ts-withheld p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 .ts-withheld p:last-child { margin-bottom: 0; }
+.ts-withheld-how { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ts-withheld-how span { font-size: 13px; }
+.ts-withheld-wide { display: flex; justify-content: center; width: 100%; padding: 10px 12px; font-size: 14px; }
+.ts-withheld-line { margin: 0; font-size: 14px; }
 
 /* Charts (YearBars): data in the accent, text in ink tokens, a recessive grid (dataviz rules). */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

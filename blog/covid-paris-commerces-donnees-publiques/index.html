@@ -16,6 +16,9 @@
       :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
       .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
       .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
       .post .lead { font-size: 18px; color: var(--muted); }
       .post .note { font-size: 13px; color: var(--muted); }
       .post-head { margin-bottom: 32px; }
@@ -55,6 +58,7 @@
       /* Maps (assets/postmap.js) */
       .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
       .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
       .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
       .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
       .pm-legend li { margin: 0; }
@@ -274,7 +278,7 @@
       <div class="wrap">
         <span>Tesselo · données publiques officielles</span>
         <p><a href="../../mentions-legales/">Mentions légales</a></p>
-        <small class="version-note">v0.2.89 · 8f9f863</small>
+        <small class="version-note">v0.2.97 · 9f3cfe1</small>
       </div>
     </footer>
   </body>
