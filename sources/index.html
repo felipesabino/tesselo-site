@@ -85,17 +85,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>Nous utilisons <em>68 sources de données publiques</em></h1>
-    <p class="lead">65 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
+    <h1>Nous utilisons <em>67 sources de données publiques</em></h1>
+    <p class="lead">64 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
   </section>
   <section aria-label="Territoire">
     <div class="filters">
       <div class="chips" role="group" aria-label="Territoire"><span class="group-label">Territoire</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
-      <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="region">Par région</option><option value="departement">Par département</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
+        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">67</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">60</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
+      <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="departement">Par département</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
       <label>Produit<select id="f-product"><option value="">Toutes</option><option value="pignon">Pignon</option><option value="search">Recherche</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources affichées</p>
+    <p class="count-line" aria-live="polite"><span id="shown">67</span> sources affichées</p>
     <p class="note" id="none" hidden>Aucune source ne correspond à ces filtres.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="address" data-products="search">
@@ -254,10 +254,6 @@
         <a class="src" href="#insee-naf" aria-haspopup="dialog"><span class="src-name">Liste des activités (NAF rév. 2)</span>
         <span class="src-by">INSEE</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Liste de référence</span></span></a></li>
-<li data-level="country" data-resolution="region" data-products="">
-        <a class="src" href="#geo-regions" aria-haspopup="dialog"><span class="src-name">Liste des régions</span>
-        <span class="src-by">INSEE (Code officiel géographique)</span>
-        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par région</span></span></a></li>
 <li data-level="country" data-resolution="parcel" data-products="search">
         <a class="src" href="#dgfip-legal-persons" aria-haspopup="dialog"><span class="src-name">Locaux et parcelles des sociétés propriétaires</span>
         <span class="src-by">DGFiP</span>
@@ -844,18 +840,6 @@
         <h3>Mises à jour</h3><p>Période des données : NAF rév. 2, en vigueur depuis 2008<br/>Vérifiée chaque année<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · Liste de référence</p>
       </article>
-<article class="panel-src" id="panel-geo-regions" data-id="geo-regions" hidden>
-        <h2 id="title-geo-regions" tabindex="-1">Liste des régions</h2>
-        <p class="kind"><span class="ts-tag">officielle</span></p>
-        <p>Les 18 régions françaises, métropole et outre-mer, avec leur code.</p>
-        <h3>Ce qu’elle contient</h3><p>code, nom</p>
-        
-        
-        <h3>Producteur</h3><p>INSEE (Code officiel géographique) · <a href="https://geo.api.gouv.fr/decoupage-administratif/regions" rel="noopener">geo.api.gouv.fr ↗</a></p>
-        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (Code officiel géographique)</span></p>
-        <h3>Mises à jour</h3><p>Période des données : Code géographique en vigueur<br/>Vérifiée chaque année<br/>Notre dernière copie : 23 novembre 2026</p>
-        <h3>Territoire et précision</h3><p>France entière · Par région</p>
-      </article>
 <article class="panel-src" id="panel-dgfip-legal-persons" data-id="dgfip-legal-persons" hidden>
         <h2 id="title-dgfip-legal-persons" tabindex="-1">Locaux et parcelles des sociétés propriétaires</h2>
         <p class="kind"><span class="ts-tag">officielle</span></p>
@@ -1251,7 +1235,7 @@
         <span>Tesselo · données publiques officielles</span>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.97 · 9f3cfe1</small>
+        <small class="version-note">v0.2.105 · 9b3438c</small>
       </div>
     </footer>
   </body>

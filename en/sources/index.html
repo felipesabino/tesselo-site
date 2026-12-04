@@ -85,17 +85,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>We use <em>68 public data sources</em></h1>
-    <p class="lead">65 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
+    <h1>We use <em>67 public data sources</em></h1>
+    <p class="lead">64 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
   </section>
   <section aria-label="Area">
     <div class="filters">
       <div class="chips" role="group" aria-label="Area"><span class="group-label">Area</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
-      <label>Detail<select id="f-resolution"><option value="">All</option><option value="country">National figures</option><option value="region">Per region</option><option value="departement">Per département</option><option value="commune">Per commune</option><option value="iris">Per neighbourhood (about 2,000 residents)</option><option value="grid">200 m squares</option><option value="parcel">Per land parcel</option><option value="address">At the address</option><option value="point">Exact place</option><option value="street">Per street segment</option><option value="record">Per record (company, notice, contract)</option><option value="list">Reference list</option></select></label>
+        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">67</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">60</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
+      <label>Detail<select id="f-resolution"><option value="">All</option><option value="country">National figures</option><option value="departement">Per département</option><option value="commune">Per commune</option><option value="iris">Per neighbourhood (about 2,000 residents)</option><option value="grid">200 m squares</option><option value="parcel">Per land parcel</option><option value="address">At the address</option><option value="point">Exact place</option><option value="street">Per street segment</option><option value="record">Per record (company, notice, contract)</option><option value="list">Reference list</option></select></label>
       <label>Product<select id="f-product"><option value="">All</option><option value="pignon">Pignon</option><option value="search">Search</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources shown</p>
+    <p class="count-line" aria-live="polite"><span id="shown">67</span> sources shown</p>
     <p class="note" id="none" hidden>No source matches these filters.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="record" data-products="search">
@@ -242,10 +242,6 @@
         <a class="src" href="#insee-naf" aria-haspopup="dialog"><span class="src-name">List of activities (NAF rev. 2)</span>
         <span class="src-by">INSEE</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Reference list</span></span></a></li>
-<li data-level="country" data-resolution="region" data-products="">
-        <a class="src" href="#geo-regions" aria-haspopup="dialog"><span class="src-name">List of regions</span>
-        <span class="src-by">INSEE (official geographic code)</span>
-        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per region</span></span></a></li>
 <li data-level="country" data-resolution="parcel" data-products="pignon">
         <a class="src" href="#gpu-zoning" aria-haspopup="dialog"><span class="src-name">Local zoning plans: zones and protected shopping streets</span>
         <span class="src-by">Géoportail de l’Urbanisme (Ministry of Ecological Transition, IGN)</span>
@@ -808,18 +804,6 @@
         <h3>Updates</h3><p>Data period: NAF rev. 2, in force since 2008<br/>Checked every year<br/>Our last copy: 24 November 2026</p>
         <h3>Area and detail</h3><p>All of France · Reference list</p>
       </article>
-<article class="panel-src" id="panel-geo-regions" data-id="geo-regions" hidden>
-        <h2 id="title-geo-regions" tabindex="-1">List of regions</h2>
-        <p class="kind"><span class="ts-tag">official</span></p>
-        <p>France’s 18 regions, mainland and overseas, with their code.</p>
-        <h3>What it holds</h3><p>code, name</p>
-        
-        
-        <h3>Publisher</h3><p>INSEE (official geographic code) · <a href="https://geo.api.gouv.fr/decoupage-administratif/regions" rel="noopener">geo.api.gouv.fr ↗</a></p>
-        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (official geographic code)</span></p>
-        <h3>Updates</h3><p>Data period: Current geographic code<br/>Checked every year<br/>Our last copy: 23 November 2026</p>
-        <h3>Area and detail</h3><p>All of France · Per region</p>
-      </article>
 <article class="panel-src" id="panel-gpu-zoning" data-id="gpu-zoning" hidden>
         <h2 id="title-gpu-zoning" tabindex="-1">Local zoning plans: zones and protected shopping streets</h2>
         <p class="kind"><span class="ts-tag">official</span></p>
@@ -1251,7 +1235,7 @@
         <span>Tesselo · official public data</span>
         <p><a href="../mentions-legales/">Legal notice</a></p>
         <p><a href="../blog/">The blog</a></p>
-        <small class="version-note">v0.2.97 · 9f3cfe1</small>
+        <small class="version-note">v0.2.105 · 9b3438c</small>
       </div>
     </footer>
   </body>
