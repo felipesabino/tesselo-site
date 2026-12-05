@@ -122,3 +122,26 @@ a.ts-product:hover { color: var(--ink); }
 .yb-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); vertical-align: -1px; }
 .yb-key.hollow { background: var(--surface); border: 1.5px dashed var(--accent); }
 .yb-partial .yb-bar { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+
+/* Lines over time (TrendLines): the area in the accent, the région in --trend-2, France dashed in --trend-3 (dataviz validator: all checks pass on --surface). */
+:root { --trend-2: #1f66a3; --trend-3: #9a6f12; }
+.trend { margin: 10px 0 4px; }
+.trend svg { display: block; overflow: visible; }
+.trend-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.trend-1 { stroke: var(--accent); background: var(--accent); }
+.trend-2 { stroke: var(--trend-2); background: var(--trend-2); }
+.trend-3 { stroke: var(--trend-3); background: var(--trend-3); }
+.trend-line.dashed { stroke-dasharray: 5 3; }
+.trend-grid { stroke: var(--line); shape-rendering: crispEdges; }
+.trend-tick { fill: var(--muted); font-size: 11px; text-anchor: end; font-variant-numeric: tabular-nums; }
+.trend-tick.start { text-anchor: start; }
+.trend-note { font-size: 12px; color: var(--muted); }
+.trend-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.trend-key { display: inline-block; width: 14px; height: 2px; margin-right: 5px; vertical-align: middle; }
+.trend-key.dashed { background: repeating-linear-gradient(90deg, var(--trend-3) 0 5px, transparent 5px 8px); }
+/* Locator maps (Locator): the frame in the map tone, the area in the accent. */
+.locator { margin: 0; text-align: center; }
+.locator svg { display: block; margin: 0 auto; }
+.locator path { fill: #e6dcc8; stroke: var(--surface); stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.locator path.on { fill: var(--accent); }
+.locator figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
