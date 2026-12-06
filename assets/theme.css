@@ -118,10 +118,16 @@ a.ts-product:hover { color: var(--ink); }
 .yb-tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--ink); color: var(--surface); padding: 3px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; pointer-events: none; }
 .yb-tip b { font-weight: 600; margin-right: 4px; }
 .yb-hollow { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
-.yb-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.yb-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.yb-legend span { white-space: nowrap; }
 .yb-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); vertical-align: -1px; }
 .yb-key.hollow { background: var(--surface); border: 1.5px dashed var(--accent); }
 .yb-partial .yb-bar { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+/* Stacked parts of one bar (keys): one hue, from the accent down to a light tint. */
+.yb-bar.yb-part-1 { fill: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.yb-bar.yb-part-2 { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+.yb-key.yb-part-1 { background: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.yb-key.yb-part-2 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
 
 /* Lines over time (TrendLines): the area in the accent, the région in --trend-2, France dashed in --trend-3 (dataviz validator: all checks pass on --surface). */
 :root { --trend-2: #1f66a3; --trend-3: #9a6f12; }
