@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>15 millions d’habitants à plus de 1 km d’une boulangerie : où manquent les commerces du quotidien · Tesselo</title>
+    <meta name="description" content="À Paris, personne ne vit à plus de 500 mètres d’une boulangerie. En France, un habitant sur quatre vit à plus de 1 km de la plus proche, et 13 % des Toulousains à plus de 500 mètres. Deux cartes, carré de 200 mètres par carré, de la boulangerie au primeur." />
+    <meta property="og:title" content="15 millions d’habitants à plus de 1 km d’une boulangerie : où manquent les commerces du quotidien · Tesselo" />
+    <meta property="og:description" content="À Paris, personne ne vit à plus de 500 mètres d’une boulangerie. En France, un habitant sur quatre vit à plus de 1 km de la plus proche, et 13 % des Toulousains à plus de 500 mètres. Deux cartes, carré de 200 mètres par carré, de la boulangerie au primeur." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/where-everyday-shops-are-missing/" />
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/where-everyday-shops-are-missing/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 3 décembre 2026</p><h1>15 millions d’habitants à plus de 1 km d’une boulangerie : où manquent les commerces du quotidien</h1><p class="lead">À Paris, personne ne vit à plus de 500 mètres d’une boulangerie. En France, un habitant sur quatre vit à plus de 1 km de la plus proche, et 13 % des Toulousains à plus de 500 mètres. Deux cartes, carré de 200 mètres par carré, de la boulangerie au primeur.</p></header>
+        <p>Une boulangerie au coin de la rue : à Paris, c’est la règle. Ailleurs en France, un habitant sur quatre vit à plus d’un kilomètre de la plus proche. Nous avons placé chaque commerce du quotidien sur la carte de la population, carré de 200 mètres par carré de 200 mètres, pour voir où ils manquent : dans les campagnes, bien sûr, mais aussi dans des quartiers entiers de grandes villes et de villes moyennes.</p>
+
+<h2>La méthode, en deux sources</h2>
+<p>L’INSEE publie le nombre d’habitants de chaque carré de 200 mètres de côté : 2,3 millions de carrés habités et 62,6 millions d’habitants en France métropolitaine (données 2021). La Base permanente des équipements de l’INSEE (2025) place chaque commerce du répertoire SIRENE à son adresse. Pour chaque carré, nous mesurons la distance jusqu’à la boulangerie, la boucherie, le primeur, la pharmacie et le magasin d’alimentation (supérette, épicerie, supermarché ou hypermarché) les plus proches.</p>
+<p>Cette distance est <strong>à vol d’oiseau</strong>. Par les rues, le trajet est plus long. 500 mètres à vol d’oiseau représentent environ 7 à 10 minutes à pied ; 1 kilomètre, un quart d’heure ou plus. Ce sont des estimations : les temps de marche réels dépendent des rues, des voies ferrées et des rivières.</p>
+
+<h2>15,4 millions d’habitants à plus de 1 km d’une boulangerie</h2>
+<p>La boulangerie est le commerce le mieux réparti de France. 56 % des habitants en ont une à moins de 500 mètres. Mais <strong>25 % des habitants, soit 15,4 millions de personnes, vivent à plus de 1 km de la plus proche</strong>, et 8,9 millions à plus de 2 km.</p>
+
+<figure class="chart">
+  <p class="chart-title">Part des habitants à plus de 1 km (à vol d’oiseau) du commerce le plus proche, France métropolitaine</p>
+  <script type="application/json">{"type": "bars", "labels": ["Boulangerie", "Magasin d’alimentation", "Pharmacie", "Boucherie", "Primeur"], "series": [{"name": "Habitants à plus de 1 km", "values": [25, 28, 31, 41, 64]}], "unit": "%"}</script>
+  <figcaption class="note">Habitants de chaque carré de 200 mètres, distance à vol d’oiseau du centre du carré au commerce le plus proche. Magasin d’alimentation : supérette, épicerie, supermarché ou hypermarché. Primeur : commerce de fruits et légumes, hors marchés et rayons des supermarchés. 62,6 millions d’habitants, France métropolitaine. Sources : INSEE, Filosofi 2021, données carroyées à 200 m ; INSEE, Base permanente des équipements 2025 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>12,4 millions d’habitants (20 %) n’ont ni boulangerie, ni magasin d’alimentation, ni pharmacie à moins de 1 km.</strong> Neuf sur dix vivent dans une commune de moins de 300 habitants au km².</li>
+  <li><strong>La boucherie et le primeur sont bien plus rares :</strong> 41 % et 64 % des habitants vivent à plus de 1 km du plus proche. Une partie de la viande, des fruits et des légumes s’achète au marché ou au supermarché, que ce décompte ne voit pas.</li>
+</ul>
+
+<h2>Paris, les grandes villes, les campagnes</h2>
+<p>À Paris, pratiquement personne ne vit à plus de 500 mètres d’une boulangerie : 0,0 %. Les autres grandes villes ont des quartiers moins bien servis.</p>
+
+<figure class="chart">
+  <p class="chart-title">Habitants loin de la boulangerie la plus proche, selon le lieu</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Lyon", "Bordeaux", "Lille", "Marseille", "Montpellier", "Nice", "Strasbourg", "Nantes", "Toulouse", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "À plus de 500 m", "values": [0, 2.2, 5.6, 6.3, 7.8, 7.8, 9.3, 10.2, 10.6, 13.1, 4.2, 20.1, 42.6, 71]}, {"name": "À plus de 1 km", "values": [0, 0, 0, 0.1, 0.8, 0.1, 2.2, 1.9, 0.9, 0.3, 0.1, 2.2, 13.3, 52.1]}], "unit": "%"}</script>
+  <figcaption class="note">Part des habitants, distance à vol d’oiseau. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent pas les dix grandes villes du graphique. De 185 835 habitants (Lille) à 25,1 millions (communes rurales). Sources : INSEE, Filosofi 2021, données carroyées à 200 m ; INSEE, Base permanente des équipements 2025 ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Toulouse a le plus d’habitants loin d’une boulangerie parmi les grandes villes :</strong> 13 % vivent à plus de 500 mètres, soit 55 000 personnes. Nantes et Strasbourg suivent, autour de 10 %.</li>
+  <li><strong>Dans les communes denses hors des grandes villes</strong> (villes moyennes, banlieues), 20 % des habitants vivent à plus de 500 mètres d’une boulangerie : 2,3 millions de personnes.</li>
+  <li><strong>Dans les communes rurales, 52 % des habitants vivent à plus de 1 km d’une boulangerie</strong>, et 44 % n’ont ni boulangerie, ni magasin d’alimentation, ni pharmacie à moins de 1 km.</li>
+</ul>
+
+<h2>Toulouse : les quartiers sans boulangerie proche</h2>
+<p>La carte montre chaque carré habité de Toulouse à plus de 500 mètres d’une boulangerie. Les carrés sont dessinés à leur taille réelle, 200 mètres de côté.</p>
+
+<figure class="postmap" data-src="../../assets/data/missing-shops-toulouse.json" data-label="Carte de Toulouse : 543 carrés habités à plus de 500 mètres d’une boulangerie">
+  <p class="chart-title">Toulouse : 55 000 habitants à plus de 500 mètres d’une boulangerie</p>
+  <figcaption class="note">Survolez ou touchez un carré pour lire son nombre d’habitants et la distance à vol d’oiseau jusqu’à la boulangerie la plus proche. Le nombre d’habitants d’un carré est une estimation de l’INSEE : dans les carrés de moins de 11 ménages, les chiffres sont estimés pour protéger le secret statistique. Sources : INSEE, Filosofi 2021, données carroyées à 200 m ; INSEE, Base permanente des équipements 2025 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Pour un boulanger, ce n’est pas une promesse de clientèle : un carré de 30 habitants ne fait pas vivre une boutique. Mais un ensemble de carrés de plusieurs centaines d’habitants chacun, sans boulangerie proche, mérite un regard.</p>
+
+<h2>En France : 781 communes où 2 000 habitants ou plus vivent loin d’une boulangerie</h2>
+<p>Dans 3 347 communes, au moins 1 000 habitants vivent à plus de 1 km d’une boulangerie : 6 millions de personnes au total. Dans 781 d’entre elles, ce sont 2 000 habitants ou plus.</p>
+
+<figure class="postmap" data-src="../../assets/data/missing-shops-france.json" data-label="Carte de France : 781 communes où au moins 2 000 habitants vivent à plus de 1 km d’une boulangerie">
+  <p class="chart-title">Communes où au moins 2 000 habitants vivent à plus de 1 km d’une boulangerie</p>
+  <figcaption class="note">Un point par commune, placé au centre des carrés habités loin d’une boulangerie, pas à la mairie. Survolez ou touchez un point pour lire le nombre d’habitants concernés, arrondi à la centaine, et la population de la commune. Distance à vol d’oiseau. Sources : INSEE, Filosofi 2021, données carroyées à 200 m ; INSEE, Base permanente des équipements 2025 ; IGN, communes, population 2023 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Les plus grands nombres sont dans des villes à la commune très étendue :</strong> Montauban (17 800 habitants à plus de 1 km d’une boulangerie, sur 62 945), Limoges (14 400), Nîmes (12 400), Arles (12 000), Aix-en-Provence (10 000). Leur territoire inclut des quartiers périphériques et des hameaux.</li>
+  <li><strong>Les communes nouvelles de l’Ouest</strong>, nées de la fusion de plusieurs villages, ressortent aussi : Chemillé-en-Anjou, Montrevault-sur-Èvre, Mauges-sur-Loire, Lamballe-Armor. La boulangerie du bourg est loin des anciens villages.</li>
+  <li><strong>Des communes de banlieue</strong> comme La Chapelle-sur-Erdre près de Nantes ou Saint-Médard-en-Jalles près de Bordeaux comptent chacune plus de 9 000 habitants à plus de 1 km d’une boulangerie.</li>
+</ul>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>La distance est à vol d’oiseau.</strong> Le trajet à pied est plus long, surtout près d’une voie ferrée, d’une rocade ou d’une rivière. Les parts « à plus de 500 m » sont donc des minimums.</li>
+  <li><strong>Un commerce dans le registre n’est pas toujours ouvert.</strong> Le répertoire SIRENE apprend les fermetures avec retard, et quelques entreprises déclarées comme boulangeries n’ont pas de boutique.</li>
+  <li><strong>Les marchés, les tournées et les rayons des supermarchés ne comptent pas.</strong> Un habitant loin d’un primeur achète souvent ses fruits ailleurs. Un dépôt de pain dans une supérette compte comme magasin d’alimentation, pas comme boulangerie.</li>
+  <li><strong>Un manque n’est pas un marché.</strong> Peu d’habitants, ou des habitants qui font leurs courses près de leur travail, ne font pas vivre une boutique.</li>
+  <li><strong>Les départements d’outre-mer ne sont pas comptés :</strong> la carte de la population à 200 mètres ne les couvre qu’en partie.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>À Paris, la question n’est pas de trouver un quartier sans boulangerie : il n’y en a pas. Dans les autres grandes villes et les villes moyennes, des quartiers entiers vivent à plus de 500 mètres de la plus proche. Pour un projet de commerce du quotidien, c’est là que commence la recherche : ensuite, il faut vérifier le nombre d’habitants, leur trajet et la concurrence réelle, rue par rue.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, qui couvre toute la France, choisissez « Boulangerie » ou un autre commerce : chaque quartier montre combien d’habitants vivent à distance de marche, et combien de commerces du même type sont déjà là.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Un quart de naissances en moins : où ouvrir une micro-crèche ? · Tesselo</title>
+    <meta name="description" content="Les naissances ont baissé de 24 % depuis 2010 en France métropolitaine, de 33 % à Paris, de 30 % dans les communes rurales, mais pas à Nantes. Les crèches privées ont pourtant quadruplé leurs ouvertures, et les places sont les plus nombreuses là où les naissances ont le plus baissé : 39 pour 100 enfants, contre 24 là où elles tiennent." />
+    <meta property="og:title" content="Un quart de naissances en moins : où ouvrir une micro-crèche ? · Tesselo" />
+    <meta property="og:description" content="Les naissances ont baissé de 24 % depuis 2010 en France métropolitaine, de 33 % à Paris, de 30 % dans les communes rurales, mais pas à Nantes. Les crèches privées ont pourtant quadruplé leurs ouvertures, et les places sont les plus nombreuses là où les naissances ont le plus baissé : 39 pour 100 enfants, contre 24 là où elles tiennent." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/births-falling-where-to-open-a-micro-creche/" />
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/births-falling-where-to-open-a-micro-creche/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 5 décembre 2026</p><h1>Un quart de naissances en moins : où ouvrir une micro-crèche ?</h1><p class="lead">Les naissances ont baissé de 24 % depuis 2010 en France métropolitaine, de 33 % à Paris, de 30 % dans les communes rurales, mais pas à Nantes. Les crèches privées ont pourtant quadruplé leurs ouvertures, et les places sont les plus nombreuses là où les naissances ont le plus baissé : 39 pour 100 enfants, contre 24 là où elles tiennent.</p></header>
+        <p>En France métropolitaine, il naît un quart d’enfants de moins qu’en 2010. Dans le même temps, les sociétés de crèches ont ouvert des établissements comme jamais. Reste-t-il de la place pour une micro-crèche ? Cela dépend beaucoup de l’endroit. Les naissances baissent deux fois plus vite à Paris et dans les communes rurales qu’à Nantes ou à Toulouse. Et les places en crèche sont souvent les plus nombreuses là où les naissances ont le plus baissé.</p>
+
+<h2>24 % de naissances en moins depuis 2010</h2>
+<p>L’état civil de l’INSEE compte les naissances par commune de résidence de la mère. En France métropolitaine, elles sont passées de <strong>801 018 en 2010</strong>, le dernier sommet, à <strong>609 091 en 2025</strong> : 24 % de moins. La baisse s’accélère depuis 2022. À Paris, elle atteint 33 %.</p>
+
+<figure class="chart">
+  <p class="chart-title">Naissances par an, indice 100 en 2010</p>
+  <script type="application/json">{"type": "line", "x": [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "France métropolitaine", "values": [99, 99, 100, 99, 98, 97, 97, 95, 93, 91, 90, 89, 87, 87, 86, 80, 78, 76]}, {"name": "Paris", "values": [97, 99, 100, 96, 93, 92, 93, 90, 90, 87, 87, 87, 83, 82, 76, 69, 68, 67]}]}</script>
+  <figcaption class="note">Naissances domiciliées (commune de résidence de la mère), indice 100 = 2010. France métropolitaine : 801 018 naissances en 2010, 609 091 en 2025. Paris : 31 447, puis 21 189. Source : INSEE, état civil, naissances par commune 2008–2025 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Toutes les villes ne suivent pas cette pente :</p>
+
+<figure class="chart">
+  <p class="chart-title">Évolution des naissances de 2010 à 2025, selon le lieu</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Lille", "Strasbourg", "Lyon", "Montpellier", "Nice", "Marseille", "Toulouse", "Bordeaux", "Nantes", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "Évolution", "values": [-33, -30, -26, -22, -22, -20, -14, -8, -4, 5, -20, -20, -22, -30]}], "unit": " %", "signed": true}</script>
+  <figcaption class="note">Naissances en 2025 comparées à 2010. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent pas les dix grandes villes du graphique. De 2 340 naissances en 2025 (Lille) à 195 684 (communes rurales). Sources : INSEE, état civil ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Paris et les communes rurales perdent le plus :</strong> un tiers et 30 % de naissances en moins.</li>
+  <li><strong>Nantes, Bordeaux et Toulouse tiennent :</strong> +5 %, −4 % et −8 %.</li>
+  <li><strong>Les autres communes urbaines perdent environ 20 %,</strong> qu’elles soient très denses, denses ou intermédiaires.</li>
+</ul>
+
+<h2>Les crèches privées ont ouvert à contre-courant</h2>
+<p>Le répertoire SIRENE classe les crèches sous le code d’activité « accueil de jeunes enfants ». Ce code mêle des crèches gérées par une société, des associations (crèches associatives, maisons d’assistantes maternelles) et quelques établissements publics. Nous comptons ici les <strong>crèches gérées par une société</strong> (SAS, SARL…), en grande majorité des micro-crèches. Les adresses qui portent trois établissements ou plus de ces sociétés sont écartées : ce sont des sièges ou des domiciliations, pas des crèches.</p>
+
+<figure class="chart">
+  <p class="chart-title">Crèches privées ouvertes et fermées chaque année, France métropolitaine</p>
+  <script type="application/json">{"type": "line", "x": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "Ouvertes", "values": [318, 374, 429, 462, 532, 733, 784, 813, 880, 874, 883, 1265, 1196, 1163, 919, 751]}, {"name": "Fermées", "values": [53, 109, 121, 94, 103, 180, 170, 159, 197, 211, 370, 465, 308, 372, 331, 377]}]}</script>
+  <figcaption class="note">Établissements de sociétés enregistrés sous le code « accueil de jeunes enfants », par année d’ouverture ou de fermeture dans le registre. Un déménagement ou un changement de propriétaire compte aussi comme une ouverture. Le registre apprend les fermetures tard : celles de 2025 sont sans doute sous-estimées. Source : INSEE, répertoire SIRENE, novembre 2026 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Les ouvertures ont quadruplé</strong> pendant que les naissances baissaient : 318 en 2010, 1 265 en 2021.</li>
+  <li><strong>Depuis 2021, le mouvement ralentit :</strong> 751 ouvertures en 2025, 41 % de moins qu’en 2021. Les fermetures, elles, sont sept fois plus nombreuses qu’en 2010 (377 contre 53).</li>
+  <li><strong>De 2021 à 2025, 5 288 crèches privées ont ouvert et 1 850 ont fermé.</strong> Au 1er novembre 2026, 9 541 sont ouvertes dans le registre.</li>
+  <li><strong>Les grands réseaux</strong> (Babilou, People &amp; Baby, Les Petits Chaperons Rouges, La Maison Bleue…) signent 17 % des ouvertures depuis 2021 en France, 31 % à Paris, 9 % dans les communes rurales.</li>
+</ul>
+
+<h2>Où sont les places aujourd’hui</h2>
+<p>La base permanente des équipements de l’INSEE recense chaque crèche, publique ou privée, avec son nombre de places. Nous les rapportons aux enfants de moins de 3 ans du recensement de 2022.</p>
+
+<figure class="chart">
+  <p class="chart-title">Places en crèche pour 100 enfants de moins de 3 ans</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Bordeaux", "Toulouse", "Lyon", "Nantes", "Strasbourg", "Lille", "Nice", "Montpellier", "Marseille", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "Places pour 100 enfants", "values": [71, 43, 40, 35, 35, 35, 29, 29, 28, 27, 28, 23, 20, 11]}]}</script>
+  <figcaption class="note">Places de toutes les crèches, municipales, associatives ou privées, en 2025, pour 100 enfants de 0 à 2 ans recensés en 2022. France métropolitaine : 407 073 places pour 2 004 323 enfants, soit 20 pour 100. Les assistantes maternelles, premier mode de garde hors des grandes villes, ne sont pas comptées. Sources : INSEE, base permanente des équipements 2025 ; recensement de la population 2022 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Paris offre <strong>71 places pour 100 enfants</strong>, plus du double des autres grandes villes. Les communes rurales en offrent 11 : la garde y passe surtout par les assistantes maternelles. Les enfants recensés en 2022 sont nés de 2019 à 2022 : depuis, les naissances ont encore baissé, et le nombre d’enfants à garder avec elles.</p>
+
+<h2>Plus de places là où les naissances baissent le plus</h2>
+<p>Nous avons classé les 494 communes et arrondissements de 20 000 habitants ou plus en cinq groupes de même taille, de la plus forte baisse des naissances à la plus faible.</p>
+
+<figure class="chart">
+  <p class="chart-title">Places en crèche pour 100 enfants de moins de 3 ans, selon l’évolution des naissances</p>
+  <script type="application/json">{"type": "bars", "labels": ["Naissances −35 %", "Naissances −26 %", "Naissances −20 %", "Naissances −14 %", "Naissances stables (0 %)"], "series": [{"name": "Places pour 100 enfants", "values": [39, 30, 26, 27, 24]}]}</script>
+  <figcaption class="note">Communes et arrondissements de 20 000 habitants ou plus, en cinq groupes de 98 ou 99. Évolution médiane de chaque groupe entre la moyenne des naissances 2009–2011 et celle de 2023–2025. Places 2025, enfants de 0 à 2 ans recensés en 2022. Sources : INSEE, état civil, base permanente des équipements, recensement 2022 ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Là où les naissances ont le plus baissé (−35 %), il y a 39 places pour 100 enfants.</strong> Là où elles se sont maintenues, 24.</li>
+  <li><strong>Les ouvertures de crèches privées ne suivent pas les naissances :</strong> de 2021 à 2025, 7 à 8 ouvertures pour 1 000 naissances annuelles dans chacun des cinq groupes.</li>
+</ul>
+<p>Autrement dit, les crèches s’installent là où vivaient les familles il y a dix ans. Une micro-crèche qui ouvre aujourd’hui dans une commune où les naissances ont fondu se bat pour moins d’enfants, avec plus de concurrents.</p>
+
+<h2>La carte : où les naissances tiennent</h2>
+<figure class="postmap" data-src="../../assets/data/births-creches.json" data-label="Carte de France des communes de 20 000 habitants ou plus, colorées selon l’évolution des naissances">
+  <figcaption class="note">Communes et arrondissements municipaux de 20 000 habitants ou plus (494 points) : naissances annuelles moyennes 2023–2025 comparées à 2009–2011. La moyenne sur trois ans lisse les petites variations d’une année. Survolez un point : naissances, places en crèche pour 100 enfants de moins de 3 ans, crèches privées ouvertes de 2021 à 2025. Sources : INSEE, état civil, base permanente des équipements 2025, recensement 2022, répertoire SIRENE ; IGN, communes (Licence Ouverte 2.0). Fond de carte : OpenFreeMap, © contributeurs OpenStreetMap (ODbL).</figcaption>
+</figure>
+
+<p><strong>53 villes voient leurs naissances augmenter.</strong> Plus de la moitié sont des communes de grande banlieue parisienne : Bezons (+31 %), Romainville (+25 %), Carrières-sous-Poissy (+25 %), Livry-Gargan (+22 %). Les autres sont surtout autour de Nantes, Bordeaux et Marseille.</p>
+<p><strong>49 villes perdent 35 % de leurs naissances ou plus.</strong> On y trouve le centre et l’est de Paris, des communes de proche banlieue (Vincennes, Montrouge, Courbevoie, Sèvres, mais aussi Clichy-sous-Bois et Grigny), et des villes moyennes : Calais, Dunkerque, Boulogne-sur-Mer, Maubeuge, Belfort, Montbéliard, Bergerac.</p>
+
+<h2>À Paris, l’ouest garde ses naissances</h2>
+<p>Dans Paris, les écarts entre arrondissements sont plus grands qu’entre les villes de France :</p>
+<ul>
+  <li><strong>Le 17e perd le moins de naissances (−13 %)</strong> et n’a que 49 places pour 100 enfants. C’est aussi là que les sociétés ont ouvert le plus de crèches depuis 2021 (38).</li>
+  <li><strong>Le 16e (−24 %, 44 places) et le 15e (−26 %, 61 places)</strong> suivent la même logique.</li>
+  <li><strong>Au centre, les naissances ont chuté de moitié</strong> dans les 2e et 3e (−50 %), et les 3e, 5e et 6e comptent plus de 100 places pour 100 enfants.</li>
+  <li><strong>À l’est, les 11e et 20e perdent plus de 40 %</strong> de naissances, avec 76 et 79 places pour 100 enfants.</li>
+</ul>
+<p>Paris enregistre aussi bien plus de naissances qu’il ne garde de jeunes enfants : environ 79 000 naissances de 2019 à 2021, pour 56 123 enfants de moins de 3 ans recensés en 2022. Beaucoup de familles quittent Paris avant les 3 ans de l’enfant. C’est un ordre de grandeur, pas un calcul exact : les dates du recensement et de l’état civil ne coïncident pas.</p>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>Une place n’est pas une place libre.</strong> Les listes d’attente, les horaires et le prix comptent autant que le nombre de places.</li>
+  <li><strong>Le recensement date de 2022.</strong> Avec la baisse des naissances depuis, il y a aujourd’hui moins d’enfants que ce que nous comptons.</li>
+  <li><strong>La base des équipements manque des micro-crèches.</strong> Elle n’en recense que 977 en métropole, bien moins que le registre des entreprises : les places privées sont sous-estimées.</li>
+  <li><strong>Le registre des entreprises n’est pas une liste de crèches.</strong> Une ouverture peut être un déménagement ou une reprise, et une fermeture y apparaît parfois tard.</li>
+  <li><strong>Les parents ne gardent pas toujours leur enfant près de chez eux.</strong> Certains choisissent une crèche près de leur travail : les quartiers de bureaux comptent moins d’enfants que de demandes.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>La baisse des naissances ne ferme pas le marché des micro-crèches, mais elle le déplace. Avant d’ouvrir, regardez trois chiffres pour votre commune ou votre quartier : comment les naissances évoluent, combien de places existent déjà pour 100 enfants, et combien de crèches ont ouvert récemment. Une commune où les naissances tiennent et où les places manquent vaut mieux qu’un quartier dense déjà équipé pour des familles qui sont parties.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, choisissez « Micro-crèche » : chaque quartier montre les enfants de moins de 3 ans qui y vivent, les crèches privées déjà installées et leur taux de survie.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>

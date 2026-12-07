@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A quarter fewer births: where to open a micro-crèche? · Tesselo</title>
+    <meta name="description" content="Births fell 24% since 2010 in mainland France, 33% in Paris, 30% in rural communes, but not in Nantes. Yet private crèche openings quadrupled, and places are most plentiful where births fell the most: 39 per 100 children, against 24 where births hold." />
+    <meta property="og:title" content="A quarter fewer births: where to open a micro-crèche? · Tesselo" />
+    <meta property="og:description" content="Births fell 24% since 2010 in mainland France, 33% in Paris, 30% in rural communes, but not in Nantes. Yet private crèche openings quadrupled, and places are most plentiful where births fell the most: 39 per 100 children, against 24 where births hold." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="fr" href="../../../blog/naissances-en-baisse-ou-ouvrir-une-micro-creche/" />
+    <link rel="stylesheet" href="../../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../../assets/vendor/maplibre-gl.css" />
+    <script src="../../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../../assets/postmap.js" defer></script>
+    <script src="../../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../../en/">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../../en/sources/">Our sources</a>
+          <a href="../../../en/blog/">Blog</a>
+          <span class="lang-switch"><a href="../../../blog/naissances-en-baisse-ou-ouvrir-une-micro-creche/" hreflang="fr" lang="fr">Français</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">The blog</a> · 5 December 2026</p><h1>A quarter fewer births: where to open a micro-crèche?</h1><p class="lead">Births fell 24% since 2010 in mainland France, 33% in Paris, 30% in rural communes, but not in Nantes. Yet private crèche openings quadrupled, and places are most plentiful where births fell the most: 39 per 100 children, against 24 where births hold.</p></header>
+        <p>In mainland France, a quarter fewer children are born than in 2010. Over the same years, crèche companies opened sites as never before. Is there still room for a micro-crèche? It depends a lot on where. Births fall twice as fast in Paris and in rural communes as in Nantes or Toulouse. And crèche places are often most plentiful where births fell the most.</p>
+
+<h2>24% fewer births since 2010</h2>
+<p>INSEE’s civil registers count births by the mother’s commune of residence. In mainland France, they went from <strong>801,018 in 2010</strong>, the last peak, to <strong>609,091 in 2025</strong>: 24% fewer. The fall has sped up since 2022. In Paris, it reaches 33%.</p>
+
+<figure class="chart">
+  <p class="chart-title">Births per year, index 100 in 2010</p>
+  <script type="application/json">{"type": "line", "x": [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "Mainland France", "values": [99, 99, 100, 99, 98, 97, 97, 95, 93, 91, 90, 89, 87, 87, 86, 80, 78, 76]}, {"name": "Paris", "values": [97, 99, 100, 96, 93, 92, 93, 90, 90, 87, 87, 87, 83, 82, 76, 69, 68, 67]}]}</script>
+  <figcaption class="note">Births by the mother’s commune of residence, index 100 = 2010. Mainland France: 801,018 births in 2010, 609,091 in 2025. Paris: 31,447, then 21,189. Source: INSEE, civil registers, births per commune 2008–2025 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Not every city follows this slope:</p>
+
+<figure class="chart">
+  <p class="chart-title">Change in births from 2010 to 2025, by place</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Lille", "Strasbourg", "Lyon", "Montpellier", "Nice", "Marseille", "Toulouse", "Bordeaux", "Nantes", "Other very dense communes", "Dense communes", "Intermediate communes", "Rural communes"], "series": [{"name": "Change", "values": [-33, -30, -26, -22, -22, -20, -14, -8, -4, 5, -20, -20, -22, -30]}], "unit": "%", "signed": true}</script>
+  <figcaption class="note">Births in 2025 compared with 2010. Commune density in residents per km²: very dense, 5,000 and over; dense, 1,500 to 5,000; intermediate, 300 to 1,500; rural, under 300. The classes leave out the ten big cities of the chart. From 2,340 births in 2025 (Lille) to 195,684 (rural communes). Sources: INSEE, civil registers; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Paris and rural communes lose the most:</strong> a third and 30% fewer births.</li>
+  <li><strong>Nantes, Bordeaux and Toulouse hold:</strong> +5%, −4% and −8%.</li>
+  <li><strong>Other urban communes lose about 20%,</strong> whether very dense, dense or intermediate.</li>
+</ul>
+
+<h2>Private crèches opened against the tide</h2>
+<p>The SIRENE register files crèches under the activity code “childcare for young children”. The code mixes crèches run by a company, associations (associative crèches, childminders’ houses) and a few public sites. Here we count <strong>crèches run by a company</strong> (SAS, SARL…), mostly micro-crèches. Addresses that carry three or more sites of such companies are left out: they are head offices or business address providers, not crèches.</p>
+
+<figure class="chart">
+  <p class="chart-title">Private crèches opened and closed each year, mainland France</p>
+  <script type="application/json">{"type": "line", "x": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "Opened", "values": [318, 374, 429, 462, 532, 733, 784, 813, 880, 874, 883, 1265, 1196, 1163, 919, 751]}, {"name": "Closed", "values": [53, 109, 121, 94, 103, 180, 170, 159, 197, 211, 370, 465, 308, 372, 331, 377]}]}</script>
+  <figcaption class="note">Company sites registered under the code “childcare for young children”, by year of opening or closing in the register. A move or a change of owner also counts as an opening. The register learns about closures late: those of 2025 are probably undercounted. Source: INSEE, SIRENE register, November 2026 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Openings quadrupled</strong> while births fell: 318 in 2010, 1,265 in 2021.</li>
+  <li><strong>Since 2021, the movement has slowed:</strong> 751 openings in 2025, 41% fewer than in 2021. Closures are seven times as many as in 2010 (377 against 53).</li>
+  <li><strong>From 2021 to 2025, 5,288 private crèches opened and 1,850 closed.</strong> On 1 November 2026, 9,541 are open in the register.</li>
+  <li><strong>The big networks</strong> (Babilou, People &amp; Baby, Les Petits Chaperons Rouges, La Maison Bleue…) account for 17% of openings since 2021 in France, 31% in Paris, 9% in rural communes.</li>
+</ul>
+
+<h2>Where the places are today</h2>
+<p>INSEE’s permanent database of facilities lists every crèche, public or private, with its number of places. We compare them with the children under 3 counted by the 2022 census.</p>
+
+<figure class="chart">
+  <p class="chart-title">Crèche places per 100 children under 3</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Bordeaux", "Toulouse", "Lyon", "Nantes", "Strasbourg", "Lille", "Nice", "Montpellier", "Marseille", "Other very dense communes", "Dense communes", "Intermediate communes", "Rural communes"], "series": [{"name": "Places per 100 children", "values": [71, 43, 40, 35, 35, 35, 29, 29, 28, 27, 28, 23, 20, 11]}]}</script>
+  <figcaption class="note">Places in every crèche, municipal, associative or private, in 2025, per 100 children aged 0 to 2 counted in 2022. Mainland France: 407,073 places for 2,004,323 children, or 20 per 100. Childminders, the main form of care outside the big cities, are not counted. Sources: INSEE, permanent database of facilities 2025; population census 2022 (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Paris offers <strong>71 places per 100 children</strong>, more than twice the other big cities. Rural communes offer 11: care there goes mostly through childminders. The children counted in 2022 were born from 2019 to 2022: births have fallen further since, and so has the number of children to look after.</p>
+
+<h2>More places where births fall the most</h2>
+<p>We sorted the 494 communes and arrondissements of 20,000 residents or more into five groups of the same size, from the steepest fall in births to the smallest.</p>
+
+<figure class="chart">
+  <p class="chart-title">Crèche places per 100 children under 3, by change in births</p>
+  <script type="application/json">{"type": "bars", "labels": ["Births −35%", "Births −26%", "Births −20%", "Births −14%", "Births stable (0%)"], "series": [{"name": "Places per 100 children", "values": [39, 30, 26, 27, 24]}]}</script>
+  <figcaption class="note">Communes and arrondissements of 20,000 residents or more, in five groups of 98 or 99. Median change of each group between average births in 2009–2011 and in 2023–2025. Places in 2025, children aged 0 to 2 counted in 2022. Sources: INSEE, civil registers, permanent database of facilities, 2022 census; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Where births fell the most (−35%), there are 39 places per 100 children.</strong> Where they held, 24.</li>
+  <li><strong>Private crèche openings do not follow births:</strong> from 2021 to 2025, 7 to 8 openings per 1,000 yearly births in each of the five groups.</li>
+</ul>
+<p>In other words, crèches settle where families lived ten years ago. A micro-crèche that opens today in a commune where births have melted away competes for fewer children, with more rivals.</p>
+
+<h2>The map: where births hold</h2>
+<figure class="postmap" data-src="../../../assets/data/births-creches.json" data-label="Map of France showing communes of 20,000 residents or more, coloured by the change in births">
+  <figcaption class="note">Communes and municipal arrondissements of 20,000 residents or more (494 points): average yearly births in 2023–2025 compared with 2009–2011. The three-year average smooths out small changes from one year to the next. Hover over a point: births, crèche places per 100 children under 3, private crèches opened from 2021 to 2025. Sources: INSEE, civil registers, permanent database of facilities 2025, 2022 census, SIRENE register; IGN, communes (Licence Ouverte 2.0). Base map: OpenFreeMap, © OpenStreetMap contributors (ODbL).</figcaption>
+</figure>
+
+<p><strong>53 towns see their births rise.</strong> More than half are outer suburbs of Paris: Bezons (+31%), Romainville (+25%), Carrières-sous-Poissy (+25%), Livry-Gargan (+22%). The others are mostly around Nantes, Bordeaux and Marseille.</p>
+<p><strong>49 towns lose 35% of their births or more.</strong> They include central and eastern Paris, inner suburbs (Vincennes, Montrouge, Courbevoie, Sèvres, but also Clichy-sous-Bois and Grigny), and mid-sized towns: Calais, Dunkirk, Boulogne-sur-Mer, Maubeuge, Belfort, Montbéliard, Bergerac.</p>
+
+<h2>In Paris, the west keeps its births</h2>
+<p>Within Paris, the gaps between arrondissements are wider than between the cities of France:</p>
+<ul>
+  <li><strong>The 17th loses the fewest births (−13%)</strong> and has only 49 places per 100 children. It is also where companies opened the most crèches since 2021 (38).</li>
+  <li><strong>The 16th (−24%, 44 places) and the 15th (−26%, 61 places)</strong> follow the same pattern.</li>
+  <li><strong>In the centre, births halved</strong> in the 2nd and 3rd (−50%), and the 3rd, 5th and 6th have more than 100 places per 100 children.</li>
+  <li><strong>In the east, the 11th and 20th lose more than 40%</strong> of their births, with 76 and 79 places per 100 children.</li>
+</ul>
+<p>Paris also records far more births than it keeps young children: about 79,000 births from 2019 to 2021, for 56,123 children under 3 counted in 2022. Many families leave Paris before the child turns 3. This is an order of magnitude, not an exact count: the census and civil register dates do not match.</p>
+
+<h2>What this does not say</h2>
+<ul>
+  <li><strong>A place is not a free place.</strong> Waiting lists, opening hours and price matter as much as the number of places.</li>
+  <li><strong>The census dates from 2022.</strong> With the fall in births since, there are fewer children today than we count.</li>
+  <li><strong>The facilities database misses micro-crèches.</strong> It lists only 977 in mainland France, far fewer than the business register: private places are undercounted.</li>
+  <li><strong>The business register is not a list of crèches.</strong> An opening can be a move or a takeover, and a closure sometimes shows up late.</li>
+  <li><strong>Parents do not always choose a crèche near home.</strong> Some choose one near work: office districts have fewer children than requests.</li>
+</ul>
+
+<h2>Key points</h2>
+<p>Falling births do not close the micro-crèche market, but they move it. Before you open, look at three figures for your commune or neighbourhood: how births change, how many places already exist per 100 children, and how many crèches opened recently. A commune where births hold and places are short beats a dense district already equipped for families who have left.</p>
+
+<div class="post-cta">
+  <h2>And around your address?</h2>
+  <p>On the Pignon map, choose “Micro-crèche”: each neighbourhood shows the children under 3 who live there, the private crèches already in place and their survival rate.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/?lang=en">Try the free map</a>
+    <a class="ts-btn" href="../../../pignon/">Discover Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · official public data</span>
+        <p><a href="../../../en/mentions-legales/">Legal notice</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>

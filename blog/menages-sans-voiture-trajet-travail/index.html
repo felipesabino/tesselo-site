@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qui passe devant la vitrine ? Ménages sans voiture et trajets du travail, de Paris aux campagnes · Tesselo</title>
+    <meta name="description" content="68 % des ménages parisiens n’ont pas de voiture, et 9 % des actifs vont travailler en voiture. Dans les autres grandes villes, c’est un ménage sur trois sans voiture ; juste après leurs limites, huit actifs sur dix conduisent. Deux cartes, quatre graphiques, et ce que cela change pour une boutique." />
+    <meta property="og:title" content="Qui passe devant la vitrine ? Ménages sans voiture et trajets du travail, de Paris aux campagnes · Tesselo" />
+    <meta property="og:description" content="68 % des ménages parisiens n’ont pas de voiture, et 9 % des actifs vont travailler en voiture. Dans les autres grandes villes, c’est un ménage sur trois sans voiture ; juste après leurs limites, huit actifs sur dix conduisent. Deux cartes, quatre graphiques, et ce que cela change pour une boutique." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/households-without-a-car-way-to-work/" />
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/households-without-a-car-way-to-work/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 4 décembre 2026</p><h1>Qui passe devant la vitrine ? Ménages sans voiture et trajets du travail, de Paris aux campagnes</h1><p class="lead">68 % des ménages parisiens n’ont pas de voiture, et 9 % des actifs vont travailler en voiture. Dans les autres grandes villes, c’est un ménage sur trois sans voiture ; juste après leurs limites, huit actifs sur dix conduisent. Deux cartes, quatre graphiques, et ce que cela change pour une boutique.</p></header>
+        <p>Une vitrine ne travaille pas de la même façon partout. Là où les habitants n’ont pas de voiture, ils passent devant à pied, plusieurs fois par semaine. Là où chaque ménage a deux voitures, ils viennent en voiture, et cherchent d’abord une place pour se garer. Le recensement de l’INSEE dit, commune par commune, combien de ménages n’ont pas de voiture et comment les habitants vont travailler. Paris est un cas à part. Mais la voiture revient vite dès que l’on quitte le centre des grandes villes, même là où la densité reste forte.</p>
+
+<h2>Paris : 68 % des ménages sans voiture</h2>
+<p>Au recensement de 2022, <strong>68 % des ménages parisiens n’ont pas de voiture</strong>. Ils ne sont que 19 % sur toute la France. Seuls 4 % des ménages parisiens en ont deux ou plus, contre 34 % en France. Même l’arrondissement qui en compte le moins, le 16<sup>e</sup>, a la moitié de ses ménages (50 %) sans voiture ; le 2<sup>e</sup> en a 83 %.</p>
+<p>Pour aller travailler, <strong>22 % des Parisiens qui ont un emploi marchent (11 %) ou prennent le vélo (10 %)</strong>, et 61 % prennent les transports en commun. Seuls 9 % y vont en voiture, contre 69 % des actifs en France.</p>
+
+<figure class="chart">
+  <p class="chart-title">Ménages sans voiture, selon le lieu</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Lille", "Lyon", "Strasbourg", "Bordeaux", "Nice", "Marseille", "Toulouse", "Montpellier", "Nantes", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales", "France entière"], "series": [{"name": "Ménages sans voiture", "values": [68, 45, 41, 39, 37, 37, 33, 33, 32, 31, 36, 23, 14, 8, 19]}], "unit": " %"}</script>
+  <figcaption class="note">Part des ménages qui n’ont aucune voiture. Les villes sont les communes elles-mêmes, sans leur agglomération. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent pas les dix grandes villes. Les chiffres du recensement sont des estimations faites sur un échantillon. Sources : INSEE, recensement de la population 2022, données par quartier additionnées par commune ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<h2>Les autres grandes villes : une sur trois, une sur deux</h2>
+<p>Dans les neuf autres grandes villes, de <strong>31 % (Nantes) à 45 % (Lille)</strong> des ménages n’ont pas de voiture. C’est deux fois plus que la moyenne française, mais deux fois moins qu’à Paris. Et avoir moins de voitures ne veut pas dire les laisser au garage : à Lille, 45 % des ménages n’ont pas de voiture, mais 39 % des actifs vont travailler en voiture.</p>
+
+<figure class="chart">
+  <p class="chart-title">Pour aller travailler : à pied ou à vélo, ou en voiture</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Bordeaux", "Strasbourg", "Lyon", "Nantes", "Montpellier", "Toulouse", "Lille", "Nice", "Marseille", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "À pied ou à vélo", "values": [22, 31, 30, 27, 24, 23, 20, 20, 15, 13, 13, 13, 9, 5]}, {"name": "En voiture", "values": [9, 34, 38, 29, 41, 47, 46, 39, 43, 51, 34, 61, 77, 86]}], "unit": " %"}</script>
+  <figcaption class="note">Part des actifs ayant un emploi, de 15 ans et plus, selon le moyen de transport qu’ils utilisent le plus pour aller travailler, par commune de résidence. Le reste prend les transports en commun, un deux-roues motorisé, ou travaille chez soi. Mêmes classes de densité que plus haut. Source : INSEE, recensement de la population 2023, déplacements domicile-travail (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Bordeaux et Strasbourg vont plus à pied et à vélo que Paris :</strong> 31 % et 30 % des actifs, contre 22 %. Le vélo seul y compte pour 19 % et 20 %, deux fois plus qu’à Paris.</li>
+  <li><strong>Paris garde un record : la voiture.</strong> 9 % des actifs y vont travailler en voiture. Lyon vient ensuite, avec 29 %.</li>
+  <li><strong>Marseille reste la ville de la voiture :</strong> 51 % des actifs, et 13 % seulement à pied ou à vélo.</li>
+</ul>
+
+<h2>Dès que l’on quitte la ville-centre, la voiture revient</h2>
+<p>Les chiffres d’une grande ville s’arrêtent à ses limites communales. Juste à côté, tout change. Nous avons comparé chaque grande ville au reste de son département.</p>
+
+<figure class="chart">
+  <p class="chart-title">Actifs qui vont travailler en voiture : la ville et le reste de son département</p>
+  <script type="application/json">{"type": "bars", "labels": ["Toulouse", "Nantes", "Bordeaux", "Montpellier", "Marseille", "Strasbourg", "Lille", "Nice", "Lyon"], "series": [{"name": "La ville", "values": [46, 41, 34, 47, 51, 38, 39, 43, 29]}, {"name": "Le reste du département", "values": [82, 80, 78, 81, 81, 77, 78, 70, 67]}], "unit": " %"}</script>
+  <figcaption class="note">Part des actifs ayant un emploi qui vont travailler surtout en voiture, dans la commune de la grande ville et dans les autres communes de son département. Lyon : le reste du Rhône, Métropole de Lyon comprise. Source : INSEE, recensement de la population 2023, déplacements domicile-travail (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>À Toulouse, 33 % des ménages n’ont pas de voiture et 46 % des actifs vont travailler en voiture. Dans le reste de la Haute-Garonne, ce sont <strong>8 % des ménages sans voiture et 82 % des actifs en voiture</strong> ; près de la moitié des ménages (48 %) y ont deux voitures ou plus. La carte montre la coupure : Toulouse, une soixantaine de communes entre 10 et 25 %, puis, dans 525 communes sur 586, moins d’un ménage sur dix sans voiture.</p>
+
+<figure class="postmap" data-src="../../assets/data/car-free-homes-toulouse.json" data-label="Carte de la Haute-Garonne : part des ménages sans voiture, par commune">
+  <p class="chart-title">Haute-Garonne : part des ménages sans voiture, commune par commune</p>
+  <figcaption class="note">586 communes. Survolez ou touchez une commune pour lire sa part de ménages sans voiture et son nombre de ménages. Toulouse est une seule commune : sa part est une moyenne de toute la ville. Les chiffres du recensement sont des estimations faites sur un échantillon ; dans une petite commune, quelques ménages font varier la part de plusieurs points. Sources : INSEE, recensement de la population 2022 ; IGN, contours des communes (Licence Ouverte 2.0) ; fond de carte OpenFreeMap, données © OpenStreetMap.</figcaption>
+</figure>
+
+<h2>Autour de Paris : 68 %, puis 37 %, puis 17 %</h2>
+<p>L’Île-de-France montre la même pente, sur une distance plus longue. Les ménages sans voiture sont 68 % à Paris, <strong>37 % en petite couronne</strong> (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) et <strong>17 % en grande couronne</strong>. Pour aller travailler, la voiture passe de 9 % à 32 %, puis à 58 % des actifs. En grande couronne, les transports en commun gardent pourtant 31 % des actifs, bien plus que dans le reste du Rhône (19 %) ou de la Haute-Garonne (6 %).</p>
+
+<figure class="postmap" data-src="../../assets/data/car-free-homes-idf.json" data-label="Carte de l’Île-de-France : part des ménages sans voiture, par commune et par arrondissement de Paris">
+  <p class="chart-title">Île-de-France : part des ménages sans voiture, commune par commune</p>
+  <figcaption class="note">1 265 communes et les 20 arrondissements de Paris. Survolez ou touchez une commune pour lire sa part de ménages sans voiture et son nombre de ménages. Les chiffres du recensement sont des estimations faites sur un échantillon. Sources : INSEE, recensement de la population 2022 ; IGN, contours des communes et des arrondissements (Licence Ouverte 2.0) ; fond de carte OpenFreeMap, données © OpenStreetMap.</figcaption>
+</figure>
+
+<h2>Dense, mais toujours en voiture</h2>
+<p>La densité n’explique pas tout. Hors des dix grandes villes, dans les communes denses (de 1 500 à 5 000 habitants par km²), <strong>23 % des ménages n’ont pas de voiture, mais 61 % des actifs vont travailler en voiture</strong>, et 13 % seulement à pied ou à vélo. Ce sont souvent des villes moyennes et des communes de banlieue : assez denses pour avoir un centre commerçant, trop éloignées des emplois pour s’en passer.</p>
+<ul>
+  <li><strong>Communes très denses</strong> (5 000 habitants par km² et plus, hors grandes villes) : 36 % des ménages sans voiture, 34 % des actifs en voiture. Plus de huit de leurs ménages sur dix vivent en banlieue parisienne.</li>
+  <li><strong>Communes intermédiaires</strong> (300 à 1 500) : 14 % sans voiture, 77 % en voiture.</li>
+  <li><strong>Communes rurales</strong> (moins de 300) : 8 % sans voiture, 86 % en voiture, et 49 % des ménages ont deux voitures ou plus.</li>
+</ul>
+
+<h2>Le vélo double, la voiture recule peu</h2>
+<figure class="chart">
+  <p class="chart-title">Actifs qui vont travailler à vélo, 2017 et 2023</p>
+  <script type="application/json">{"type": "bars", "labels": ["Strasbourg", "Bordeaux", "Nantes", "Lyon", "Toulouse", "Montpellier", "Paris", "Lille", "France entière"], "series": [{"name": "2017", "values": [16, 13, 9, 8, 8, 7, 5, 6, 2]}, {"name": "2023", "values": [20, 19, 14, 13, 12, 12, 10, 9, 4]}], "unit": " %"}</script>
+  <figcaption class="note">Part des actifs ayant un emploi qui vont travailler surtout à vélo (vélo à assistance électrique compris). Les chiffres « 2017 » et « 2023 » viennent chacun de cinq années d’enquêtes, centrées sur cette année. Source : INSEE, recensements de la population 2017 et 2023, déplacements domicile-travail (Licence Ouverte 2.0).</figcaption>
+</figure>
+<p>À Paris, la part du vélo a doublé entre les recensements de 2017 et de 2023, de 5 % à 10 %, et celle de la voiture a baissé de 11 % à 9 %. Sur toute la France, le vélo passe de 2 % à 4 %, mais la voiture ne perd qu’un point (70 % à 69 %). Hors des grandes villes, rien ne bouge : 85 % des actifs des communes rurales allaient travailler en voiture en 2017, 86 % en 2023.</p>
+
+<h2>Ce que cela veut dire pour une boutique</h2>
+<ul>
+  <li><strong>Là où les ménages n’ont pas de voiture, le client passe à pied.</strong> L’enquête nationale sur la mobilité de 2019 montre que les membres des ménages sans voiture font 52,6 % de leurs déplacements à pied, contre 8,7 % dans les ménages qui ont plus d’une voiture par adulte (SDES, Datalab n° 266, décembre 2021). Pour une boulangerie, une supérette ou un fleuriste, ce sont les habitants à quelques minutes de marche qui comptent.</li>
+  <li><strong>Là où tout le monde a une voiture, le client choisit sa destination.</strong> Il passe devant votre vitrine s’il peut se garer, et compare avec la zone commerciale à dix minutes. Le stationnement et la route comptent autant que la rue.</li>
+  <li><strong>Entre les deux, regardez la commune, pas la ville.</strong> Une commune dense de banlieue ou une ville moyenne a des trottoirs et des habitants proches, mais ses actifs partent travailler en voiture : ils font souvent leurs courses sur le trajet, loin de chez eux.</li>
+</ul>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>Le trajet du travail n’est pas celui des courses.</strong> Le recensement ne demande pas comment on fait ses achats. Le moyen de transport pour aller travailler est un signe de dépendance à la voiture, pas une mesure des visites dans une boutique.</li>
+  <li><strong>Les retraités, les étudiants et les personnes sans emploi</strong> ne sont pas comptés dans les trajets domicile-travail. Ils le sont dans les ménages sans voiture.</li>
+  <li><strong>Une moyenne par commune cache les quartiers.</strong> Toulouse ou Marseille ont des quartiers centraux proches de Paris et des quartiers où presque tout le monde a une voiture. Nous donnons ici des chiffres par commune pour comparer les villes ; Pignon les montre par quartier.</li>
+  <li><strong>Ce sont des estimations.</strong> Le recensement interroge une partie des logements chaque année ; ses chiffres « 2022 » et « 2023 » viennent de cinq années d’enquêtes. Un écart de un ou deux points n’y est pas significatif.</li>
+  <li><strong>Les deux tableaux n’ont pas le même millésime :</strong> les ménages sans voiture viennent du recensement de 2022, les trajets du travail de celui de 2023, le plus récent publié pour chacun.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>Paris est l’exception : deux ménages sur trois sans voiture, et moins d’un actif sur dix en voiture. Les autres grandes villes sont à mi-chemin, et dès leurs limites franchies, quatre actifs sur cinq conduisent. Avant de choisir une adresse, demandez-vous qui passera devant : des voisins à pied, ou des automobilistes qui cherchent où se garer.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, cliquez sur un quartier : le panneau montre la part des ménages sans voiture et la façon dont les habitants vont travailler, avec la source de chaque chiffre, à côté des commerces de votre type à quelques minutes à pied.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>

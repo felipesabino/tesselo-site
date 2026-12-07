@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combien d’habitants pour une librairie ? Paris, les grandes villes et les campagnes · Tesselo</title>
+    <meta name="description" content="Une librairie pour 561 habitants dans le 6e arrondissement, une pour 9 156 dans le 18e, une pour 14 361 en France. Lyon devant Marseille, les Hautes-Alpes devant la Seine-Saint-Denis, la moitié des habitants sans librairie dans leur commune, et 42 % de librairies en plus hors de Paris depuis 2010." />
+    <meta property="og:title" content="Combien d’habitants pour une librairie ? Paris, les grandes villes et les campagnes · Tesselo" />
+    <meta property="og:description" content="Une librairie pour 561 habitants dans le 6e arrondissement, une pour 9 156 dans le 18e, une pour 14 361 en France. Lyon devant Marseille, les Hautes-Alpes devant la Seine-Saint-Denis, la moitié des habitants sans librairie dans leur commune, et 42 % de librairies en plus hors de Paris depuis 2010." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/bookshops-per-resident-paris-cities-countryside/" />
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/bookshops-per-resident-paris-cities-countryside/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 7 décembre 2026</p><h1>Combien d’habitants pour une librairie ? Paris, les grandes villes et les campagnes</h1><p class="lead">Une librairie pour 561 habitants dans le 6e arrondissement, une pour 9 156 dans le 18e, une pour 14 361 en France. Lyon devant Marseille, les Hautes-Alpes devant la Seine-Saint-Denis, la moitié des habitants sans librairie dans leur commune, et 42 % de librairies en plus hors de Paris depuis 2010.</p></header>
+        <p>Combien d’habitants pour faire vivre une librairie ? La question compte quand vous cherchez où ouvrir la vôtre : une ville qui en a peu manque peut-être de lecteurs, ou peut-être d’une librairie. Le répertoire des entreprises et le recensement donnent une première réponse. Elle va d’une librairie pour 561 habitants dans le 6<sup>e</sup> arrondissement de Paris à une pour plus de 30 000 dans certains départements. Et les campagnes de montagne font mieux que plusieurs grandes villes.</p>
+
+<h2>4 760 librairies en France</h2>
+<p>Au 1<sup>er</sup> novembre 2026, le répertoire SIRENE de l’INSEE compte <strong>4 760 librairies ouvertes</strong> en France : les établissements enregistrés sous le code d’activité du commerce de détail de livres. Cela fait <strong>une librairie pour 14 361 habitants</strong>.</p>
+<p>Nous laissons de côté les entrepreneurs individuels sans enseigne, comme dans tous nos articles : ils sont 2 590, dont 2 144 enregistrés en 2026, et jusqu’à 159 à un même numéro de rue. Ce sont des vendeurs à domicile ou en ligne, pas des boutiques. Un premier comptage brut les incluait et donnait une librairie pour 600 habitants dans le 10<sup>e</sup> arrondissement : 162 d’entre eux y sont enregistrés. Sans eux, le 10<sup>e</sup> compte 27 librairies, une pour 3 106 habitants.</p>
+
+<h2>Paris : du simple au seize</h2>
+
+<figure class="postmap" data-src="../../assets/data/bookshops-paris.json" data-label="Carte de Paris : les 20 arrondissements colorés selon le nombre d’habitants par librairie">
+  <p class="chart-title">Habitants par librairie, arrondissement par arrondissement</p>
+  <figcaption class="note">Librairies ouvertes au 1<sup>er</sup> novembre 2026, rapportées à la population légale de chaque arrondissement (recensement, millésime 2023). Plus la couleur est foncée, moins il y a d’habitants pour une librairie. Survolez ou touchez un arrondissement pour lire ses chiffres. Sources : INSEE, répertoire SIRENE ; IGN, arrondissements et populations (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Paris compte <strong>640 librairies</strong>, une pour 3 287 habitants : quatre fois plus que la moyenne française. Mais elles se serrent au centre et sur la rive gauche.</p>
+
+<figure class="chart">
+  <p class="chart-title">Habitants par librairie, par arrondissement de Paris</p>
+  <script type="application/json">{"type": "bars", "labels": ["6e", "5e", "1er", "2e", "4e", "9e", "8e", "3e", "7e", "11e", "10e", "14e", "17e", "12e", "15e", "16e", "13e", "20e", "19e", "18e"], "series": [{"name": "Habitants par librairie", "values": [561, 614, 840, 1103, 1439, 1468, 1536, 2145, 2401, 2940, 3106, 4402, 4423, 5309, 6045, 6375, 6972, 7121, 7445, 9156]}]}</script>
+  <figcaption class="note">Librairies ouvertes au 1<sup>er</sup> novembre 2026 et population légale (millésime 2023). De 15 librairies (3<sup>e</sup>) à 90 (5<sup>e</sup>). Sources : INSEE, répertoire SIRENE ; IGN (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Le Quartier latin d’abord :</strong> 90 librairies dans le 5<sup>e</sup> et 72 dans le 6<sup>e</sup>, une pour 600 habitants environ. Universités, éditeurs et visiteurs y achètent bien plus que les seuls habitants.</li>
+  <li><strong>Les grands arrondissements de l’est et du sud ensuite :</strong> une librairie pour 7 000 à 9 000 habitants dans les 13<sup>e</sup>, 18<sup>e</sup>, 19<sup>e</sup> et 20<sup>e</sup>. Le 18<sup>e</sup> compte 20 librairies pour 183 000 habitants, <strong>seize fois moins par habitant que le 6<sup>e</sup></strong>.</li>
+  <li><strong>Le 16<sup>e</sup>, aisé, n’en a pas davantage :</strong> une pour 6 375 habitants. Le revenu ne suffit pas ; la librairie suit les étudiants et les promeneurs.</li>
+</ul>
+
+<h2>Les grandes villes : Lyon devant, Nice derrière</h2>
+
+<figure class="chart">
+  <p class="chart-title">Habitants par librairie dans les grandes villes</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Lyon", "Grenoble", "Bordeaux", "Lille", "Rennes", "Strasbourg", "Nantes", "Toulouse", "Montpellier", "Marseille", "Nice", "France entière"], "series": [{"name": "Habitants par librairie", "values": [3287, 4992, 5037, 6091, 6439, 6997, 7344, 8193, 8580, 9695, 10424, 12336, 14361]}]}</script>
+  <figcaption class="note">Commune entière (Paris, Lyon et Marseille avec tous leurs arrondissements). Librairies ouvertes au 1<sup>er</sup> novembre 2026, population légale (millésime 2023). De 29 librairies (Nice) à 640 (Paris). Sources : INSEE, répertoire SIRENE ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Lyon (104 librairies) et Grenoble (31) suivent Paris, avec une librairie pour 5 000 habitants. Marseille (85) et Nice (29) en ont deux fois moins par habitant, au niveau d’une ville moyenne. Une grande ville universitaire n’est donc pas toujours une ville de librairies : Toulouse et Montpellier se placent derrière Bordeaux, Lille et Rennes.</p>
+
+<h2>Petites villes, villages : une France sur deux sans librairie</h2>
+
+<figure class="chart">
+  <p class="chart-title">Habitants par librairie, selon la taille de la commune</p>
+  <script type="application/json">{"type": "bars", "labels": ["50 000 à 200 000 habitants", "10 000 à 50 000", "2 000 à 10 000", "Moins de 2 000"], "series": [{"name": "Habitants par librairie", "values": [10875, 13339, 19098, 55077]}]}</script>
+  <figcaption class="note">Toutes les communes, sans les douze grandes villes du graphique précédent. Librairies ouvertes au 1<sup>er</sup> novembre 2026, population légale (millésime 2023). Sources : INSEE, répertoire SIRENE ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Dans les villes de 50 000 à 200 000 habitants,</strong> une librairie pour 10 875 habitants, et presque tous les habitants (98 %) en ont une dans leur commune.</li>
+  <li><strong>Dans les villes de 10 000 à 50 000 habitants,</strong> une pour 13 339 ; 73 % des habitants en ont une dans leur commune.</li>
+  <li><strong>Dans les bourgs de 2 000 à 10 000 habitants,</strong> une pour 19 098 ; 23 % seulement en ont une.</li>
+  <li><strong>Dans les communes de moins de 2 000 habitants,</strong> une pour 55 077 : 256 villages sur 29 367 ont une librairie.</li>
+</ul>
+<p>Au total, <strong>34,2 millions de personnes, la moitié des habitants (50 %), vivent dans une commune sans librairie</strong>. Elles l’ont souvent dans la ville voisine : la commune est un découpage administratif, pas la distance qu’un lecteur accepte de faire.</p>
+<p>La densité raconte autre chose. Hors grandes villes, les communes très denses (5 000 habitants au km² et plus, surtout la banlieue de Paris, Lyon et Marseille) n’ont qu’une librairie pour 18 784 habitants, moins que les communes denses (une pour 11 585) ou intermédiaires (une pour 13 922). La banlieue dense achète ses livres en ville.</p>
+
+<h2>La carte des départements : la montagne devant la banlieue</h2>
+
+<figure class="postmap" data-src="../../assets/data/bookshops-france.json" data-label="Carte de France métropolitaine : les départements colorés selon le nombre d’habitants par librairie">
+  <p class="chart-title">Habitants par librairie, département par département</p>
+  <figcaption class="note">France métropolitaine ; les départements d’outre-mer sont dans le décompte national mais pas sur la carte. Contours simplifiés. Librairies ouvertes au 1<sup>er</sup> novembre 2026, population légale (millésime 2023). Survolez ou touchez un département pour lire ses chiffres. Sources : INSEE, répertoire SIRENE ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Après Paris, les départements les mieux pourvus sont ruraux et montagneux : les Hautes-Alpes (une librairie pour 7 551 habitants), les Alpes-de-Haute-Provence (7 639), la Lozère (7 649), les Hautes-Pyrénées (8 568), le Lot (8 824) et la Haute-Loire (9 146). Leurs librairies se trouvent dans les petites villes, qui servent tout un canton et accueillent des touristes.</p>
+<p>À l’autre bout, la Sarthe (une pour 33 337 habitants), l’Aisne (30 785), les Ardennes (29 544), le Val-d’Oise (29 128) et la Seine-Saint-Denis (24 004). Banlieue, grande banlieue ou campagnes du nord et de l’ouest : il y a moins de librairies pour le même nombre d’habitants.</p>
+
+<h2>Plus de librairies qu’en 2010, sauf à Paris</h2>
+
+<figure class="chart">
+  <p class="chart-title">Librairies ouvertes au 1<sup>er</sup> janvier</p>
+  <script type="application/json">{"type": "line", "x": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "series": [{"name": "France hors Paris", "values": [2870, 2924, 3020, 3094, 3140, 3239, 3269, 3333, 3384, 3414, 3449, 3532, 3691, 3862, 3992, 4049, 4064]}, {"name": "Paris", "values": [627, 643, 652, 653, 664, 673, 656, 656, 656, 646, 642, 646, 636, 645, 661, 646, 635]}]}</script>
+  <figcaption class="note">Librairies enregistrées avant le 1<sup>er</sup> janvier de chaque année et pas encore fermées à cette date, d’après le répertoire tel qu’il est aujourd’hui. Source : INSEE, répertoire SIRENE (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Hors de Paris, le nombre de librairies a augmenté de 42 % depuis 2010 : de 2 870 à 4 064. Sur toute la France, il passe de 3 500 à 4 713 (+35 %). À Paris, il reste stable, autour de 650 depuis quinze ans. La hausse vient surtout des sociétés : les entrepreneurs individuels avec enseigne passent seulement de 365 à 465.</p>
+
+<figure class="chart">
+  <p class="chart-title">Librairies ouvertes et fermées chaque année en France</p>
+  <script type="application/json">{"type": "line", "x": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "Ouvertures", "values": [398, 415, 356, 313, 343, 311, 343, 329, 338, 323, 325, 438, 462, 451, 388, 361]}, {"name": "Fermetures", "values": [327, 310, 277, 256, 236, 298, 279, 277, 315, 292, 238, 288, 281, 305, 345, 357]}], "band": [2020, 2021], "bandLabel": "Covid"}</script>
+  <figcaption class="note">Ouverture : date de création de l’établissement. Fermeture : date de fermeture inscrite au répertoire. Le registre apprend les fermetures avec retard : les dernières années sont sans doute sous-estimées. Source : INSEE, répertoire SIRENE (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>Après le Covid, les ouvertures ont bondi : 438 en 2021, 462 en 2022 et 451 en 2023, contre 330 par an environ de 2013 à 2020. Depuis, elles retombent, et les fermetures montent : 345 en 2024, 357 en 2025, le plus haut de la série. En 2025, il n’y a eu que quatre ouvertures de plus que de fermetures.</p>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>Un code d’activité n’est pas une vitrine.</strong> Certains établissements vendent surtout en ligne ou par correspondance, et une grande surface culturelle peut être enregistrée sous un autre code. Les 4 760 librairies sont des établissements du registre, pas un relevé de rue.</li>
+  <li><strong>Les habitants ne sont pas les seuls clients.</strong> Étudiants, salariés et touristes achètent là où ils passent : le centre de Paris ou une ville de montagne vendent à bien plus de monde que leurs habitants.</li>
+  <li><strong>La commune est une limite administrative.</strong> Une commune sans librairie peut en avoir une à cinq minutes.</li>
+  <li><strong>Les séries remontent le registre d’aujourd’hui.</strong> Une librairie fermée sans formalité n’a pas de date de fermeture, et les fermetures récentes arrivent en retard.</li>
+  <li><strong>La population date du recensement</strong> (millésime 2023), les librairies de novembre 2026.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>Le nombre d’habitants par librairie n’est pas une mesure de la demande : le Quartier latin et les Hautes-Alpes le montrent. Mais un écart fort avec des lieux semblables pose une question utile. Une grande ville avec deux fois moins de librairies que ses voisines, ou une sous-préfecture sans aucune, peut manquer de l’offre plus que des lecteurs.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, choisissez « Librairie » : chaque quartier de France reçoit une note qui tient compte des habitants, des étudiants, des passants et des librairies déjà installées, avec leur taux de survie.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>

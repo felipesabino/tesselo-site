@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Une adresse, 89 commerces : les domiciliations dans le registre des entreprises · Tesselo</title>
+    <meta name="description" content="343 adresses de domiciliation portent 7 002 commerces ouverts dans le registre SIRENE. À Paris, c’est 5,5 % des commerces enregistrés et près d’un nouveau commerce sur sept en 2025 ; ailleurs, 0,5 %. Pourquoi une ligne du registre n’est pas une vitrine, et comment nous les écartons." />
+    <meta property="og:title" content="Une adresse, 89 commerces : les domiciliations dans le registre des entreprises · Tesselo" />
+    <meta property="og:description" content="343 adresses de domiciliation portent 7 002 commerces ouverts dans le registre SIRENE. À Paris, c’est 5,5 % des commerces enregistrés et près d’un nouveau commerce sur sept en 2025 ; ailleurs, 0,5 %. Pourquoi une ligne du registre n’est pas une vitrine, et comment nous les écartons." />
+    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="../../en/blog/business-address-providers-one-address-dozens-of-shops/" />
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="11" rx="2.5" fill="var(--ink)" />
+            <rect x="14" y="1" width="11" height="11" rx="2.5" fill="var(--accent)" />
+            <rect x="1" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" opacity="0.35" />
+            <rect x="14" y="14" width="11" height="11" rx="2.5" fill="var(--ink)" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/business-address-providers-one-address-dozens-of-shops/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 6 décembre 2026</p><h1>Une adresse, 89 commerces : les domiciliations dans le registre des entreprises</h1><p class="lead">343 adresses de domiciliation portent 7 002 commerces ouverts dans le registre SIRENE. À Paris, c’est 5,5 % des commerces enregistrés et près d’un nouveau commerce sur sept en 2025 ; ailleurs, 0,5 %. Pourquoi une ligne du registre n’est pas une vitrine, et comment nous les écartons.</p></header>
+        <p>Au 229 rue Saint-Honoré, à Paris, le répertoire des entreprises compte 21 restaurants et fast-foods ouverts, 11 boutiques de vêtements, 9 traiteurs et 6 instituts de beauté. Dans la rue, vous trouverez une porte d’immeuble. Cette adresse est celle d’une société de domiciliation : elle loue son adresse à des entreprises qui n’ont pas encore de local, ou qui n’en auront jamais. Pour qui étudie une rue avant d’ouvrir une boutique, ces commerces enregistrés sont des concurrents fantômes. Combien sont-ils, et où ?</p>
+
+<h2>Une adresse, 4 763 établissements</h2>
+<p>Toute société doit déclarer un siège. La loi permet de le fixer chez une société de domiciliation agréée, qui reçoit le courrier et met une adresse à disposition. Le répertoire SIRENE de l’INSEE enregistre alors un établissement à cette adresse, avec le code d’activité de l’entreprise. Une marque de vêtements vendue en ligne, un food truck ou un fondateur qui cherche encore son local y figurent comme une boutique ou un restaurant.</p>
+<p>Au 229 rue Saint-Honoré, le répertoire compte <strong>4 763 établissements ouverts</strong>, de 259 activités différentes, au 1er novembre 2026. 4 348 ont été enregistrés depuis 2022. Parmi eux, <strong>89 commerces ouverts</strong> des types que suit Pignon, de 24 sortes différentes.</p>
+
+<figure class="chart">
+  <p class="chart-title">Un seul numéro de rue : les 89 commerces ouverts qu’y compte le registre</p>
+  <script type="application/json">{"type": "bars", "labels": ["Restauration rapide", "Vêtements", "Traiteurs", "Instituts de beauté", "Réparation de téléphones", "Écoles de loisirs", "Restaurants", "Vélos et sport", "16 autres sortes de commerces"], "series": [{"name": "Commerces ouverts", "values": [16, 11, 9, 6, 6, 6, 5, 5, 25]}]}</script>
+  <figcaption class="note">Établissements ouverts au 229 rue Saint-Honoré (Paris 1er) au 1er novembre 2026, par sorte de commerce. Les entrepreneurs individuels sans enseigne ne sont pas comptés. Source : INSEE, répertoire SIRENE (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<h2>Notre règle : beaucoup de commerces, de toutes sortes, presque aucune enseigne</h2>
+<p>Une adresse avec beaucoup de commerces n’est pas toujours une domiciliation. Un centre commercial ou une gare en réunit des dizaines, mais surtout des enseignes de réseau. Un marché couvert en réunit beaucoup, mais d’une ou deux sortes. Nous traitons donc une adresse comme une domiciliation quand elle réunit :</p>
+<ul>
+  <li><strong>au moins 20 commerces enregistrés</strong>, ouverts ou fermés, depuis l’origine du registre ;</li>
+  <li><strong>d’au moins 10 sortes différentes</strong> (restaurant, coiffeur, fleuriste…) ;</li>
+  <li><strong>avec moins de 20 % d’enseignes de réseau</strong> (une société qui exploite au moins 5 établissements ouverts).</li>
+</ul>
+<p>En France, <strong>343 adresses</strong> répondent à cette règle. Elles portent <strong>7 002 commerces ouverts</strong> dans le registre, sur 786 705 commerces des types suivis : 0,9 %. Deux adresses en portent plus de 200 chacune ; la plus chargée, 536.</p>
+
+<h2>Paris, très loin devant</h2>
+
+<figure class="postmap" data-src="../../assets/data/domiciliation-map.json" data-label="Carte de France : où se trouvent les adresses de domiciliation qui portent des commerces enregistrés">
+  <p class="chart-title">Où se trouvent les adresses de domiciliation, en novembre 2026</p>
+  <figcaption class="note">Chaque point regroupe les adresses de domiciliation d’un carré d’environ 1 km de côté ; sa couleur dit combien de commerces ouverts le registre y compte. Survolez ou touchez un point pour lire ses chiffres. Aucune adresse n’est placée exactement. La carte montre la métropole : 4 points en Guadeloupe, en Martinique et à La Réunion n’y figurent pas. Source : INSEE, répertoire SIRENE, état au 1er novembre 2026 (Licence Ouverte 2.0). Fond de carte : OpenFreeMap, © contributeurs OpenStreetMap (ODbL).</figcaption>
+</figure>
+
+<p>124 de ces adresses sont à Paris. Elles portent <strong>3 712 commerces ouverts, soit 5,5 % des commerces parisiens du registre</strong>. Dans le reste de la France, la part tombe à 0,5 %.</p>
+
+<figure class="chart">
+  <p class="chart-title">Part des commerces ouverts du registre installés à une adresse de domiciliation</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Montpellier", "Marseille", "Lyon", "Nice", "Lille", "Bordeaux", "Toulouse", "Nantes", "Strasbourg", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "Part des commerces ouverts", "values": [5.5, 2.7, 1.6, 1.3, 1.1, 0.9, 0.8, 0.4, 0, 0, 1.4, 0.5, 0.3, 0]}], "unit": " %"}</script>
+  <figcaption class="note">Commerces ouverts au 1er novembre 2026, des 28 sortes que suit Pignon, hors entrepreneurs individuels sans enseigne. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent pas les dix grandes villes. De 4 109 commerces ouverts (Nantes) à 217 100 (communes rurales) ; 91 commerces à une adresse de domiciliation dans les communes rurales. Sources : INSEE, répertoire SIRENE ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Montpellier, Marseille et Lyon</strong> suivent de loin, entre 1,3 % et 2,7 %. Nantes et Strasbourg n’ont aucune adresse qui réponde à la règle.</li>
+  <li><strong>Plus la commune est dense, plus la part monte :</strong> 1,4 % dans les autres communes très denses, souvent en proche banlieue, 0,3 % dans les communes intermédiaires, presque rien à la campagne.</li>
+  <li><strong>La plupart de ces adresses sont petites :</strong> 326 des 343 portent moins de 50 commerces ouverts. Seules 17 en portent 50 ou plus.</li>
+</ul>
+
+<h2>Une part qui grandit vite à Paris</h2>
+
+<figure class="chart">
+  <p class="chart-title">Part des commerces enregistrés dans l’année à une adresse de domiciliation</p>
+  <script type="application/json">{"type": "line", "x": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": [{"name": "Paris", "values": [3.0, 3.4, 3.5, 3.6, 3.7, 3.6, 4.5, 4.3, 5.4, 5.3, 7.2, 7.6, 8.4, 8.1, 10.8, 13.9]}, {"name": "Reste de la France", "values": [0.3, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6]}], "unit": " %"}</script>
+  <figcaption class="note">Commerces des 28 sortes suivies, enregistrés chaque année de 2010 à 2025, ouverts ou fermés depuis, hors entrepreneurs individuels sans enseigne. Une adresse est classée selon tout son historique au 1er novembre 2026. Source : INSEE, répertoire SIRENE (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<p>En 2010, 3,0 % des commerces enregistrés à Paris l’étaient à une adresse de domiciliation. En 2025, c’est <strong>13,9 %, près d’un sur sept</strong>. Dans le reste de la France, la part reste faible : de 0,3 % à 0,6 %. Compter les ouvertures de commerces à Paris sans retirer ces adresses gonfle donc la hausse des dernières années.</p>
+
+<h2>Des commerces qui ne ressemblent pas aux autres</h2>
+<ul>
+  <li><strong>Ils sont plus récents :</strong> 57 % des commerces ouverts à une adresse de domiciliation ont été enregistrés depuis 2022, contre 44 % ailleurs.</li>
+  <li><strong>Ils emploient moins souvent :</strong> 36 % déclarent des salariés, contre 49 % ailleurs.</li>
+  <li><strong>Certaines sortes y sont plus fréquentes :</strong> 5,6 % des réparateurs de téléphones ouverts du registre, 2,6 % des traiteurs, 2,1 % des magasins de jouets. Les métiers que l’on peut exercer sans boutique, chez le client ou en ligne, s’y domicilient plus souvent. En nombre, la restauration rapide arrive en tête : 1 380 établissements.</li>
+</ul>
+
+<h2>Ce que fait Tesselo</h2>
+<p>Dans nos articles, les commerces d’une adresse de domiciliation ne sont jamais comptés. Tous nos chiffres de commerces passent par la même règle, pour qu’un article ne compte pas un commerce qu’un autre écarte.</p>
+<p>Sur la carte Pignon, les entrepreneurs individuels sans enseigne inscrits en nombre à une même adresse sont déjà retirés. Les sociétés domiciliées, elles, y figurent encore : elles s’empilent en un seul point. La carte compare chaque commerce du registre à OpenStreetMap et à Overture Maps ; un commerce introuvable sur ces cartes est affiché en pâle, « peut-être fermé », et ne compte que pour moitié dans le score. C’est le cas de 51 % des commerces des adresses de domiciliation, mais aussi de 45 % des autres : ce contrôle ne suffit pas à les écarter.</p>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>La règle est une estimation.</strong> Ses trois seuils ont été choisis sur la liste parisienne. Une petite domiciliation, sous 20 commerces, n’est pas repérée ; un ensemble de boutiques indépendantes sous un même numéro peut l’être à tort.</li>
+  <li><strong>Une adresse écrite de plusieurs façons</strong> est comptée comme plusieurs adresses : certaines domiciliations restent sous les seuils.</li>
+  <li><strong>Tout commerce domicilié n’est pas fictif.</strong> Beaucoup sont de vraies entreprises, qui travaillent ailleurs : sur un marché, en ligne, chez le client. Elles ne sont simplement pas dans cette rue.</li>
+  <li><strong>Le registre apprend les fermetures tard :</strong> une part de ces commerces « ouverts » a sans doute déjà cessé.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>Une ligne du registre n’est pas une vitrine. À Paris, plus d’un commerce enregistré sur vingt est à une adresse de domiciliation, et près d’un nouveau commerce sur sept en 2025. Avant de compter vos concurrents dans une rue, regardez les numéros qui en portent des dizaines : c’est souvent une porte d’immeuble, pas une galerie marchande. Pour vérifier qu’un commerce existe vraiment, notre article <a href="../../blog/commerce-encore-ouvert-trois-sources/">« Ce commerce est-il encore ouvert ? »</a> confronte le registre à deux autres sources.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Sur la carte Pignon, choisissez votre type de commerce et cliquez sur une rue : la carte montre les concurrents du registre, ceux qu’OpenStreetMap confirme et ceux qui sont peut-être fermés.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.128 · 0a56231</small>
+      </div>
+    </footer>
+  </body>
+</html>
