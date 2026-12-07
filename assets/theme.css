@@ -1,7 +1,7 @@
 /*
  * Tesselo's shared look (docs/design.md): one header, footer, type scale, spacing, cards and search box
  * for the hub site and every product. One palette for all (Carte: map paper, deep navy, vermilion;
- * Felipe, 27 Nov 2026): products keep their own logo, not their own colours. Plain CSS, no build step: React apps import it,
+ * Felipe, 27 Nov 2026): products have no logo or colours of their own. Plain CSS, no build step: React apps import it,
  * static sites copy it into public/assets.
  */
 :root {
