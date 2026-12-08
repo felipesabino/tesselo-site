@@ -1,6 +1,6 @@
 # Tesselo
 
-> Tesselo brings together France’s official public data (company registers, census, property sales) and turns it into products that are easy to read, every number explained.
+> Tesselo turns France’s official public data (company registers, census, property sales) into products that are easy to read, every number explained.
 
 French first; every page also exists in English under /en/.
 
