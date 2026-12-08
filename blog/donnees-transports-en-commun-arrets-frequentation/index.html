@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transports en commun : 261 000 arrêts publiés · Tesselo</title>
+    <meta name="description" content="261 000 arrêts : 55 % des habitants des communes rurales vivent à moins de 500 m de l’un d’eux. Leur fréquentation n’est presque jamais publiée." />
+    <meta property="og:title" content="Transports en commun : 261 000 arrêts publiés · Tesselo" />
+    <meta property="og:description" content="261 000 arrêts : 55 % des habitants des communes rurales vivent à moins de 500 m de l’un d’eux. Leur fréquentation n’est presque jamais publiée." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/french-public-transport-data-stops-ridership/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <meta property="og:url" content="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Transports en commun : la France publie ses arrêts, presque jamais leur fréquentation","description":"Pas d’horaire national, mais un fichier de 261 000 arrêts. 55 % des habitants des communes rurales vivent à moins de 500 m de l’un d’eux, 100 % à Paris. Le réseau de Lyon manque au fichier. Et hors des gares SNCF, seuls l’Île-de-France et le métro de Lille publient combien de voyageurs entrent à chaque station.","datePublished":"2026-12-08","inLanguage":"fr","url":"https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/vendor/maplibre-gl.css" />
+    <script src="../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../assets/postmap.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/french-public-transport-data-stops-ridership/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 8 décembre 2026 · <span style="white-space: nowrap">Par <a href="../../a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Transports en commun : la France publie ses arrêts, presque jamais leur fréquentation</h1><p class="lead">Pas d’horaire national, mais un fichier de 261 000 arrêts. 55 % des habitants des communes rurales vivent à moins de 500 m de l’un d’eux, 100 % à Paris. Le réseau de Lyon manque au fichier. Et hors des gares SNCF, seuls l’Île-de-France et le métro de Lille publient combien de voyageurs entrent à chaque station.</p></header>
+        <p>Quand vous cherchez un local, vous regardez s’il y a un arrêt de bus ou une station à côté. À Paris, les données publiques disent aussi combien de voyageurs y passent. Ailleurs en France, elles disent où sont les arrêts et quand passent les bus, réseau par réseau, mais presque jamais combien de personnes y montent. Voici ce que chaque réseau publie, et ce qu’un fichier national d’arrêts permet déjà de mesurer.</p>
+
+<h2>Pas d’horaire national, un fichier national d’arrêts</h2>
+<p>Il n’existe pas d’horaire unique des transports en commun en France. Chaque réseau publie le sien, dans un format commun (GTFS : arrêts, lignes, horaires), sur le point d’accès national <a href="https://transport.data.gouv.fr/">transport.data.gouv.fr</a>. Pour savoir combien de bus passent à un arrêt de Bordeaux, de Rennes et d’un village de l’Aveyron, il faut donc lire trois fichiers, de trois éditeurs, parfois sous trois licences.</p>
+<p>L’équipe du point d’accès national publie cependant un fichier qui réunit les arrêts de tous les réseaux qu’elle connaît : « Arrêts de transport en France ». C’est un fichier de 437 Mo, sous Licence Ouverte 2.0, marqué expérimental. Il ne contient que les arrêts : nom, position, réseau. Ni lignes, ni horaires, ni voyageurs. Sa dernière version date du 13 janvier 2026, et elle est mise à jour à la main.</p>
+<p>Un même arrêt y figure une fois par réseau qui le dessert. Après fusion des arrêts de même nom à moins de 50 m environ, il reste <strong>261 295 arrêts</strong> en France métropolitaine et en Corse, venus de <strong>402 jeux de données</strong>.</p>
+
+<h2>Ce que chaque réseau publie</h2>
+<p>Nous avons lu les pages de données de l’Île-de-France, de la SNCF, de six grandes villes et d’une région, sur transport.data.gouv.fr et sur leurs propres portails, le 1er décembre 2026. Tous publient leurs horaires. Trois seulement publient le nombre de voyageurs par station.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Réseau</th><th>Horaires (licence)</th><th>Temps réel</th><th>Voyageurs par arrêt</th><th>Voyageurs par ligne ou réseau</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://data.iledefrance-mobilites.fr/explore/dataset/validations-reseau-ferre-nombre-validations-par-jour-2eme-trimestre/">Île-de-France (IDFM)</a></td><td>Oui (licence mobilités)</td><td>Oui</td><td><strong>Oui, gares, métro et RER</strong> : validations par jour, et profil horaire</td><td>Bus et tram : par ligne et par jour</td></tr>
+    <tr><td><a href="https://ressources.data.sncf.com/explore/dataset/frequentation-gares/">SNCF</a></td><td>Oui (ODbL)</td><td>Oui</td><td><strong>Oui, gares</strong> : voyageurs par an</td><td>–</td></tr>
+    <tr><td><a href="https://data.lillemetropole.fr/catalogue/dataset/1d0066db-faea-4421-9677-9c37c25c1c73">Lille (Ilévia)</a></td><td>Oui (Licence Ouverte)</td><td>Oui</td><td><strong>Oui, métro</strong> : entrées et sorties par heure</td><td>Validations par mois et par mode</td></tr>
+    <tr><td><a href="https://data.toulouse-metropole.fr/explore/dataset/validation-tisseo/">Toulouse (Tisséo)</a></td><td>Oui (ODbL)</td><td>Oui</td><td>Non</td><td>Total du réseau par an</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-transports-en-commun-lyonnais">Lyon (TCL)</a></td><td>Oui (licence mobilités, compte requis)</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone">Marseille (RTM, Métropole)</a></td><td>Oui (Licence Ouverte)</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite">Bordeaux (TBM)</a></td><td>Oui (Licence Ouverte)</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/reseau-de-transports-collectifs-naolib">Nantes (Naolib)</a></td><td>Oui (Licence Ouverte ou ODbL selon le portail)</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/base-de-donnees-multimodale-transports-publics-en-bretagne-korrigo-gtfs">Bretagne (BreizhGo, tous réseaux)</a></td><td>Oui (ODbL)</td><td>Cars régionaux</td><td>Non</td><td>Non</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">« Non » veut dire : nous ne l’avons pas trouvé sur transport.data.gouv.fr, data.gouv.fr et le portail du réseau. Temps réel : position des véhicules ou prochains passages. Pour comparaison, les Pays de la Loire publient la <a href="https://www.data.gouv.fr/datasets/frequentation-cars-regionaux-et-ter-des-pays-de-la-loire">fréquentation de leurs lignes de cars et de TER</a>. Sources : les pages liées, lues le 1er décembre 2026.</p>
+
+<p>Les licences varient aussi. Sur les 499 jeux de transport en commun du point d’accès national, 317 sont sous Licence Ouverte 2.0 et <strong>164 sous ODbL</strong>, qui impose de repartager sous la même licence une base qui en est tirée. Deux sont sous « licence mobilités » : l’Île-de-France et Lyon.</p>
+
+<h2>Combien d’habitants vivent près d’un arrêt ?</h2>
+<p>Nous avons posé ces arrêts sur la carte de la population de l’INSEE, découpée en carrés de 200 m. Pour chaque carré, nous mesurons la distance à vol d’oiseau jusqu’à l’arrêt le plus proche.</p>
+
+<figure class="chart">
+  <p class="chart-title">Part des habitants à moins de 300 m et de 500 m d’un arrêt de transport en commun</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Marseille", "Toulouse", "Nice", "Nantes", "Montpellier", "Strasbourg", "Bordeaux", "Lille", "Autres communes très denses", "Communes denses", "Communes intermédiaires", "Communes rurales"], "series": [{"name": "À moins de 300 m", "values": [100, 94, 92, 99, 96, 93, 96, 99, 93, 96, 92, 74, 39]}, {"name": "À moins de 500 m", "values": [100, 99, 100, 100, 100, 100, 100, 100, 100, 100, 99, 88, 55]}], "unit": "%"}</script>
+  <figcaption class="note">Distance à vol d’oiseau du centre de chaque carré de 200 m habité à l’arrêt le plus proche, quel que soit le nombre de passages. Densité de la commune en habitants par km² : très dense, 5 000 et plus ; dense, 1 500 à 5 000 ; intermédiaire, 300 à 1 500 ; rurale, moins de 300. Les classes ne comptent ni les grandes villes du graphique, ni la Métropole de Lyon, dont le réseau manque au fichier. Sources : transport.data.gouv.fr, « Arrêts de transport en France », fichier du 13 janvier 2026 (Licence Ouverte 2.0) ; INSEE, population en carreaux de 200 m, 2021 ; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Dans les villes, presque tout le monde vit près d’un arrêt.</strong> À Paris, Toulouse, Nantes, Bordeaux ou Lille, 100 % des habitants sont à moins de 500 m d’un arrêt, et plus de 90 % à moins de 300 m.</li>
+  <li><strong>Dans les communes intermédiaires, 88 %</strong> des habitants sont à moins de 500 m d’un arrêt.</li>
+  <li><strong>Dans les communes rurales, 55 %.</strong> Un habitant sur trois (35 %) n’a aucun arrêt à moins de 600 m.</li>
+</ul>
+
+<p>Le nombre d’arrêts par habitant dit tout autre chose. Les communes rurales comptent <strong>4,5 arrêts pour 1 000 habitants</strong>, Paris 1,6. Un arrêt de car scolaire desservi deux fois par jour compte autant qu’une station de métro. Le fichier national ne permet pas de les distinguer : il n’a pas d’horaires.</p>
+
+<figure class="postmap" data-src="../../assets/data/transit-stops-france.json" data-label="Carte de France : part des habitants à moins de 500 m d’un arrêt, par carré de 10 km">
+  <p class="chart-title">Part des habitants à moins de 500 m d’un arrêt, par carré de 10 km</p>
+  <figcaption class="note">Survolez ou touchez un carré pour lire sa part et son nombre d’habitants. Seuls les carrés de 200 habitants et plus sont dessinés. Distance à vol d’oiseau, sans tenir compte du nombre de passages. En gris, la Métropole de Lyon : son réseau TCL manque au fichier national. Sources : transport.data.gouv.fr, « Arrêts de transport en France », fichier du 13 janvier 2026 (Licence Ouverte 2.0) ; INSEE, population en carreaux de 200 m, 2021. Fond de carte © OpenStreetMap (ODbL), OpenFreeMap.</figcaption>
+</figure>
+
+<p>La carte montre de grands écarts entre régions. Dans les Hauts-de-France, 87 % des habitants des communes rurales vivent à moins de 500 m d’un arrêt, et 69 % dans le Grand Est. En Normandie, c’est 38 %, en Nouvelle-Aquitaine 41 %, en Bourgogne-Franche-Comté 42 %. Une part de cet écart vient sans doute de ce que chaque région publie, cars scolaires compris, plus que du service réel.</p>
+
+<h2>Un trou de 1,3 million d’habitants : Lyon</h2>
+<p>Dans le fichier de janvier 2026, la ville de Lyon compte 37 arrêts, et les 57 autres communes de la Métropole 117 en tout. Ce sont des arrêts de cars régionaux et des gares. Les 1,3 million d’habitants de la Métropole de Lyon n’ont un arrêt à moins de 500 m que pour 17 % d’entre eux, selon ce fichier. Le réseau TCL n’y figure pas, alors que ses horaires sont publiés à part.</p>
+<p>Son fichier d’horaires est l’un des deux, avec celui de l’Île-de-France, publiés sous « licence mobilités », et le portail de la Métropole demande un compte pour le télécharger. Nous ne savons pas si c’est la raison de son absence.</p>
+<p>C’est la limite d’un fichier fait à la main à partir de centaines de sources : un réseau absent ne fait pas de bruit. Pour une carte nationale, il faut donc vérifier chaque grande ville une par une.</p>
+
+<h2>La fréquentation, un luxe francilien</h2>
+<p>Un arrêt proche ne dit pas si du monde y passe. L’Île-de-France publie, chaque trimestre, le nombre de validations de chaque gare et station, jour par jour, et sa répartition par heure. Pour une boutique, c’est une mesure directe du passage : la gare Saint-Lazare a compté 83 millions de validations de juillet 2025 à juin 2026, Châtelet 53 millions (IDFM, Licence Ouverte 2.0 et ODbL selon les fichiers). Pignon s’en sert pour pondérer chaque station en Île-de-France.</p>
+<p>Ailleurs, deux sources s’en approchent :</p>
+<ul>
+  <li><strong>La SNCF</strong> publie le nombre de voyageurs de chacune de ses 2 998 gares, par an. La série 2025 ne se compare pas aux années d’avant : une correspondance compte désormais comme une descente et une montée.</li>
+  <li><strong>Lille</strong> publie les entrées et les sorties de chaque station de métro, par heure, à partir des cellules de comptage des portiques. C’est la seule grande ville hors Île-de-France que nous ayons trouvée à le faire.</li>
+</ul>
+<p>Même en Île-de-France, la fréquentation par arrêt s’arrête aux gares et stations : pour les bus et les trams, IDFM publie les validations par ligne, pas par arrêt. Toulouse publie un seul chiffre par an pour tout le réseau (201,8 millions de validations en 2025). Lyon, Marseille, Bordeaux et Nantes ne publient rien de comparable.</p>
+<p>Il reste une approche pour toute la France : compter les passages prévus à chaque arrêt, dans les horaires de chaque réseau. C’est une mesure de l’offre, pas des voyageurs. Elle demande de lire plusieurs centaines de fichiers d’horaires, un par réseau.</p>
+
+<h2>Ce que cela ne dit pas</h2>
+<ul>
+  <li><strong>Un arrêt n’est pas un service.</strong> Le fichier national ne dit pas combien de bus passent, ni à quelle heure. Un arrêt de car scolaire et une station de métro comptent pareil.</li>
+  <li><strong>La distance est à vol d’oiseau.</strong> Le trajet à pied est plus long, surtout à la campagne.</li>
+  <li><strong>Le fichier date de janvier 2026,</strong> et il est mis à jour à la main. Un réseau peut y manquer, comme TCL à Lyon, ou y figurer avec d’anciens arrêts.</li>
+  <li><strong>Les arrêts à la demande</strong> (un bus qui ne passe que sur réservation) peuvent y figurer comme des arrêts ordinaires.</li>
+  <li><strong>La population est celle de 2021,</strong> en carrés de 200 m. La densité est celle de la commune entière.</li>
+</ul>
+
+<h2>À retenir</h2>
+<p>La France publie où sont ses arrêts, et chaque réseau publie ses horaires. Mais elle ne publie presque jamais combien de voyageurs y montent : hors des gares, de l’Île-de-France et du métro de Lille, aucune donnée publique ne le dit. Près d’un arrêt, regardez donc combien de bus y passent, et à quelle heure, avant d’en attendre des clients. Dans les communes rurales, un habitant sur trois n’a aucun arrêt à moins de 600 m : vos clients y viendront à pied ou en voiture.</p>
+
+<div class="post-cta">
+  <h2>Et autour de votre adresse ?</h2>
+  <p>Le score de la carte Pignon tient compte des arrêts et des stations proches de chaque quartier. En Île-de-France, il pèse chaque station selon le nombre de voyageurs qui y entrent.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/">Essayer la carte gratuite</a>
+    <a class="ts-btn" href="../../pignon/">Découvrir Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../a-propos/">À propos</a></p>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.141 · 55573cb</small>
+      </div>
+    </footer>
+  </body>
+</html>

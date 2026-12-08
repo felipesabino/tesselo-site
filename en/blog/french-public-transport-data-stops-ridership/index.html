@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public transport in France: 261,000 stops · Tesselo</title>
+    <meta name="description" content="A file of 261,000 stops: 55% of residents of rural communes live within 500 m of one. How many people use them is almost never published." />
+    <meta property="og:title" content="Public transport in France: 261,000 stops · Tesselo" />
+    <meta property="og:description" content="A file of 261,000 stops: 55% of residents of rural communes live within 500 m of one. How many people use them is almost never published." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/en/blog/french-public-transport-data-stops-ridership/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/french-public-transport-data-stops-ridership/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/donnees-transports-en-commun-arrets-frequentation/" />
+    <meta property="og:url" content="https://tesselo.eu/en/blog/french-public-transport-data-stops-ridership/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Public transport in France: every stop is published, almost never how many people use it","description":"No national timetable, but a file of 261,000 stops. 55% of residents of rural communes live within 500 m of one, 100% in Paris. Lyon’s network is missing from the file. And apart from SNCF stations, only Île-de-France and Lille’s metro publish how many passengers enter each station.","datePublished":"2026-12-08","inLanguage":"en","url":"https://tesselo.eu/en/blog/french-public-transport-data-stops-ridership/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/en/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../../assets/vendor/maplibre-gl.css" />
+    <script src="../../../assets/vendor/maplibre-gl.js" defer></script>
+    <script src="../../../assets/postmap.js" defer></script>
+    <script src="../../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../../en/">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../../en/sources/">Our sources</a>
+          <a href="../../../en/blog/">Blog</a>
+          <span class="lang-switch"><a href="../../../blog/donnees-transports-en-commun-arrets-frequentation/" hreflang="fr" lang="fr">Français</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">The blog</a> · 8 December 2026 · <span style="white-space: nowrap">By <a href="../../../en/a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Public transport in France: every stop is published, almost never how many people use it</h1><p class="lead">No national timetable, but a file of 261,000 stops. 55% of residents of rural communes live within 500 m of one, 100% in Paris. Lyon’s network is missing from the file. And apart from SNCF stations, only Île-de-France and Lille’s metro publish how many passengers enter each station.</p></header>
+        <p>When you look for premises, you check whether a bus stop or a station is nearby. In Paris, public data also tells you how many passengers pass through it. Elsewhere in France, it tells you where the stops are and when the buses come, network by network, but almost never how many people board. Here is what each network publishes, and what a national file of stops can already measure.</p>
+
+<h2>No national timetable, but a national file of stops</h2>
+<p>France has no single public transport timetable. Each network publishes its own, in a common format (GTFS: stops, routes, times), on the national access point <a href="https://transport.data.gouv.fr/">transport.data.gouv.fr</a>. To know how many buses call at a stop in Bordeaux, in Rennes and in a village of the Aveyron, you must read three files, from three publishers, sometimes under three licences.</p>
+<p>The access point’s team does publish one file that gathers the stops of every network it knows: “Arrêts de transport en France”. It is a 437 MB file under the Licence Ouverte 2.0, marked experimental. It holds stops only: name, position, network. No routes, no times, no passengers. Its latest version is from 13 January 2026, and it is updated by hand.</p>
+<p>A stop appears once for each network that serves it. After merging stops of the same name less than about 50 m apart, <strong>261,295 stops</strong> remain in mainland France and Corsica, from <strong>402 datasets</strong>.</p>
+
+<h2>What each network publishes</h2>
+<p>We read the data pages of Île-de-France, SNCF, six big cities and one region, on transport.data.gouv.fr and on their own portals, on 1 December 2026. All publish their timetables. Only three publish the number of passengers per station.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Network</th><th>Timetable (licence)</th><th>Real time</th><th>Passengers per stop</th><th>Passengers per line or network</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://data.iledefrance-mobilites.fr/explore/dataset/validations-reseau-ferre-nombre-validations-par-jour-2eme-trimestre/">Île-de-France (IDFM)</a></td><td>Yes (licence mobilités)</td><td>Yes</td><td><strong>Yes, rail, metro and RER stations</strong>: validations per day, and an hourly profile</td><td>Bus and tram: per line and per day</td></tr>
+    <tr><td><a href="https://ressources.data.sncf.com/explore/dataset/frequentation-gares/">SNCF</a></td><td>Yes (ODbL)</td><td>Yes</td><td><strong>Yes, stations</strong>: passengers per year</td><td>–</td></tr>
+    <tr><td><a href="https://data.lillemetropole.fr/catalogue/dataset/1d0066db-faea-4421-9677-9c37c25c1c73">Lille (Ilévia)</a></td><td>Yes (Licence Ouverte)</td><td>Yes</td><td><strong>Yes, metro</strong>: entries and exits per hour</td><td>Validations per month and per mode</td></tr>
+    <tr><td><a href="https://data.toulouse-metropole.fr/explore/dataset/validation-tisseo/">Toulouse (Tisséo)</a></td><td>Yes (ODbL)</td><td>Yes</td><td>No</td><td>Network total per year</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-transports-en-commun-lyonnais">Lyon (TCL)</a></td><td>Yes (licence mobilités, account needed)</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone">Marseille (RTM, Métropole)</a></td><td>Yes (Licence Ouverte)</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite">Bordeaux (TBM)</a></td><td>Yes (Licence Ouverte)</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/reseau-de-transports-collectifs-naolib">Nantes (Naolib)</a></td><td>Yes (Licence Ouverte or ODbL, depending on the portal)</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td><a href="https://transport.data.gouv.fr/datasets/base-de-donnees-multimodale-transports-publics-en-bretagne-korrigo-gtfs">Brittany (BreizhGo, all networks)</a></td><td>Yes (ODbL)</td><td>Regional coaches</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">“No” means: we did not find it on transport.data.gouv.fr, data.gouv.fr or the network’s portal. Real time: vehicle positions or next departures. For comparison, Pays de la Loire publishes <a href="https://www.data.gouv.fr/datasets/frequentation-cars-regionaux-et-ter-des-pays-de-la-loire">ridership of its coach and TER lines</a>. Sources: the linked pages, read on 1 December 2026.</p>
+
+<p>Licences vary too. Of the access point’s 499 public transport datasets, 317 are under the Licence Ouverte 2.0 and <strong>164 under the ODbL</strong>, which requires a database derived from them to be shared under the same licence. Two are under the “licence mobilités”: Île-de-France and Lyon.</p>
+
+<h2>How many residents live near a stop?</h2>
+<p>We laid these stops over INSEE’s population map, cut into 200 m squares. For each square, we measure the straight-line distance to the closest stop.</p>
+
+<figure class="chart">
+  <p class="chart-title">Share of residents within 300 m and 500 m of a public transport stop</p>
+  <script type="application/json">{"type": "bars", "labels": ["Paris", "Marseille", "Toulouse", "Nice", "Nantes", "Montpellier", "Strasbourg", "Bordeaux", "Lille", "Other very dense communes", "Dense communes", "Intermediate communes", "Rural communes"], "series": [{"name": "Within 300 m", "values": [100, 94, 92, 99, 96, 93, 96, 99, 93, 96, 92, 74, 39]}, {"name": "Within 500 m", "values": [100, 99, 100, 100, 100, 100, 100, 100, 100, 100, 99, 88, 55]}], "unit": "%"}</script>
+  <figcaption class="note">Straight-line distance from the centre of each inhabited 200 m square to the closest stop, whatever the number of departures. Commune density in residents per km²: very dense, 5,000 and more; dense, 1,500 to 5,000; intermediate, 300 to 1,500; rural, under 300. The classes leave out the big cities of the chart and the Lyon metropolis, whose network is missing from the file. Sources: transport.data.gouv.fr, “Arrêts de transport en France”, file of 13 January 2026 (Licence Ouverte 2.0); INSEE, population in 200 m squares, 2021; IGN, communes (Licence Ouverte 2.0).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>In cities, almost everyone lives near a stop.</strong> In Paris, Toulouse, Nantes, Bordeaux or Lille, 100% of residents are within 500 m of a stop, and more than 90% within 300 m.</li>
+  <li><strong>In intermediate communes, 88%</strong> of residents are within 500 m of a stop.</li>
+  <li><strong>In rural communes, 55%.</strong> One resident in three (35%) has no stop within 600 m.</li>
+</ul>
+
+<p>The number of stops per resident says something else entirely. Rural communes have <strong>4.5 stops per 1,000 residents</strong>, Paris 1.6. A school coach stop served twice a day counts as much as a metro station. The national file cannot tell them apart: it has no times.</p>
+
+<figure class="postmap" data-src="../../../assets/data/transit-stops-france.json" data-label="Map of France: share of residents within 500 m of a stop, per 10 km square">
+  <p class="chart-title">Share of residents within 500 m of a stop, per 10 km square</p>
+  <figcaption class="note">Hover or tap a square to read its share and its number of residents. Only squares with 200 residents or more are drawn. Straight-line distance, whatever the number of departures. In grey, the Lyon metropolis: its TCL network is missing from the national file. Sources: transport.data.gouv.fr, “Arrêts de transport en France”, file of 13 January 2026 (Licence Ouverte 2.0); INSEE, population in 200 m squares, 2021. Base map © OpenStreetMap (ODbL), OpenFreeMap.</figcaption>
+</figure>
+
+<p>The map shows wide gaps between regions. In Hauts-de-France, 87% of residents of rural communes live within 500 m of a stop, and 69% in Grand Est. In Normandy it is 38%, in Nouvelle-Aquitaine 41%, in Bourgogne-Franche-Comté 42%. Part of this gap probably comes from what each region publishes, school coaches included, more than from the real service.</p>
+
+<h2>A gap of 1.3 million residents: Lyon</h2>
+<p>In the January 2026 file, the city of Lyon has 37 stops, and the 57 other communes of the metropolis 117 in all. These are regional coach stops and railway stations. According to this file, only 17% of the Lyon metropolis’s 1.3 million residents have a stop within 500 m. The TCL network is not in it, although its timetables are published separately.</p>
+<p>Its timetable file is one of two, with Île-de-France’s, published under the “licence mobilités”, and the metropolis’s portal asks for an account to download it. We do not know whether this is why it is missing.</p>
+<p>This is the limit of a file made by hand from hundreds of sources: a missing network makes no noise. For a national map, each big city must therefore be checked one by one.</p>
+
+<h2>Ridership, an Île-de-France luxury</h2>
+<p>A nearby stop does not tell you whether people pass through it. Île-de-France publishes, every quarter, the number of validations at each station, day by day, and how they spread over the hours. For a shop, it is a direct measure of footfall: Saint-Lazare station counted 83 million validations from July 2025 to June 2026, Châtelet 53 million (IDFM, Licence Ouverte 2.0 or ODbL depending on the file). Pignon uses it to weigh each station in Île-de-France.</p>
+<p>Elsewhere, two sources come close:</p>
+<ul>
+  <li><strong>SNCF</strong> publishes the number of passengers at each of its 2,998 stations, per year. The 2025 series cannot be compared with earlier years: a connection now counts as one alighting and one boarding.</li>
+  <li><strong>Lille</strong> publishes the entries and exits of each metro station, per hour, from the counting cells at the gates. It is the only big city outside Île-de-France that we found doing so.</li>
+</ul>
+<p>Even in Île-de-France, ridership per stop stops at the stations: for buses and trams, IDFM publishes validations per line, not per stop. Toulouse publishes one figure a year for the whole network (201.8 million validations in 2025). Lyon, Marseille, Bordeaux and Nantes publish nothing comparable.</p>
+<p>One approach remains for all of France: count the departures planned at each stop, in each network’s timetable. It measures service, not passengers. It means reading several hundred timetable files, one per network.</p>
+
+<h2>What this does not say</h2>
+<ul>
+  <li><strong>A stop is not a service.</strong> The national file does not say how many buses call, nor when. A school coach stop and a metro station count the same.</li>
+  <li><strong>The distance is a straight line.</strong> The walk is longer, especially in the countryside.</li>
+  <li><strong>The file dates from January 2026,</strong> and it is updated by hand. A network can be missing, as TCL in Lyon, or appear with old stops.</li>
+  <li><strong>On-demand stops</strong> (a bus that only comes when booked) can appear as ordinary stops.</li>
+  <li><strong>The population is from 2021,</strong> in 200 m squares. The density is that of the whole commune.</li>
+</ul>
+
+<h2>Key points</h2>
+<p>France publishes where its stops are, and each network publishes its timetable. But it almost never publishes how many passengers board: outside railway stations, Île-de-France and Lille’s metro, no public data says. Near a stop, check how many buses call, and when, before you expect customers from it. In rural communes, one resident in three has no stop within 600 m: your customers there will come on foot or by car.</p>
+
+<div class="post-cta">
+  <h2>And around your address?</h2>
+  <p>The Pignon map’s score takes into account the stops and stations near each neighbourhood. In Île-de-France, it weighs each station by the number of passengers who enter it.</p>
+  <div class="actions">
+    <a class="ts-btn product" href="https://pignon.tesselo.eu/?lang=en">Try the free map</a>
+    <a class="ts-btn" href="../../../pignon/">Discover Pignon</a>
+  </div>
+</div>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · official public data</span>
+        <p><a href="../../../en/a-propos/">About</a></p>
+        <p><a href="../../../en/mentions-legales/">Legal notice</a></p>
+        <small class="version-note">v0.2.141 · 55573cb</small>
+      </div>
+    </footer>
+  </body>
+</html>
