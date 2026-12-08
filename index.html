@@ -6,8 +6,15 @@
     <title>Tesselo · Les données publiques, enfin lisibles</title>
     <meta name="description" content="Tesselo assemble les données publiques officielles françaises (registres d’entreprises, recensement, ventes immobilières) et en tire des produits simples à lire, chaque chiffre expliqué." />
     <meta name="theme-color" content="#f3ecdf" />
-    <link rel="alternate" hreflang="fr" href="" />
-    <link rel="alternate" hreflang="en" href="en/" />
+    <meta property="og:title" content="Tesselo · Les données publiques, enfin lisibles" />
+    <meta property="og:description" content="Tesselo assemble les données publiques officielles françaises (registres d’entreprises, recensement, ventes immobilières) et en tire des produits simples à lire, chaque chiffre expliqué." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://tesselo.eu/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/" />
+    <meta property="og:url" content="https://tesselo.eu/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tesselo.eu/#organization","name":"Tesselo","legalName":"Studio Sabino","url":"https://tesselo.eu/","email":"contact@tesselo.eu","description":"Tesselo assemble les données publiques officielles françaises (registres d’entreprises, recensement, ventes immobilières) et en tire des produits simples à lire, chaque chiffre expliqué."},{"@type":"WebSite","@id":"https://tesselo.eu/#website","name":"Tesselo","url":"https://tesselo.eu/","inLanguage":["fr","en"],"publisher":{"@id":"https://tesselo.eu/#organization"}}]}</script>
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts.css" />
     <link rel="stylesheet" href="assets/theme.css" />
@@ -117,7 +124,11 @@
       }
       @media (max-width: 620px) {
         .hub .ts-header .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; row-gap: 10px; }
+        .hub .ts-header .wrap { position: relative; }
         .hub .ts-header nav { margin-left: 0; padding: 3px; max-width: 100%; overflow-x: auto; }
+        /* The language link leaves the pill for the brand's row, so the pill fits a 390 px phone without clipping. */
+        .hub .ts-header .lang-switch { position: absolute; top: 8px; right: var(--gut); }
+        .hub .ts-header nav .lang-switch a { background: var(--surface); }
         .hub .ts-header nav a, .hub .lang-switch a { padding: 7px 10px; font-size: 13px; }
         /* The button keeps its name for screen readers when only its arrow shows. */
         .hub .ts-search button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -173,7 +184,7 @@
             <p class="map-lead">Nos 60 sources nationales ont des données pour chaque département. Des sources locales s’y ajoutent (Île-de-France, Paris).</p>
             <ul class="map-key"><li><i style="background:#14213d"></i>60 sources nationales : tous les départements</li><li><i style="background:color-mix(in srgb, #c03f1c 73%, #14213d)"></i>+ 1 source locale : 7 départements</li><li><i style="background:color-mix(in srgb, #c03f1c 100%, #14213d)"></i>+ 7 sources locales : 1 département</li></ul>
             <figcaption>
-              <p>Sources ayant des données pour chaque département de France métropolitaine, au 7 décembre 2026.</p>
+              <p>Sources ayant des données pour chaque département de France métropolitaine, au 8 décembre 2026.</p>
               <p>67 sources : 64 publiées par 24 organismes publics, 3 par des communautés ouvertes (OpenStreetMap, Overture Maps). <a class="arrow" href="sources/">Voir toutes nos sources</a></p>
               <p><a class="arrow" href="https://search.tesselo.eu/carte">Explorer la carte</a></p>
             </figcaption>
@@ -229,8 +240,9 @@
         <p><a href="sources/">Nos sources</a></p>
         <p><a href="blog/">Le blog</a></p>
         <p>Contact : <a href="mailto:contact@tesselo.eu">contact@tesselo.eu</a></p>
+        <p><a href="a-propos/">À propos</a></p>
         <p><a href="mentions-legales/">Mentions légales</a></p>
-        <small class="version-note">v0.2.132 · f97ccb4</small>
+        <small class="version-note">v0.2.137 · afd6f15</small>
       </div>
     </footer>
     <script>
