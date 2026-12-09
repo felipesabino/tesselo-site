@@ -153,7 +153,7 @@
         <a class="src" href="#ign-communes" aria-haspopup="dialog"><span class="src-name">Communes et arrondissements (contours)</span>
         <span class="src-by">IGN (ADMIN EXPRESS)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
-<li data-level="country" data-resolution="record" data-products="">
+<li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#inpi-accounts" aria-haspopup="dialog"><span class="src-name">Comptes annuels des sociétés</span>
         <span class="src-by">INPI (Registre national des entreprises)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
@@ -193,7 +193,7 @@
         <a class="src" href="#sirene-companies" aria-haspopup="dialog"><span class="src-name">Entreprises (SIRENE)</span>
         <span class="src-by">INSEE (répertoire SIRENE)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
-<li data-level="country" data-resolution="country" data-products="">
+<li data-level="country" data-resolution="country" data-products="search">
         <a class="src" href="#insee-esane" aria-haspopup="dialog"><span class="src-name">Entreprises et chiffre d’affaires par activité (Ésane)</span>
         <span class="src-by">INSEE (Ésane)</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Chiffres nationaux</span></span></a></li>
@@ -400,7 +400,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les annonces officielles de la vie des entreprises : créations, ventes de fonds de commerce, procédures collectives, radiations.</p>
         <h3>Ce qu’elle contient</h3><p>type d’annonce, date, entreprise (SIREN), tribunal, prix de vente d’un fonds</p>
-        <p class="small muted">Tables de données : <code>company_notices</code></p>
+        <p class="small muted">Tables de données : <code>company_notices</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Aucun nom de personne n’est gardé, ni le texte libre. Le prix de vente est lu dans le texte de l’annonce : celui du fonds, pas des murs.</p>
         <h3>Producteur</h3><p>DILA · <a href="https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/" rel="noopener">bodacc-datadila.opendatasoft.com ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : DILA</span></p>
@@ -508,7 +508,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Toutes les communes et arrondissements municipaux, avec leur contour.</p>
         <h3>Ce qu’elle contient</h3><p>code, nom, département, région, contour</p>
-        <p class="small muted">Tables de données : <code>communes</code>, <code>arrondissements</code></p>
+        <p class="small muted">Tables de données : <code>communes</code>, <code>arrondissements</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Producteur</h3><p>IGN (ADMIN EXPRESS) · <a href="https://geoservices.ign.fr/adminexpress" rel="noopener">geoservices.ign.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : IGN (ADMIN EXPRESS)</span></p>
@@ -520,7 +520,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les chiffres clés des comptes que les sociétés déposent au greffe.</p>
         <h3>Ce qu’elle contient</h3><p>chiffre d’affaires, résultat net, total du bilan, date de clôture et de dépôt</p>
-        <p class="small muted">Tables de données : <code>company_accounts</code></p>
+        <p class="small muted">Tables de données : <code>company_accounts</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Les comptes déclarés confidentiels n’ont pas de chiffres, comme la loi le prévoit ; les documents PDF ne sont pas repris.</p>
         <h3>Producteur</h3><p>INPI (Registre national des entreprises) · <a href="https://data.inpi.fr/content/editorial/licences_reutilisation_donnees_inpi" rel="noopener">data.inpi.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://data.inpi.fr/content/editorial/licences_reutilisation_donnees_inpi" rel="noopener">Licence homologuée de l’INPI : réutilisation libre et gratuite, y compris commerciale, en citant la source et la date de dernière mise à jour.</a><br/><span class="small muted">Crédit : INPI (Registre national des entreprises)</span></p>
@@ -580,7 +580,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les faits enregistrés par la police et la gendarmerie, par commune, département et région.</p>
         <h3>Ce qu’elle contient</h3><p>type de fait, année, nombre, taux pour 1 000 habitants</p>
-        <p class="small muted">Tables de données : <code>crime_communes</code>, <code>crime_departements</code>, <code>crime_regions</code></p>
+        <p class="small muted">Tables de données : <code>crime_communes</code>, <code>crime_departements</code>, <code>crime_regions</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Sous un seuil fixé par le ministère, les chiffres d’une commune sont masqués.</p>
         <h3>Producteur</h3><p>SSMSI (ministère de l’Intérieur) · <a href="https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : SSMSI (ministère de l’Intérieur)</span></p>
@@ -616,7 +616,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Le nombre d’emplois dans chaque commune, là où les gens travaillent.</p>
         <h3>Ce qu’elle contient</h3><p>commune, emplois par secteur et par statut</p>
-        <p class="small muted">Tables de données : <code>jobs</code></p>
+        <p class="small muted">Tables de données : <code>jobs</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Publié par commune ; la répartition par quartier est une estimation de nos produits, signalée comme telle.</p>
         <h3>Producteur</h3><p>INSEE (recensement) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_RP_EMPLOI_LT_PRINC" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (recensement)</span></p>
@@ -628,7 +628,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Chaque entreprise : forme juridique, taille, activité principale.</p>
         <h3>Ce qu’elle contient</h3><p>SIREN, raison sociale (sociétés seulement), forme juridique, taille, activité, dates</p>
-        <p class="small muted">Tables de données : <code>companies</code>, <code>companies_hidden</code></p>
+        <p class="small muted">Tables de données : <code>companies</code>, <code>companies_hidden</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Le nom d’un entrepreneur individuel n’est jamais lu ; les entreprises non diffusibles sont écartées.</p>
         <h3>Producteur</h3><p>INSEE (répertoire SIRENE) · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (répertoire SIRENE)</span></p>
@@ -640,7 +640,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Pour chaque activité, le nombre d’entreprises et leur chiffre d’affaires total en France.</p>
         <h3>Ce qu’elle contient</h3><p>activité, nombre d’entreprises, chiffre d’affaires hors taxes</p>
-        <p class="small muted">Tables de données : <code>businesses_by_activity</code></p>
+        <p class="small muted">Tables de données : <code>businesses_by_activity</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Données nationales seulement ; certaines valeurs sont masquées par l’INSEE (secret statistique).</p>
         <h3>Producteur</h3><p>INSEE (Ésane) · <a href="https://www.insee.fr/fr/statistiques/8611562?sommaire=8611642" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (Ésane)</span></p>
@@ -664,7 +664,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Écoles, médecins, pharmacies, commerces, équipements sportifs et services publics, chacun à sa place.</p>
         <h3>Ce qu’elle contient</h3><p>type d’équipement, commune, position</p>
-        <p class="small muted">Tables de données : <code>facilities</code></p>
+        <p class="small muted">Tables de données : <code>facilities</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Aucun nom n’est gardé, et les équipements non diffusibles sont écartés.</p>
         <h3>Producteur</h3><p>INSEE (Base permanente des équipements) · <a href="https://www.insee.fr/fr/statistiques/8217525" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (Base permanente des équipements)</span></p>
@@ -676,7 +676,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Chaque établissement d’entreprise, ouvert ou fermé, avec sa position.</p>
         <h3>Ce qu’elle contient</h3><p>activité, enseigne, adresse, dates d’ouverture et de fermeture, effectif, position</p>
-        <p class="small muted">Tables de données : <code>establishments</code>, <code>establishments_hidden</code></p>
+        <p class="small muted">Tables de données : <code>establishments</code>, <code>establishments_hidden</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code>, <code>tourism_nearby</code></p>
         <h3>À savoir</h3><p>Les établissements non diffusibles sont écartés, et le nom d’usage n’est pas publié (pour un entrepreneur individuel, c’est son nom).</p>
         <h3>Producteur</h3><p>INSEE (répertoire SIRENE) · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (répertoire SIRENE)</span></p>
@@ -688,7 +688,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les chiffres de l’INSEE pour chaque région et département : population, naissances, PIB, emploi, entreprises et créations, salariés, salaires, niveau de vie et pauvreté, nuitées touristiques.</p>
         <h3>Ce qu’elle contient</h3><p>territoire, indicateur, détail (sexe, âge, secteur, forme juridique…), période, valeur, unité, date du fichier</p>
-        <p class="small muted">Tables de données : <code>area_indicators</code></p>
+        <p class="small muted">Tables de données : <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Le PIB et les nuitées sont publiés par région seulement. Le niveau de vie manque pour la Guadeloupe, la Martinique, la Guyane et Mayotte. Les dernières années sont souvent provisoires.</p>
         <h3>Producteur</h3><p>INSEE · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE</span></p>
@@ -748,7 +748,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>La population et les revenus sur une grille de carrés de 200 m de côté.</p>
         <h3>Ce qu’elle contient</h3><p>habitants, ménages, âges, niveau de vie, ménages pauvres, logements</p>
-        <p class="small muted">Tables de données : <code>grid_200m</code></p>
+        <p class="small muted">Tables de données : <code>grid_200m</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Seuls les carreaux habités sont publiés ; l’INSEE modifie certaines valeurs des plus petits carreaux pour le secret statistique.</p>
         <h3>Producteur</h3><p>INSEE (Filosofi) · <a href="https://www.insee.fr/fr/statistiques/8735162" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (Filosofi)</span></p>
@@ -892,7 +892,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les immeubles classés ou inscrits au titre des monuments historiques.</p>
         <h3>Ce qu’elle contient</h3><p>référence, nom, type, protection et dates, propriétaire (public ou privé), siècle, commune, position</p>
-        <p class="small muted">Tables de données : <code>monuments</code></p>
+        <p class="small muted">Tables de données : <code>monuments</code>, <code>tourism_nearby</code></p>
         <h3>À savoir</h3><p>La commune est celle de la date de protection ; environ 5 % des monuments n’ont pas de position.</p>
         <h3>Producteur</h3><p>Ministère de la Culture, base Mérimée (POP) · <a href="https://www.data.gouv.fr/datasets/immeubles-proteges-au-titre-des-monuments-historiques-2/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère de la Culture, base Mérimée (POP)</span></p>
@@ -904,7 +904,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les musées qui portent l’appellation « Musée de France ».</p>
         <h3>Ce qu’elle contient</h3><p>identifiant, nom, ville, thèmes, protection du bâtiment, références Mérimée du bâtiment, position</p>
-        <p class="small muted">Tables de données : <code>museums</code></p>
+        <p class="small muted">Tables de données : <code>museums</code>, <code>tourism_nearby</code></p>
         <h3>À savoir</h3><p>Seuls les musées labellisés ; pas de code commune, placés par leur position.</p>
         <h3>Producteur</h3><p>Ministère de la Culture, Muséofile · <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère de la Culture, Muséofile</span></p>
@@ -916,7 +916,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Le nombre de naissances chaque année, selon la commune de résidence de la mère.</p>
         <h3>Ce qu’elle contient</h3><p>commune, année, naissances</p>
-        <p class="small muted">Tables de données : <code>births</code></p>
+        <p class="small muted">Tables de données : <code>births</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Producteur</h3><p>INSEE (état civil) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_ETAT_CIVIL_NAIS_COMMUNES" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (état civil)</span></p>
@@ -976,7 +976,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Chaque permis de construire ou d’aménager qui crée des logements ou des surfaces d’activité.</p>
         <h3>Ce qu’elle contient</h3><p>type de permis, état, dates, logements, surfaces, adresse du terrain, parcelles</p>
-        <p class="small muted">Tables de données : <code>permits_housing</code>, <code>permits_nonresidential</code></p>
+        <p class="small muted">Tables de données : <code>permits_housing</code>, <code>permits_nonresidential</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Le demandeur n’est gardé que si c’est une société. À Paris, Lyon et Marseille, les parcelles ne sont pas reliées (sans arrondissement dans le fichier).</p>
         <h3>Producteur</h3><p>SDES, ministère de la Transition écologique · <a href="https://www.data.gouv.fr/datasets/liste-des-permis-de-construire-et-autres-autorisations-durbanisme" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : SDES, ministère de la Transition écologique</span></p>
@@ -1000,7 +1000,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>La population de chaque quartier en 2017, pour mesurer son évolution.</p>
         <h3>Ce qu’elle contient</h3><p>population par âge</p>
-        <p class="small muted">Tables de données : <code>census_population_2017</code></p>
+        <p class="small muted">Tables de données : <code>census_population_2017</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Quartiers de 2019 : certains codes ont changé depuis.</p>
         <h3>Producteur</h3><p>INSEE (recensement) · <a href="https://www.insee.fr/fr/statistiques/4799309" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (recensement)</span></p>
@@ -1024,7 +1024,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les habitants, logements, ménages, diplômes et emplois de chaque quartier.</p>
         <h3>Ce qu’elle contient</h3><p>population par âge, logements, ménages, diplômes, actifs et chômeurs</p>
-        <p class="small muted">Tables de données : <code>census_population</code>, <code>census_housing</code>, <code>census_households</code>, <code>census_activity</code>, <code>census_education</code></p>
+        <p class="small muted">Tables de données : <code>census_population</code>, <code>census_housing</code>, <code>census_households</code>, <code>census_activity</code>, <code>census_education</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Le recensement est un sondage : les nombres sont des estimations de l’INSEE, souvent non entières.</p>
         <h3>Producteur</h3><p>INSEE (recensement de la population) · <a href="https://www.insee.fr/fr/statistiques/8647014" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (recensement de la population)</span></p>
@@ -1084,7 +1084,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les chiffres clés de chaque région et département : chômage, emploi salarié, défaillances d’entreprises, voitures neuves, élèves, apprentis, recherche, occupation du sol, licences sportives, budget des régions.</p>
         <h3>Ce qu’elle contient</h3><p>territoire, indicateur, détail (sexe, âge, secteur…), période, valeur, unité, date de mise à jour</p>
-        <p class="small muted">Tables de données : <code>area_indicators</code></p>
+        <p class="small muted">Tables de données : <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Mayotte manque pour le chômage, l’emploi salarié et les défaillances. La recherche n’est publiée que par région. Élèves et étudiants sont publiés en milliers.</p>
         <h3>Producteur</h3><p>INSEE, avec la DEPP, le SIES, le SDES, l’Agreste, l’INJEP, la DGCL et la Banque de France · <a href="https://www.insee.fr/fr/information/2868055" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE, avec la DEPP, le SIES, le SDES, l’Agreste, l’INJEP, la DGCL et la Banque de France</span></p>
@@ -1120,7 +1120,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Les mêmes chiffres pour toutes les régions de l’Union européenne : densité, PIB, taux d’emploi, revenu des ménages, recherche, nuitées. Ils situent chaque région et département parmi les régions de l’UE.</p>
         <h3>Ce qu’elle contient</h3><p>région (code NUTS), indicateur, année, valeur, unité, date de mise à jour</p>
-        <p class="small muted">Tables de données : <code>area_indicators</code></p>
+        <p class="small muted">Tables de données : <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>Les régions françaises sont des régions NUTS 1, les départements des régions NUTS 3. Les régions d’outre-mer n’ont pas de rang européen. Source : Eurostat (CC BY 4.0).</p>
         <h3>Producteur</h3><p>Eurostat · <a href="https://ec.europa.eu/eurostat/web/regions/database" rel="noopener">ec.europa.eu ↗</a></p>
         <h3>Licence</h3><p><a href="https://ec.europa.eu/eurostat/help/copyright-notice" rel="noopener">CC BY 4.0 (décision 2011/833/UE) : réutilisation libre, y compris commerciale, en citant « Source : Eurostat » et en signalant les modifications.</a><br/><span class="small muted">Crédit : Eurostat</span></p>
@@ -1156,7 +1156,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Où travaillent les actifs de chaque commune, et comment ils s’y rendent.</p>
         <h3>Ce qu’elle contient</h3><p>commune de résidence, lieu de travail, mode de transport, nombre d’actifs</p>
-        <p class="small muted">Tables de données : <code>commuting</code></p>
+        <p class="small muted">Tables de données : <code>commuting</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Producteur</h3><p>INSEE (recensement) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_RP_NAVETTES_PRINC" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE (recensement)</span></p>
@@ -1168,7 +1168,7 @@
         <p class="kind"><span class="ts-tag">officielle</span></p>
         <p>Chaque vente de bien immobilier enregistrée par les services fiscaux.</p>
         <h3>Ce qu’elle contient</h3><p>date, prix, type de bien, surface, nombre de pièces, parcelle, position</p>
-        <p class="small muted">Tables de données : <code>property_sales</code></p>
+        <p class="small muted">Tables de données : <code>property_sales</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>À savoir</h3><p>L’Alsace-Moselle et Mayotte ne sont pas publiées : absentes, jamais à zéro.</p>
         <h3>Producteur</h3><p>DGFiP, géolocalisé par Etalab · <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : DGFiP, géolocalisé par Etalab</span></p>
@@ -1247,7 +1247,7 @@
         <p><a href="../a-propos/">À propos</a></p>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.142 · 4683e4f</small>
+        <small class="version-note">v0.2.159 · 6c571fd</small>
       </div>
     </footer>
   </body>

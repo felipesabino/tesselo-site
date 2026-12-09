@@ -137,7 +137,7 @@
         <a class="src" href="#sirene" aria-haspopup="dialog"><span class="src-name">Business sites and shops (SIRENE)</span>
         <span class="src-by">INSEE (SIRENE register)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Exact place</span></span></a></li>
-<li data-level="country" data-resolution="country" data-products="">
+<li data-level="country" data-resolution="country" data-products="search">
         <a class="src" href="#insee-esane" aria-haspopup="dialog"><span class="src-name">Businesses and sales per activity (Ésane)</span>
         <span class="src-by">INSEE (Ésane)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">National figures</span></span></a></li>
@@ -173,7 +173,7 @@
         <a class="src" href="#rne-legal-directors" aria-haspopup="dialog"><span class="src-name">Companies directing other companies</span>
         <span class="src-by">INPI (national business register)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per record (company, notice, contract)</span></span></a></li>
-<li data-level="country" data-resolution="record" data-products="">
+<li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#inpi-accounts" aria-haspopup="dialog"><span class="src-name">Companies’ annual accounts</span>
         <span class="src-by">INPI (national business register)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per record (company, notice, contract)</span></span></a></li>
@@ -424,7 +424,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>The number of births each year, by the mother’s commune of residence.</p>
         <h3>What it holds</h3><p>commune, year, births</p>
-        <p class="small muted">Data tables: <code>births</code></p>
+        <p class="small muted">Data tables: <code>births</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Publisher</h3><p>INSEE (civil registration) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_ETAT_CIVIL_NAIS_COMMUNES" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (civil registration)</span></p>
@@ -436,7 +436,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Every building or development permit that creates homes or business floor space.</p>
         <h3>What it holds</h3><p>kind of permit, state, dates, homes, floor space, land address, parcels</p>
-        <p class="small muted">Data tables: <code>permits_housing</code>, <code>permits_nonresidential</code></p>
+        <p class="small muted">Data tables: <code>permits_housing</code>, <code>permits_nonresidential</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>The applicant is kept only for a company. In Paris, Lyon and Marseille, parcels are not linked (the file has no arrondissement).</p>
         <h3>Publisher</h3><p>SDES, Ministry of Ecological Transition · <a href="https://www.data.gouv.fr/datasets/liste-des-permis-de-construire-et-autres-autorisations-durbanisme" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: SDES, Ministry of Ecological Transition</span></p>
@@ -460,7 +460,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Every business site, open or closed, with its position.</p>
         <h3>What it holds</h3><p>activity, shop sign, address, opening and closing dates, staff band, position</p>
-        <p class="small muted">Data tables: <code>establishments</code>, <code>establishments_hidden</code></p>
+        <p class="small muted">Data tables: <code>establishments</code>, <code>establishments_hidden</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code>, <code>tourism_nearby</code></p>
         <h3>Good to know</h3><p>Sites not open for public distribution are left out, and the usual name is not published (for a sole trader, it is their name).</p>
         <h3>Publisher</h3><p>INSEE (SIRENE register) · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (SIRENE register)</span></p>
@@ -472,7 +472,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>For each activity, the number of businesses and their total sales in France.</p>
         <h3>What it holds</h3><p>activity, number of businesses, sales before tax</p>
-        <p class="small muted">Data tables: <code>businesses_by_activity</code></p>
+        <p class="small muted">Data tables: <code>businesses_by_activity</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>National figures only; some values are withheld by INSEE (statistical secrecy).</p>
         <h3>Publisher</h3><p>INSEE (Ésane) · <a href="https://www.insee.fr/fr/statistiques/8611562?sommaire=8611642" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (Ésane)</span></p>
@@ -496,7 +496,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>The residents, homes, households, education and jobs of each neighbourhood.</p>
         <h3>What it holds</h3><p>population by age, homes, households, education, workers and unemployed</p>
-        <p class="small muted">Data tables: <code>census_population</code>, <code>census_housing</code>, <code>census_households</code>, <code>census_activity</code>, <code>census_education</code></p>
+        <p class="small muted">Data tables: <code>census_population</code>, <code>census_housing</code>, <code>census_households</code>, <code>census_activity</code>, <code>census_education</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>The census is a survey: counts are INSEE estimates, often fractional.</p>
         <h3>Publisher</h3><p>INSEE (population census) · <a href="https://www.insee.fr/fr/statistiques/8647014" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (population census)</span></p>
@@ -544,7 +544,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Every commune and municipal arrondissement, with its outline.</p>
         <h3>What it holds</h3><p>code, name, département, region, outline</p>
-        <p class="small muted">Data tables: <code>communes</code>, <code>arrondissements</code></p>
+        <p class="small muted">Data tables: <code>communes</code>, <code>arrondissements</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Publisher</h3><p>IGN (ADMIN EXPRESS) · <a href="https://geoservices.ign.fr/adminexpress" rel="noopener">geoservices.ign.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: IGN (ADMIN EXPRESS)</span></p>
@@ -556,7 +556,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Every company: legal form, size, main activity.</p>
         <h3>What it holds</h3><p>SIREN, company name (companies only), legal form, size, activity, dates</p>
-        <p class="small muted">Data tables: <code>companies</code>, <code>companies_hidden</code></p>
+        <p class="small muted">Data tables: <code>companies</code>, <code>companies_hidden</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>A sole trader’s name is never read; companies not open for distribution are left out.</p>
         <h3>Publisher</h3><p>INSEE (SIRENE register) · <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (SIRENE register)</span></p>
@@ -580,7 +580,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>The key figures of the accounts companies file at the court registry.</p>
         <h3>What it holds</h3><p>turnover, net result, balance-sheet total, closing and filing dates</p>
-        <p class="small muted">Data tables: <code>company_accounts</code></p>
+        <p class="small muted">Data tables: <code>company_accounts</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Accounts filed as confidential have no figures, as the law provides; the PDF documents are not reused.</p>
         <h3>Publisher</h3><p>INPI (national business register) · <a href="https://data.inpi.fr/content/editorial/licences_reutilisation_donnees_inpi" rel="noopener">data.inpi.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://data.inpi.fr/content/editorial/licences_reutilisation_donnees_inpi" rel="noopener">INPI’s approved licence: free reuse, commercial use included, citing the source and the date of last update.</a><br/><span class="small muted">Credit: INPI (national business register)</span></p>
@@ -604,7 +604,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Official notices in a company’s life: creations, business sales, insolvency proceedings, deregistrations.</p>
         <h3>What it holds</h3><p>kind of notice, date, company (SIREN), court, sale price of a business</p>
-        <p class="small muted">Data tables: <code>company_notices</code></p>
+        <p class="small muted">Data tables: <code>company_notices</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>No person’s name is kept, nor the free text. The sale price is read from the notice text: the business, not the walls.</p>
         <h3>Publisher</h3><p>DILA · <a href="https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/" rel="noopener">bodacc-datadila.opendatasoft.com ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: DILA</span></p>
@@ -640,7 +640,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>The same figures for every region of the European Union: density, GDP, employment rate, household income, research, tourist nights. They place each région and département among EU regions.</p>
         <h3>What it holds</h3><p>region (NUTS code), indicator, year, value, unit, update date</p>
-        <p class="small muted">Data tables: <code>area_indicators</code></p>
+        <p class="small muted">Data tables: <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>French régions are NUTS 1 regions, départements NUTS 3 regions. The overseas régions have no EU rank. Source: Eurostat (CC BY 4.0).</p>
         <h3>Publisher</h3><p>Eurostat · <a href="https://ec.europa.eu/eurostat/web/regions/database" rel="noopener">ec.europa.eu ↗</a></p>
         <h3>Licence</h3><p><a href="https://ec.europa.eu/eurostat/help/copyright-notice" rel="noopener">CC BY 4.0 (Decision 2011/833/EU): free reuse, commercial use included, crediting &quot;Source: Eurostat&quot; and flagging changes.</a><br/><span class="small muted">Credit: Eurostat</span></p>
@@ -652,7 +652,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Schools, doctors, pharmacies, shops, sports grounds and public services, each at its place.</p>
         <h3>What it holds</h3><p>type of facility, commune, position</p>
-        <p class="small muted">Data tables: <code>facilities</code></p>
+        <p class="small muted">Data tables: <code>facilities</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>No names are kept, and facilities not open for distribution are left out.</p>
         <h3>Publisher</h3><p>INSEE (permanent facilities database) · <a href="https://www.insee.fr/fr/statistiques/8217525" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (permanent facilities database)</span></p>
@@ -724,7 +724,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Where each commune’s employed residents work, and how they get there.</p>
         <h3>What it holds</h3><p>commune of residence, place of work, way to work, number of workers</p>
-        <p class="small muted">Data tables: <code>commuting</code></p>
+        <p class="small muted">Data tables: <code>commuting</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         
         <h3>Publisher</h3><p>INSEE (census) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_RP_NAVETTES_PRINC" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (census)</span></p>
@@ -748,7 +748,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>INSEE’s figures for each région and département: population, births, GDP, jobs, companies and creations, employees, wages, standard of living and poverty, tourist nights.</p>
         <h3>What it holds</h3><p>area, indicator, breakdown (sex, age, sector, legal form…), period, value, unit, file date</p>
-        <p class="small muted">Data tables: <code>area_indicators</code></p>
+        <p class="small muted">Data tables: <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>GDP and tourist nights are published per région only. The standard of living is missing for Guadeloupe, Martinique, French Guiana and Mayotte. The latest years are often provisional.</p>
         <h3>Publisher</h3><p>INSEE · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE</span></p>
@@ -760,7 +760,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Key figures for each région and département: unemployment, salaried jobs, business failures, new cars, pupils, apprentices, research, land use, sports licences, régions’ budgets.</p>
         <h3>What it holds</h3><p>area, indicator, breakdown (sex, age, sector…), period, value, unit, update date</p>
-        <p class="small muted">Data tables: <code>area_indicators</code></p>
+        <p class="small muted">Data tables: <code>area_indicators</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Mayotte is missing for unemployment, salaried jobs and failures. Research is published per région only. Pupils and students are published in thousands.</p>
         <h3>Publisher</h3><p>INSEE, with DEPP, SIES, SDES, Agreste, INJEP, DGCL and Banque de France · <a href="https://www.insee.fr/fr/information/2868055" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE, with DEPP, SIES, SDES, Agreste, INJEP, DGCL and Banque de France</span></p>
@@ -772,7 +772,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>The number of jobs in each commune, where people work.</p>
         <h3>What it holds</h3><p>commune, jobs by sector and status</p>
-        <p class="small muted">Data tables: <code>jobs</code></p>
+        <p class="small muted">Data tables: <code>jobs</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Published per commune; the split by neighbourhood is an estimate made by our products, labelled as such.</p>
         <h3>Publisher</h3><p>INSEE (census) · <a href="https://catalogue-donnees.insee.fr/fr/catalogue/recherche/DS_RP_EMPLOI_LT_PRINC" rel="noopener">catalogue-donnees.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (census)</span></p>
@@ -832,7 +832,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Museums with the &quot;Musée de France&quot; label.</p>
         <h3>What it holds</h3><p>id, name, town, themes, building protection, Mérimée references of the building, position</p>
-        <p class="small muted">Data tables: <code>museums</code></p>
+        <p class="small muted">Data tables: <code>museums</code>, <code>tourism_nearby</code></p>
         <h3>Good to know</h3><p>Labelled museums only; no commune code, placed by position.</p>
         <h3>Publisher</h3><p>French Ministry of Culture, Muséofile · <a href="https://www.data.gouv.fr/datasets/musees-de-france-base-museofile/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: French Ministry of Culture, Muséofile</span></p>
@@ -928,7 +928,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Each neighbourhood’s population in 2017, to measure how it has changed.</p>
         <h3>What it holds</h3><p>population by age</p>
-        <p class="small muted">Data tables: <code>census_population_2017</code></p>
+        <p class="small muted">Data tables: <code>census_population_2017</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>2019 neighbourhoods: some codes have changed since.</p>
         <h3>Publisher</h3><p>INSEE (census) · <a href="https://www.insee.fr/fr/statistiques/4799309" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (census)</span></p>
@@ -952,7 +952,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Every property sale recorded by the tax authority.</p>
         <h3>What it holds</h3><p>date, price, type of property, floor area, rooms, parcel, position</p>
-        <p class="small muted">Data tables: <code>property_sales</code></p>
+        <p class="small muted">Data tables: <code>property_sales</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Alsace-Moselle and Mayotte are not published: missing, never zero.</p>
         <h3>Publisher</h3><p>DGFiP, geolocated by Etalab · <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: DGFiP, geolocated by Etalab</span></p>
@@ -964,7 +964,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Buildings listed or registered as monuments historiques.</p>
         <h3>What it holds</h3><p>reference, name, type, protection and dates, ownership (public or private), century, commune, position</p>
-        <p class="small muted">Data tables: <code>monuments</code></p>
+        <p class="small muted">Data tables: <code>monuments</code>, <code>tourism_nearby</code></p>
         <h3>Good to know</h3><p>The commune is the one at the date of protection; about 5 % of monuments have no position.</p>
         <h3>Publisher</h3><p>French Ministry of Culture, Mérimée database (POP) · <a href="https://www.data.gouv.fr/datasets/immeubles-proteges-au-titre-des-monuments-historiques-2/" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: French Ministry of Culture, Mérimée database (POP)</span></p>
@@ -1048,7 +1048,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Offences recorded by the police and gendarmerie, per commune, département and region.</p>
         <h3>What it holds</h3><p>kind of offence, year, count, rate per 1,000 residents</p>
-        <p class="small muted">Data tables: <code>crime_communes</code>, <code>crime_departements</code>, <code>crime_regions</code></p>
+        <p class="small muted">Data tables: <code>crime_communes</code>, <code>crime_departements</code>, <code>crime_regions</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Below a threshold set by the ministry, a commune’s figures are withheld.</p>
         <h3>Publisher</h3><p>SSMSI (Ministry of the Interior) · <a href="https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales" rel="noopener">www.data.gouv.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: SSMSI (Ministry of the Interior)</span></p>
@@ -1072,7 +1072,7 @@
         <p class="kind"><span class="ts-tag">official</span></p>
         <p>Population and income on a grid of 200 m squares.</p>
         <h3>What it holds</h3><p>residents, households, ages, living standard, poor households, homes</p>
-        <p class="small muted">Data tables: <code>grid_200m</code></p>
+        <p class="small muted">Data tables: <code>grid_200m</code>, <code>area_estimates</code>, <code>area_figures</code>, <code>activity_peers</code></p>
         <h3>Good to know</h3><p>Only inhabited squares are published; INSEE alters some values of the smallest squares for statistical secrecy.</p>
         <h3>Publisher</h3><p>INSEE (Filosofi) · <a href="https://www.insee.fr/fr/statistiques/8735162" rel="noopener">www.insee.fr ↗</a></p>
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE (Filosofi)</span></p>
@@ -1247,7 +1247,7 @@
         <p><a href="../a-propos/">About</a></p>
         <p><a href="../mentions-legales/">Legal notice</a></p>
         <p><a href="../blog/">The blog</a></p>
-        <small class="version-note">v0.2.142 · 4683e4f</small>
+        <small class="version-note">v0.2.159 · 6c571fd</small>
       </div>
     </footer>
   </body>
