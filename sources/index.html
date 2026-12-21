@@ -96,17 +96,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>Nous utilisons <em>67 sources de données publiques</em></h1>
-    <p class="lead">64 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
+    <h1>Nous utilisons <em>68 sources de données publiques</em></h1>
+    <p class="lead">65 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
   </section>
   <section aria-label="Territoire">
     <div class="filters">
       <div class="chips" role="group" aria-label="Territoire"><span class="group-label">Territoire</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">67</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">60</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
       <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="departement">Par département</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
       <label>Produit<select id="f-product"><option value="">Toutes</option><option value="pignon">Pignon</option><option value="search">Recherche</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">67</span> sources affichées</p>
+    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources affichées</p>
     <p class="note" id="none" hidden>Aucune source ne correspond à ces filtres.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="address" data-products="search">
@@ -137,6 +137,10 @@
         <a class="src" href="#ademe-bilan-ges" aria-haspopup="dialog"><span class="src-name">Bilans d’émissions de gaz à effet de serre (Bilans GES)</span>
         <span class="src-by">ADEME</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par fiche (entreprise, annonce, marché)</span></span></a></li>
+<li data-level="country" data-resolution="point" data-products="search">
+        <a class="src" href="#irve" aria-haspopup="dialog"><span class="src-name">Bornes de recharge pour véhicules électriques (base nationale IRVE)</span>
+        <span class="src-by">transport.data.gouv.fr, point d’accès national aux données de mobilité, à partir des fichiers des opérateurs</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Lieu précis</span></span></a></li>
 <li data-level="country" data-resolution="commune" data-products="search">
         <a class="src" href="#insee-tourism-capacity" aria-haspopup="dialog"><span class="src-name">Capacité d’hébergement touristique (INSEE)</span>
         <span class="src-by">INSEE</span>
@@ -466,6 +470,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : ADEME</span></p>
         <h3>Mises à jour</h3><p>Période des données : Bilans publiés sur la plateforme de l’ADEME<br/>Vérifiée chaque semaine<br/>Notre dernière copie : pas encore chargée</p>
         <h3>Territoire et précision</h3><p>France entière · Par fiche (entreprise, annonce, marché)</p>
+      </article>
+<article class="panel-src" id="panel-irve" data-id="irve" hidden>
+        <h2 id="title-irve" tabindex="-1">Bornes de recharge pour véhicules électriques (base nationale IRVE)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les points de recharge ouverts au public, avec leur station, leur adresse et leur position.</p>
+        <h3>Ce qu’elle contient</h3><p>station, adresse, commune, position, puissance, types de prise, paiement, conditions d’accès, horaires, opérateur, enseigne, date de mise en service</p>
+        <p class="small muted">Tables de données : <code>ev_charge_points</code></p>
+        <h3>À savoir</h3><p>Données déclarées par les opérateurs : certaines bornes manquent ou sont en retard, et quelques puissances sont mal saisies. Pas de disponibilité en temps réel. Aucun contact n’est conservé.</p>
+        <h3>Producteur</h3><p>transport.data.gouv.fr, point d’accès national aux données de mobilité, à partir des fichiers des opérateurs · <a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve" rel="noopener">transport.data.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : transport.data.gouv.fr, point d’accès national aux données de mobilité, à partir des fichiers des opérateurs</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Base reconstruite chaque jour ; chaque point porte sa date de mise à jour<br/>Vérifiée chaque mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Lieu précis</p>
       </article>
 <article class="panel-src" id="panel-insee-tourism-capacity" data-id="insee-tourism-capacity" hidden>
         <h2 id="title-insee-tourism-capacity" tabindex="-1">Capacité d’hébergement touristique (INSEE)</h2>
@@ -1247,7 +1263,7 @@
         <p><a href="../a-propos/">À propos</a></p>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.185 · 9e5956e</small>
+        <small class="version-note">v0.2.187 · 235a06b</small>
       </div>
     </footer>
   </body>

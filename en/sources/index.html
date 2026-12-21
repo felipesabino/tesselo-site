@@ -96,17 +96,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>We use <em>67 public data sources</em></h1>
-    <p class="lead">64 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
+    <h1>We use <em>68 public data sources</em></h1>
+    <p class="lead">65 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
   </section>
   <section aria-label="Area">
     <div class="filters">
       <div class="chips" role="group" aria-label="Area"><span class="group-label">Area</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">67</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">60</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
       <label>Detail<select id="f-resolution"><option value="">All</option><option value="country">National figures</option><option value="departement">Per département</option><option value="commune">Per commune</option><option value="iris">Per neighbourhood (about 2,000 residents)</option><option value="grid">200 m squares</option><option value="parcel">Per land parcel</option><option value="address">At the address</option><option value="point">Exact place</option><option value="street">Per street segment</option><option value="record">Per record (company, notice, contract)</option><option value="list">Reference list</option></select></label>
       <label>Product<select id="f-product"><option value="">All</option><option value="pignon">Pignon</option><option value="search">Search</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">67</span> sources shown</p>
+    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources shown</p>
     <p class="note" id="none" hidden>No source matches these filters.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="record" data-products="search">
@@ -313,6 +313,10 @@
         <a class="src" href="#boamp" aria-haspopup="dialog"><span class="src-name">Public calls for tenders (BOAMP)</span>
         <span class="src-by">DILA</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per record (company, notice, contract)</span></span></a></li>
+<li data-level="country" data-resolution="point" data-products="search">
+        <a class="src" href="#irve" aria-haspopup="dialog"><span class="src-name">Public charge points for electric vehicles (national IRVE base)</span>
+        <span class="src-by">transport.data.gouv.fr, the national access point for mobility data, from the operators’ files</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Exact place</span></span></a></li>
 <li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#decp" aria-haspopup="dialog"><span class="src-name">Public contracts awarded (DECP)</span>
         <span class="src-by">Public buyers, consolidated by decp.info</span>
@@ -995,6 +999,18 @@
         <h3>Updates</h3><p>Data period: Notices of the last 13 months, and calls still open<br/>Checked every day<br/>Our last copy: 24 November 2026</p>
         <h3>Area and detail</h3><p>All of France · Per record (company, notice, contract)</p>
       </article>
+<article class="panel-src" id="panel-irve" data-id="irve" hidden>
+        <h2 id="title-irve" tabindex="-1">Public charge points for electric vehicles (national IRVE base)</h2>
+        <p class="kind"><span class="ts-tag">official</span></p>
+        <p>The charge points open to the public, with their station, address and position.</p>
+        <h3>What it holds</h3><p>station, address, commune, position, power, socket types, payment, access conditions, opening hours, operator, network, date in service</p>
+        <p class="small muted">Data tables: <code>ev_charge_points</code></p>
+        <h3>Good to know</h3><p>Data declared by the operators: some points are missing or late, and a few power values are mistyped. No real-time availability. No contact is kept.</p>
+        <h3>Publisher</h3><p>transport.data.gouv.fr, the national access point for mobility data, from the operators’ files · <a href="https://transport.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve" rel="noopener">transport.data.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: transport.data.gouv.fr, the national access point for mobility data, from the operators’ files</span></p>
+        <h3>Updates</h3><p>Data period: Base rebuilt daily; each point carries its update date<br/>Checked every month<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Exact place</p>
+      </article>
 <article class="panel-src" id="panel-decp" data-id="decp" hidden>
         <h2 id="title-decp" tabindex="-1">Public contracts awarded (DECP)</h2>
         <p class="kind"><span class="ts-tag">official</span></p>
@@ -1247,7 +1263,7 @@
         <p><a href="../a-propos/">About</a></p>
         <p><a href="../mentions-legales/">Legal notice</a></p>
         <p><a href="../blog/">The blog</a></p>
-        <small class="version-note">v0.2.185 · 9e5956e</small>
+        <small class="version-note">v0.2.187 · 235a06b</small>
       </div>
     </footer>
   </body>
