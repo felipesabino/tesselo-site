@@ -96,17 +96,17 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>We use <em>68 public data sources</em></h1>
-    <p class="lead">65 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
+    <h1>We use <em>71 public data sources</em></h1>
+    <p class="lead">68 official, 3 community-made (OpenStreetMap, Overture Maps). Every figure in our products comes from one of these sources. Click a source to see what it holds, who publishes it and when we last updated it.</p>
   </section>
   <section aria-label="Area">
     <div class="filters">
       <div class="chips" role="group" aria-label="Area"><span class="group-label">Area</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">All <span class="n">71</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">All of France <span class="n">64</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Region <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">City <span class="n">6</span></button></div>
       <label>Detail<select id="f-resolution"><option value="">All</option><option value="country">National figures</option><option value="departement">Per département</option><option value="commune">Per commune</option><option value="iris">Per neighbourhood (about 2,000 residents)</option><option value="grid">200 m squares</option><option value="parcel">Per land parcel</option><option value="address">At the address</option><option value="point">Exact place</option><option value="street">Per street segment</option><option value="record">Per record (company, notice, contract)</option><option value="list">Reference list</option></select></label>
       <label>Product<select id="f-product"><option value="">All</option><option value="pignon">Pignon</option><option value="search">Search</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources shown</p>
+    <p class="count-line" aria-live="polite"><span id="shown">71</span> sources shown</p>
     <p class="note" id="none" hidden>No source matches these filters.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="record" data-products="search">
@@ -145,6 +145,10 @@
         <a class="src" href="#cadastre-parcels" aria-haspopup="dialog"><span class="src-name">Cadastral parcels</span>
         <span class="src-by">DGFiP (land registry map), prepared by Etalab</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per land parcel</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#insee-aav" aria-haspopup="dialog"><span class="src-name">Catchment areas of cities 2020 (INSEE)</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per commune</span></span></a></li>
 <li data-level="country" data-resolution="iris" data-products="search pignon">
         <a class="src" href="#insee-census-iris" aria-haspopup="dialog"><span class="src-name">Census by neighbourhood</span>
         <span class="src-by">INSEE (population census)</span>
@@ -189,6 +193,10 @@
         <a class="src" href="#basilic" aria-haspopup="dialog"><span class="src-name">Cultural venues (Basilic)</span>
         <span class="src-by">French Ministry of Culture, studies department (DEPS)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Exact place</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#insee-density-grid" aria-haspopup="dialog"><span class="src-name">Density level of each commune (INSEE density grid)</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per commune</span></span></a></li>
 <li data-level="country" data-resolution="address" data-products="search">
         <a class="src" href="#ademe-dpe" aria-haspopup="dialog"><span class="src-name">Energy performance certificates (DPE)</span>
         <span class="src-by">ADEME</span>
@@ -209,6 +217,10 @@
         <a class="src" href="#alimconfiance" aria-haspopup="dialog"><span class="src-name">Food hygiene inspections (Alim’confiance)</span>
         <span class="src-by">Ministry of Agriculture (DGAL)</span>
         <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Exact place</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#frr" aria-haspopup="dialog"><span class="src-name">France Ruralités Revitalisation zone (FRR, FRR+)</span>
+        <span class="src-by">Ministry for territorial planning (DGCL)</span>
+        <span class="src-tags"><span class="ts-tag">All of France</span><span class="ts-tag">Per commune</span></span></a></li>
 <li data-level="country" data-resolution="record" data-products="search">
         <a class="src" href="#egapro" aria-haspopup="dialog"><span class="src-name">Gender equality index (Egapro)</span>
         <span class="src-by">French Ministry of Labour</span>
@@ -495,6 +507,18 @@
         <h3>Updates</h3><p>Data period: Edition of 1 September 2026<br/>Checked every 3 months<br/>Our last copy: not loaded yet</p>
         <h3>Area and detail</h3><p>All of France · Per land parcel</p>
       </article>
+<article class="panel-src" id="panel-insee-aav" data-id="insee-aav" hidden>
+        <h2 id="title-insee-aav" tabindex="-1">Catchment areas of cities 2020 (INSEE)</h2>
+        <p class="kind"><span class="ts-tag">official</span></p>
+        <p>For each commune, the city that draws its workers and its place in that area: centre, pole, commuter belt or outside.</p>
+        <h3>What it holds</h3><p>commune, area and its name, category in the area, size band of the area</p>
+        <p class="small muted">Data tables: <code>commune_catchment_area</code></p>
+        <h3>Good to know</h3><p>Sizes use the 2017 population. Paris, Lyon and Marseille count as one commune each.</p>
+        <h3>Publisher</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/4803954" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE</span></p>
+        <h3>Updates</h3><p>Data period: 2020 zoning, communes on 1 January 2026<br/>Checked every 6 months<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Per commune</p>
+      </article>
 <article class="panel-src" id="panel-insee-census-iris" data-id="insee-census-iris" hidden>
         <h2 id="title-insee-census-iris" tabindex="-1">Census by neighbourhood</h2>
         <p class="kind"><span class="ts-tag">official</span></p>
@@ -627,6 +651,18 @@
         <h3>Updates</h3><p>Data period: File of 18 February 2026<br/>Checked every 3 months<br/>Our last copy: not loaded yet</p>
         <h3>Area and detail</h3><p>All of France · Exact place</p>
       </article>
+<article class="panel-src" id="panel-insee-density-grid" data-id="insee-density-grid" hidden>
+        <h2 id="title-insee-density-grid" tabindex="-1">Density level of each commune (INSEE density grid)</h2>
+        <p class="kind"><span class="ts-tag">official</span></p>
+        <p>The type of each commune, from big urban centre to very scattered rural, in 7 levels.</p>
+        <h3>What it holds</h3><p>commune, density level (7, 4 and 3 levels), population, share of residents in dense, intermediate or rural areas</p>
+        <p class="small muted">Data tables: <code>commune_density</code></p>
+        <h3>Good to know</h3><p>The level comes from the 1 km² squares where residents live, not the commune’s area. Paris, Lyon and Marseille count as one commune each.</p>
+        <h3>Publisher</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/8571524" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: INSEE</span></p>
+        <h3>Updates</h3><p>Data period: 2026 grid: 2023 population, communes on 1 January 2026<br/>Checked every 6 months<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Per commune</p>
+      </article>
 <article class="panel-src" id="panel-ademe-dpe" data-id="ademe-dpe" hidden>
         <h2 id="title-ademe-dpe" tabindex="-1">Energy performance certificates (DPE)</h2>
         <p class="kind"><span class="ts-tag">official</span></p>
@@ -686,6 +722,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: Ministry of Agriculture (DGAL)</span></p>
         <h3>Updates</h3><p>Data period: Inspections of the last 12 months<br/>Checked every week<br/>Our last copy: 24 November 2026</p>
         <h3>Area and detail</h3><p>All of France · Exact place</p>
+      </article>
+<article class="panel-src" id="panel-frr" data-id="frr" hidden>
+        <h2 id="title-frr" tabindex="-1">France Ruralités Revitalisation zone (FRR, FRR+)</h2>
+        <p class="kind"><span class="ts-tag">official</span></p>
+        <p>The communes classed FRR or FRR+, where a business created or taken over may be exempt from profit tax, under conditions.</p>
+        <h3>What it holds</h3><p>commune, status (FRR+, FRR base, partly classed, beneficiary, not classed)</p>
+        <p class="small muted">Data tables: <code>commune_frr</code></p>
+        <h3>Good to know</h3><p>A fact, not advice: the law sets the exemption’s conditions. &quot;Beneficiary&quot;: a commune that left the former ZRR zone and keeps the FRR effects (2025 finance law).</p>
+        <h3>Publisher</h3><p>Ministry for territorial planning (DGCL) · <a href="https://www.collectivites-locales.gouv.fr/cohesion-territoriale/france-ruralites-revitalisation" rel="noopener">www.collectivites-locales.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab): free reuse, crediting the source.</a><br/><span class="small muted">Credit: Ministry for territorial planning (DGCL)</span></p>
+        <h3>Updates</h3><p>Data period: Classification of 10 July 2025<br/>Checked every 3 months<br/>Our last copy: not loaded yet</p>
+        <h3>Area and detail</h3><p>All of France · Per commune</p>
       </article>
 <article class="panel-src" id="panel-egapro" data-id="egapro" hidden>
         <h2 id="title-egapro" tabindex="-1">Gender equality index (Egapro)</h2>
@@ -1263,7 +1311,7 @@
         <p><a href="../a-propos/">About</a></p>
         <p><a href="../mentions-legales/">Legal notice</a></p>
         <p><a href="../blog/">The blog</a></p>
-        <small class="version-note">v0.2.187 · 3e3e760</small>
+        <small class="version-note">v0.2.197 · eb273b2</small>
       </div>
     </footer>
   </body>

@@ -37,7 +37,7 @@
   }
 
   function line(c, w) {
-    const L = 52, R = 14, T = 10, B = 24, H = 220;
+    const L = 52, R = 18, T = 10, B = 24, H = 220; // Leave room for the last centred four-digit year.
     const max = Math.max(1, ...c.series.flatMap((s) => s.values));
     const p = 10 ** Math.floor(Math.log10(max)), top = Math.ceil(max / p) * p;
     const x = (i) => L + (i / (c.x.length - 1)) * (w - L - R), y = (v) => T + (1 - v / top) * (H - T - B);

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electric car registrations shifted in 2025 · Tesselo</title>
+    <meta name="description" content="In 2025, organisations registered 165,965 new electric or hydrogen cars in metropolitan France. Individuals registered 161,129." />
+    <meta property="og:title" content="Electric car registrations shifted in 2025 · Tesselo" />
+    <meta property="og:description" content="In 2025, organisations registered 165,965 new electric or hydrogen cars in metropolitan France. Individuals registered 161,129." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/en/blog/electric-cars-household-share-levels-off/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/voiture-electrique-part-des-menages-plafonne/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/electric-cars-household-share-levels-off/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/voiture-electrique-part-des-menages-plafonne/" />
+    <meta property="og:url" content="https://tesselo.eu/en/blog/electric-cars-household-share-levels-off/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Organisations registered more electric cars than individuals in 2025","description":"In metropolitan France, registrations of new electric and hydrogen cars rose 53% in a year among organisations and fell 12% among individuals.","datePublished":"2026-12-22","inLanguage":"en","url":"https://tesselo.eu/en/blog/electric-cars-household-share-levels-off/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/en/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <script src="../../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../../en/">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../../en/sources/">Our sources</a>
+          <a href="../../../en/blog/">Blog</a>
+          <span class="lang-switch"><a href="../../../blog/voiture-electrique-part-des-menages-plafonne/" hreflang="fr" lang="fr">Français</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">The blog</a> · 22 December 2026 · <span style="white-space: nowrap">By <a href="../../../en/a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Organisations registered more electric cars than individuals in 2025</h1><p class="lead">In metropolitan France, registrations of new electric and hydrogen cars rose 53% in a year among organisations and fell 12% among individuals.</p></header>
+        <h2>TL;DR</h2>
+<ul>
+  <li>In 2025, organisations registered <strong>165,965</strong> new electric or hydrogen cars, compared with <strong>161,129</strong> for individuals.</li>
+  <li>Electric cars still accounted for a larger share of new registrations among individuals (21.5% versus 19.4%).</li>
+  <li>Across all fuel types, 20 communes accounted for 32.7% of new cars registered by organisations.</li>
+</ul>
+
+<h2>How did individuals keep the higher share?</h2>
+<p>In 2024, individuals registered 182,735 new electric cars and organisations registered 108,265. A year later, the order reversed. To see why the shares still point the other way, include petrol, diesel and hybrid cars in the count.</p>
+<p>In 2025, organisations registered 856,560 new passenger cars across all fuel types. Individuals registered 748,891. A smaller share of the larger total was enough for organisations to register more electric cars.</p>
+<p class="note">We use the vehicle user’s status in the <a href="https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers">French statistics service’s registration data</a>. Individuals are natural persons (PP). Organisations are legal entities (PM), including companies and associations. For long-term leases and leases with an option to buy, the user is the lessee. Throughout this article, “electric” includes hydrogen cars because the source groups them together. It excludes plug-in hybrids.</p>
+
+<figure class="chart">
+  <p class="chart-title">Electric share of each group’s new car registrations in metropolitan France</p>
+  <script type="application/json">{"type":"line","x":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"series":[{"name":"Individuals","values":[1,1.3,1.3,1.3,2.1,7.8,13.4,18.9,22.9,22.9,21.5]},{"name":"Organisations","values":[0.8,0.9,1.1,1.6,1.9,5.9,7.1,8.7,11.8,12.1,19.4]}],"unit":" %"}</script>
+  <figcaption class="note">New passenger cars, 2015–2025. For each group, we divide electric and hydrogen registrations by the group’s annual total. Source: SDES, Rsvero, February 2026. Tesselo calculations.</figcaption>
+</figure>
+
+<p>For individuals, the electric share reached 22.9% in both 2023 and 2024, then fell to 21.5% in 2025. For organisations, it rose from 12.1% to 19.4% between 2024 and 2025.</p>
+
+<h2>The national average hid an income divide in 2024</h2>
+<p>Between 2023 and 2024, the electric share among individuals rose by an average of 1.4 percentage points in the lowest-income group of communes. It fell by 2.4 points in the highest-income group.</p>
+
+<figure class="chart">
+  <p class="chart-title">Average change in the electric share among individuals from 2023 to 2024, in percentage points</p>
+  <script type="application/json">{"type":"bars","labels":["Lowest incomes","2nd group","3rd group","4th group","Highest incomes"],"series":[{"name":"Change","values":[1.4,0.3,-0.3,-1.2,-2.4]}],"unit":" pt","signed":true}</script>
+  <figcaption class="note">We include metropolitan communes where individuals registered at least 100 new cars in 2023 and at least one in 2024. We ranked them by income and divided them into five groups differing in size by at most one commune. Each commune carries equal weight. Sources: SDES, Rsvero, February 2026, INSEE, Filosofi 2021 and the 2022 census. Tesselo calculations.</figcaption>
+</figure>
+
+<p>France launched its <a href="https://www.ecologie.gouv.fr/presse/lancement-du-leasing-voitures-electriques-100-euros-mois">social leasing scheme</a> in January 2024 to help lower-income households lease electric cars. It could explain part of the gap. Registration records cannot tell us who used the scheme or how many cars people would have registered without it.</p>
+<p class="note"><strong>How we rank communes.</strong> We average the available neighbourhood medians of disposable income per consumption unit, weighted by household counts. In 238 of the 1,560 communes in the chart (15.3%), no neighbourhood has a usable value. We assign those communes the median across metropolitan communes with data on a logarithmic scale. This estimate places them all in the second and third groups.</p>
+<p class="note"><strong>When we exclude those 238 communes</strong> and rank the remaining 1,322 in five groups, the electric share rises by 1.5 points in the lowest-income group and falls by 2.7 points in the highest. The middle result is less certain. The third group shifts from a decline of 0.3 points to a rise of 0.1 points. These figures describe communes. Drivers’ incomes remain unknown.</p>
+
+<h2>Paris accounts for over one in ten new cars registered by organisations</h2>
+<p>In 2025, Paris alone accounted for 11.2% of new passenger cars registered by organisations in metropolitan France across all fuel types. A company can register a car at its Paris head office and assign it to staff working elsewhere.</p>
+
+<figure class="chart">
+  <p class="chart-title">Share of new registrations in the top 20 communes across all fuel types</p>
+  <script type="application/json">{"type":"bars","labels":["2020","2023","2025"],"series":[{"name":"Organisations","values":[23.9,28.4,32.7]},{"name":"Individuals","values":[7.7,7.1,6.7]}],"unit":" %"}</script>
+  <figcaption class="note">We rank metropolitan communes separately for each year and user group. Paris, Lyon and Marseille each count as one commune. Sources: SDES, Rsvero, February 2026 and IGN, 2026 communes. Tesselo calculations.</figcaption>
+</figure>
+
+<p>For individuals, the top 20 communes accounted for 6.7% of registrations in 2025. If you are assessing demand for charging points in your commune, remember that the registration address cannot tell you where drivers use or charge a car.</p>
+<p class="note">Sources under Licence Ouverte. We count new passenger cars linked to a commune in metropolitan France. SDES includes dealers’ demonstration vehicles.</p>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · official public data</span>
+        <p><a href="../../../en/a-propos/">About</a></p>
+        <p><a href="../../../en/mentions-legales/">Legal notice</a></p>
+        <small class="version-note">v0.2.197 · eb273b2</small>
+      </div>
+    </footer>
+  </body>
+</html>

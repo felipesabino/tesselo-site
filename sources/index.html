@@ -96,23 +96,27 @@
     .small { font-size: 13px; } .note { font-size: 13px; color: var(--muted); }
   </style>
   <section class="hero">
-    <h1>Nous utilisons <em>68 sources de données publiques</em></h1>
-    <p class="lead">65 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
+    <h1>Nous utilisons <em>71 sources de données publiques</em></h1>
+    <p class="lead">68 officielles, 3 collaboratives (OpenStreetMap, Overture Maps). Chaque chiffre de nos produits vient de l’une de ces sources. Cliquez sur une source pour voir ce qu’elle contient, qui la publie et quand nous l’avons mise à jour.</p>
   </section>
   <section aria-label="Territoire">
     <div class="filters">
       <div class="chips" role="group" aria-label="Territoire"><span class="group-label">Territoire</span>
-        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">68</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">61</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
+        <button type="button" class="chip" data-level="" aria-pressed="true">Toutes <span class="n">71</span></button><button type="button" class="chip" data-level="country" aria-pressed="false">France entière <span class="n">64</span></button><button type="button" class="chip" data-level="region" aria-pressed="false">Région <span class="n">1</span></button><button type="button" class="chip" data-level="commune" aria-pressed="false">Ville <span class="n">6</span></button></div>
       <label>Précision<select id="f-resolution"><option value="">Toutes</option><option value="country">Chiffres nationaux</option><option value="departement">Par département</option><option value="commune">Par commune</option><option value="iris">Par quartier (environ 2 000 habitants)</option><option value="grid">Carreaux de 200 m</option><option value="parcel">Par parcelle</option><option value="address">À l’adresse</option><option value="point">Lieu précis</option><option value="street">Par tronçon de rue</option><option value="record">Par fiche (entreprise, annonce, marché)</option><option value="list">Liste de référence</option></select></label>
       <label>Produit<select id="f-product"><option value="">Toutes</option><option value="pignon">Pignon</option><option value="search">Recherche</option></select></label>
     </div>
-    <p class="count-line" aria-live="polite"><span id="shown">68</span> sources affichées</p>
+    <p class="count-line" aria-live="polite"><span id="shown">71</span> sources affichées</p>
     <p class="note" id="none" hidden>Aucune source ne correspond à ces filtres.</p>
     <ul class="src-list" id="sources">
 <li data-level="country" data-resolution="address" data-products="search">
         <a class="src" href="#ban" aria-haspopup="dialog"><span class="src-name">Adresses (Base Adresse Nationale)</span>
         <span class="src-by">IGN, ANCT et Etalab</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">À l’adresse</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#insee-aav" aria-haspopup="dialog"><span class="src-name">Aires d’attraction des villes 2020 (INSEE)</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
 <li data-level="country" data-resolution="record" data-products="search pignon">
         <a class="src" href="#bodacc" aria-haspopup="dialog"><span class="src-name">Annonces légales des entreprises (BODACC)</span>
         <span class="src-by">DILA</span>
@@ -229,6 +233,10 @@
         <a class="src" href="#idfm" aria-haspopup="dialog"><span class="src-name">Gares, stations et fréquentation</span>
         <span class="src-by">Île-de-France Mobilités</span>
         <span class="src-tags"><span class="ts-tag">Région : Île-de-France</span><span class="ts-tag">Lieu précis</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#insee-density-grid" aria-haspopup="dialog"><span class="src-name">Grille communale de densité (INSEE)</span>
+        <span class="src-by">INSEE</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
 <li data-level="commune" data-resolution="record" data-products="pignon">
         <a class="src" href="#pignon-owner-groups" aria-haspopup="dialog"><span class="src-name">Groupes de commerces aux mêmes dirigeants</span>
         <span class="src-by">INSEE et INPI, via l’API Recherche d’entreprises (DINUM)</span>
@@ -377,6 +385,10 @@
         <a class="src" href="#dvf" aria-haspopup="dialog"><span class="src-name">Ventes immobilières (DVF)</span>
         <span class="src-by">DGFiP, géolocalisé par Etalab</span>
         <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par parcelle</span></span></a></li>
+<li data-level="country" data-resolution="commune" data-products="search">
+        <a class="src" href="#frr" aria-haspopup="dialog"><span class="src-name">Zone France Ruralités Revitalisation (FRR, FRR+)</span>
+        <span class="src-by">Ministère chargé de l’aménagement du territoire (DGCL)</span>
+        <span class="src-tags"><span class="ts-tag">France entière</span><span class="ts-tag">Par commune</span></span></a></li>
 <li data-level="country" data-resolution="parcel" data-products="">
         <a class="src" href="#georisques-tri" aria-haspopup="dialog"><span class="src-name">Zones inondables des territoires à risque important d’inondation (TRI 2020)</span>
         <span class="src-by">Ministère de la Transition écologique, Géorisques</span>
@@ -398,6 +410,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : IGN, ANCT et Etalab</span></p>
         <h3>Mises à jour</h3><p>Période des données : Fichier national du jour<br/>Vérifiée chaque mois<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · À l’adresse</p>
+      </article>
+<article class="panel-src" id="panel-insee-aav" data-id="insee-aav" hidden>
+        <h2 id="title-insee-aav" tabindex="-1">Aires d’attraction des villes 2020 (INSEE)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Pour chaque commune, la ville qui attire ses actifs et sa place dans cette aire : centre, pôle, couronne ou hors attraction.</p>
+        <h3>Ce qu’elle contient</h3><p>commune, aire et son nom, catégorie dans l’aire, tranche de taille de l’aire</p>
+        <p class="small muted">Tables de données : <code>commune_catchment_area</code></p>
+        <h3>À savoir</h3><p>Tailles calculées sur la population 2017. Paris, Lyon et Marseille comptent comme une seule commune.</p>
+        <h3>Producteur</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/4803954" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Zonage 2020, communes au 1er janvier 2026<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par commune</p>
       </article>
 <article class="panel-src" id="panel-bodacc" data-id="bodacc" hidden>
         <h2 id="title-bodacc" tabindex="-1">Annonces légales des entreprises (BODACC)</h2>
@@ -746,6 +770,18 @@
         <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Île-de-France Mobilités</span></p>
         <h3>Mises à jour</h3><p>Période des données : Validations des 4 derniers trimestres publiés<br/>Vérifiée tous les 3 mois<br/>Notre dernière copie : 24 novembre 2026</p>
         <h3>Territoire et précision</h3><p>Région : Île-de-France · Lieu précis</p>
+      </article>
+<article class="panel-src" id="panel-insee-density-grid" data-id="insee-density-grid" hidden>
+        <h2 id="title-insee-density-grid" tabindex="-1">Grille communale de densité (INSEE)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Le type de chaque commune, du grand centre urbain au rural à habitat très dispersé, en 7 niveaux.</p>
+        <h3>Ce qu’elle contient</h3><p>commune, niveau de densité (7, 4 et 3 niveaux), population, part des habitants en zone dense, intermédiaire ou rurale</p>
+        <p class="small muted">Tables de données : <code>commune_density</code></p>
+        <h3>À savoir</h3><p>Le niveau vient des carreaux de 1 km² où vivent les habitants, pas de la surface de la commune. Paris, Lyon et Marseille comptent comme une seule commune.</p>
+        <h3>Producteur</h3><p>INSEE · <a href="https://www.insee.fr/fr/information/8571524" rel="noopener">www.insee.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : INSEE</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Grille 2026 : population 2023, communes au 1er janvier 2026<br/>Vérifiée tous les 6 mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par commune</p>
       </article>
 <article class="panel-src" id="panel-pignon-owner-groups" data-id="pignon-owner-groups" hidden>
         <h2 id="title-pignon-owner-groups" tabindex="-1">Groupes de commerces aux mêmes dirigeants</h2>
@@ -1191,6 +1227,18 @@
         <h3>Mises à jour</h3><p>Période des données : Ventes des 5 dernières années<br/>Vérifiée tous les 3 mois<br/>Notre dernière copie : 23 novembre 2026</p>
         <h3>Territoire et précision</h3><p>France entière · Par parcelle</p>
       </article>
+<article class="panel-src" id="panel-frr" data-id="frr" hidden>
+        <h2 id="title-frr" tabindex="-1">Zone France Ruralités Revitalisation (FRR, FRR+)</h2>
+        <p class="kind"><span class="ts-tag">officielle</span></p>
+        <p>Les communes classées en zone FRR ou FRR+, où une entreprise créée ou reprise peut être exonérée d’impôt sur les bénéfices sous conditions.</p>
+        <h3>Ce qu’elle contient</h3><p>commune, classement (FRR+, FRR socle, classée partiellement, bénéficiaire, non classée)</p>
+        <p class="small muted">Tables de données : <code>commune_frr</code></p>
+        <h3>À savoir</h3><p>Un fait, pas un conseil : les conditions de l’exonération sont fixées par la loi. « Bénéficiaire » : commune sortie de l’ancien zonage ZRR qui garde les effets du FRR (loi de finances 2025).</p>
+        <h3>Producteur</h3><p>Ministère chargé de l’aménagement du territoire (DGCL) · <a href="https://www.collectivites-locales.gouv.fr/cohesion-territoriale/france-ruralites-revitalisation" rel="noopener">www.collectivites-locales.gouv.fr ↗</a></p>
+        <h3>Licence</h3><p><a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0 (Etalab) : réutilisation libre, en citant la source.</a><br/><span class="small muted">Crédit : Ministère chargé de l’aménagement du territoire (DGCL)</span></p>
+        <h3>Mises à jour</h3><p>Période des données : Classement au 10 juillet 2025<br/>Vérifiée tous les 3 mois<br/>Notre dernière copie : pas encore chargée</p>
+        <h3>Territoire et précision</h3><p>France entière · Par commune</p>
+      </article>
 <article class="panel-src" id="panel-georisques-tri" data-id="georisques-tri" hidden>
         <h2 id="title-georisques-tri" tabindex="-1">Zones inondables des territoires à risque important d’inondation (TRI 2020)</h2>
         <p class="kind"><span class="ts-tag">officielle</span></p>
@@ -1263,7 +1311,7 @@
         <p><a href="../a-propos/">À propos</a></p>
         <p><a href="../mentions-legales/">Mentions légales</a></p>
         <p><a href="../blog/">Le blog</a></p>
-        <small class="version-note">v0.2.187 · 3e3e760</small>
+        <small class="version-note">v0.2.197 · eb273b2</small>
       </div>
     </footer>
   </body>
