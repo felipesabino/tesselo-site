@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voiture électrique : prévoir la part par commune · Tesselo</title>
+    <meta name="description" content="Sur 2 779 prévisions pour 2025, prolonger la tendance donne une erreur moyenne de 8,6 points. Garder la dernière part connue ramène l’erreur à 4,1 points." />
+    <meta property="og:title" content="Voiture électrique : prévoir la part par commune · Tesselo" />
+    <meta property="og:description" content="Sur 2 779 prévisions pour 2025, prolonger la tendance donne une erreur moyenne de 8,6 points. Garder la dernière part connue ramène l’erreur à 4,1 points." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/blog/prevoir-voiture-electrique-commune/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/prevoir-voiture-electrique-commune/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/forecasting-electric-cars-by-commune/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/prevoir-voiture-electrique-commune/" />
+    <meta property="og:url" content="https://tesselo.eu/blog/prevoir-voiture-electrique-commune/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Peut-on prévoir la progression de la voiture électrique dans sa commune ?","description":"Pour prévoir la part de l’électrique en 2025, fallait-il prolonger la hausse ou repartir du dernier chiffre connu ? Nous avons testé les deux approches dans 1 500 communes.","datePublished":"2026-12-26","inLanguage":"fr","url":"https://tesselo.eu/blog/prevoir-voiture-electrique-commune/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/forecasting-electric-cars-by-commune/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 26 décembre 2026 · <span style="white-space: nowrap">Par <a href="../../a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Peut-on prévoir la progression de la voiture électrique dans sa commune ?</h1><p class="lead">Pour prévoir la part de l’électrique en 2025, fallait-il prolonger la hausse ou repartir du dernier chiffre connu ? Nous avons testé les deux approches dans 1 500 communes.</p></header>
+        <h2>En bref</h2>
+<ul>
+  <li>Pour 2025, reprendre la dernière part connue donne une erreur moyenne de <strong>4,1 points</strong>. Prolonger la tendance sur trois ans donne <strong>8,6 points</strong>.</li>
+  <li>Un modèle expérimental qui maintient la moyenne générale à son dernier niveau fait mieux avec <strong>3,5 points</strong> d’erreur.</li>
+  <li>Nous avons reconstitué les prévisions après coup, avec des données révisées. Le test porte sur une seule année cible.</li>
+</ul>
+
+<h2>Que se passe-t-il quand la hausse s’arrête ?</h2>
+<p>En France métropolitaine, l’électrique représentait 22,9 % des voitures neuves immatriculées par les particuliers en 2023. La part est restée à 22,9 % en 2024, puis elle est descendue à 21,5 % en 2025. La tendance des années précédentes restait-elle utile pour prévoir le résultat de chaque commune ?</p>
+<p>Nous avons pris chaque commune à deux dates de départ possibles, 2023 et 2024. Pour chaque départ, nous avons utilisé les séries d’immatriculations jusqu’à cette année pour prévoir la part de 2025. Le premier exercice porte donc sur deux ans et le second sur un an.</p>
+<p>Nous retenons les communes de France métropolitaine hors Occitanie où les particuliers ont immatriculé au moins 100 voitures neuves l’année de départ et au moins une en 2025. Nous avons réservé l’Occitanie à un test géographique distinct. Certaines communes ne franchissent le seuil qu’une fois. Au total, les cinq méthodes passent le même test sur <strong>2 779 prévisions par méthode dans 1 500 communes</strong>.</p>
+
+<h2>Que vaut une erreur de quatre points ?</h2>
+<p>Si vous prévoyez 24 % et que la part observée atteint 20 %, l’écart est de quatre points de pourcentage. Une prévision de 16 % donne le même écart. Nous faisons la moyenne de ces écarts sans tenir compte de leur signe. Chaque prévision a le même poids.</p>
+
+<figure class="chart">
+  <p class="chart-title">Erreur absolue moyenne sur la part de l’électrique en 2025, en points de pourcentage</p>
+  <script type="application/json">{"type":"bars","labels":["Modèle à moyenne fixe","Part lissée","Dernière part","Modèle initial","Tendance sur trois ans"],"series":[{"name":"Erreur absolue moyenne","values":[3.5,3.8,4.1,7.1,8.6]}],"unit":" pt"}</script>
+  <figcaption class="note">Plus la barre est courte, plus la prévision est proche du résultat en moyenne. Les particuliers sont les personnes physiques (PP) du fichier du SDES. La part rapporte les voitures électriques et à hydrogène aux voitures particulières neuves de ce groupe, toutes motorisations confondues. Sources : SDES, immatriculations et parc, INSEE, IGN et DGFiP. Calculs et estimations Tesselo.</figcaption>
+</figure>
+
+<h2>Ce que change le choix de la moyenne</h2>
+<p>Notre modèle initial combine l’historique local, les immatriculations d’occasion, le parc automobile et des données sur la population, les déplacements et le logement. Son erreur absolue moyenne atteint 7,1 points. La tendance sur trois ans prolonge la pente des trois dernières observations et fait encore moins bien.</p>
+<p>Deux calculs simples font mieux. Le premier reconduit la dernière part connue. Le second la rapproche de celle du département, surtout quand la commune compte peu d’immatriculations. Cette part lissée réduit l’erreur moyenne à 3,8 points.</p>
+<p>Nous avons ensuite essayé une variante exploratoire. Elle conserve le classement des communes du modèle initial et ajuste les parts pour retrouver la moyenne de départ, pondérée par les immatriculations de cette année-là. Avec 3,5 points d’erreur, elle obtient le meilleur résultat des cinq méthodes. Ce choix favorise les années où la moyenne évolue peu. Une reprise de la hausse pourrait changer le classement.</p>
+
+<h2>Les limites de la reconstitution</h2>
+<p>Nous avons utilisé les éditions de 2026, qui intègrent des révisions. Certaines données, notamment le parc au 1er janvier suivant l’année de départ, ont paru plusieurs mois après cette date. Une personne qui préparait une prévision fin 2023 ou fin 2024 ne disposait donc pas de toutes ces informations.</p>
+<p>Pour votre commune, la dernière part connue fournit un point de comparaison simple. Ce test laisse deux questions ouvertes. La variante expérimentale gardera-t-elle son avantage une autre année ? Et comment évoluera la part dans les petites communes exclues du test ?</p>
+<p class="note">Sources sous Licence Ouverte : SDES, Rsvero, <a href="https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers">immatriculations</a> (février 2026) et <a href="https://www.data.gouv.fr/datasets/parc-de-vehicules-routiers">parc</a> (juin 2026), INSEE, Filosofi 2021, recensement 2022 et déplacements 2023, IGN, communes 2026, DGFiP, ventes immobilières 2022. Traitements Tesselo.</p>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../a-propos/">À propos</a></p>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.201 · 55d8785</small>
+      </div>
+    </footer>
+  </body>
+</html>
