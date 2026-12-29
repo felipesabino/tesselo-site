@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Population des communes depuis 1968 : le jeu · Tesselo</title>
+    <meta name="description" content="L’une a presque doublé, l’autre a perdu un tiers de ses habitants. Devinez laquelle, puis cherchez une commune que vous connaissez." />
+    <meta property="og:title" content="Population des communes depuis 1968 : le jeu · Tesselo" />
+    <meta property="og:description" content="L’une a presque doublé, l’autre a perdu un tiers de ses habitants. Devinez laquelle, puis cherchez une commune que vous connaissez." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/small-communes-population-since-1968/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <meta property="og:url" content="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Presque jumelles en 1968 : laquelle de ces deux communes a grandi ?","description":"L’une a presque doublé, l’autre a perdu un tiers de ses habitants. Devinez laquelle, puis cherchez une commune que vous connaissez.","datePublished":"2026-12-29","inLanguage":"fr","url":"https://tesselo.eu/blog/population-petites-communes-depuis-1968/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../assets/alike-1968.css" />
+    <script src="../../assets/alike-1968.js" defer></script>
+    <script src="../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../sources/">Nos sources</a>
+          <a href="../../blog/">Blog</a>
+          <span class="lang-switch"><a href="../../en/blog/small-communes-population-since-1968/" hreflang="en" lang="en">English</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">Le blog</a> · 29 décembre 2026 · <span style="white-space: nowrap">Par <a href="../../a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Presque jumelles en 1968 : laquelle de ces deux communes a grandi ?</h1><p class="lead">L’une a presque doublé, l’autre a perdu un tiers de ses habitants. Devinez laquelle, puis cherchez une commune que vous connaissez.</p></header>
+        <p>Voici deux communes françaises en 1968, sans leur nom. Elles ont le même nombre d’habitants, à une personne près. Leurs habitants ont à peu près les mêmes âges et les mêmes métiers. L’une va presque doubler. L’autre va perdre un tiers de sa population.</p>
+<p>Chacune est le point noir au centre de sa carte. Chaque rond est une commune voisine, d’autant plus grand qu’elle est peuplée. Laquelle choisissez-vous ?</p>
+
+<figure class="al" data-view="game" data-src="../../assets/data/alike-1968.json">
+  <p class="al-wait note">Chargement des cartes…</p>
+  <figcaption class="note">Le cercle est à 15 kilomètres. Les voisins étrangers ne sont pas dessinés : un vide au bord d’une carte peut être la mer ou un autre pays. Entre deux recensements, l’animation suit une ligne droite. Source : INSEE, recensements 1968–2023 (Licence Ouverte 2.0). Calculs Tesselo.</figcaption>
+</figure>
+
+<p>Essayez quelques paires. Une règle toute simple donne presque toujours la bonne réponse : <strong>ne regardez pas la commune, regardez autour.</strong></p>
+<p>Nous avons formé 469 paires de ce genre, chacune avec une petite commune très entourée et une autre, isolée, qui lui ressemblait le plus. La ressemblance est souvent moins parfaite que dans la première. Dans 90 % des cas, c’est la commune entourée qui a le plus grandi.</p>
+
+<h2>Après 1999, l’une a grandi pendant qu’on la quittait, l’autre s’est vidée pendant qu’on y venait</h2>
+<p>La première paire était Montluel, près de Lyon, et Riom-ès-Montagnes, dans le Cantal. En 55 ans, la population du cercle de Montluel est passée de 119 000 à 314 000 personnes. Celle du cercle de Riom, de 20 000 à 10 000. On imagine la suite : les gens s’installent dans la première et quittent la seconde. C’est bien ce qui se passe d’abord. Mais entre 1999 et 2023, c’est l’inverse.</p>
+
+<figure class="chart">
+  <p class="chart-title">Habitants gagnés ou perdus entre 1999 et 2023</p>
+  <script type="application/json">{"type": "bars", "labels": ["Montluel", "Riom-ès-Montagnes"], "series": [{"name": "Naissances moins décès", "values": [1225, -809]}, {"name": "Arrivées moins départs", "values": [-784, 372]}]}</script>
+  <figcaption class="note">« Arrivées moins départs » est ce qui reste une fois retirés les naissances et les décès. Ce reste contient aussi les erreurs du recensement, dont la méthode a changé entre 1999 et 2007 ; depuis 2007 seulement, les signes sont les mêmes. Source : INSEE, recensement et état civil (Licence Ouverte 2.0). Calculs Tesselo.</figcaption>
+</figure>
+
+<p>À Montluel, plus de gens sont partis qu’il n’en est arrivé, mais les naissances ont plus que compensé. À Riom-ès-Montagnes, plus de gens sont arrivés qu’il n’en est parti, et cela n’a pas suffi à compenser les décès.</p>
+<p>L’explication est peut-être une affaire de générations. Avant 1982, Montluel avait gagné près de mille habitants par les arrivées. S’il s’agissait de jeunes ménages, leurs enfants, puis leurs petits-enfants, ont pu porter la commune longtemps après. Nos données ne disent pas qui est arrivé.</p>
+<p>Cet élan ne dure pas toujours. Depuis 2012, les naissances ne suffisent plus à Montluel : la commune est passée de 7 112 à 6 895 habitants.</p>
+
+<h2>Six communes sur dix reculent, puis le bleu gagne</h2>
+<p>Voici maintenant toutes les communes à la fois. En 1975, six sur dix ont moins d’habitants que sept ans plus tôt. Faites avancer les années : le bleu s’étend autour des villes, jusqu’en 2012. Beaucoup de grandes villes, elles, passent au rouge. La carte laisse en gris les écarts de moins de 5 %.</p>
+
+<figure class="al" data-view="france" data-src="../../assets/data/alike-1968.json">
+  <p class="al-wait note">Chargement de la carte…</p>
+  <figcaption class="note">Un point par commune de France métropolitaine, de même taille pour un village et pour une grande ville : la carte compte des communes, pas des personnes. Limites actuelles des communes. Source : INSEE, recensements 1968–2023 (Licence Ouverte 2.0). Calculs Tesselo.</figcaption>
+</figure>
+
+<p>Le déclin n’était pas toujours définitif. Une commune sur cinq était, en 1982, sous son niveau de 1968, et l’a dépassé depuis. Mais il y a la distance : à moins de 10 kilomètres d’une ville de 50 000 habitants, une commune sur deux a au moins doublé. À plus de 50 kilomètres, une sur dix.</p>
+
+<h2>Et la vôtre ?</h2>
+<p>Cherchez une commune que vous connaissez. Si elle avait au moins 2 000 habitants en 1968, vous verrez aussi, sauf en Corse où des données manquent, celle qui lui ressemblait le plus parmi les communes de taille proche, et ce qu’elle est devenue.</p>
+<p>Ou commencez par celles qui font mentir la règle. Saint-Jean-Cap-Ferrat est entourée de monde et a perdu un tiers de ses habitants. Capbreton en avait peu autour d’elle et a plus que doublé. Onet-le-Château semble loin de toute grande ville : regardez plutôt Rodez, juste à côté.</p>
+
+<figure class="al" data-view="yours" data-src="../../assets/data/alike-1968.json" data-picks="Saint-Jean-Cap-Ferrat,06|Capbreton,40|Onet-le-Château,12|Port-Louis,56">
+  <p class="al-wait note">Chargement des cartes…</p>
+  <figcaption class="note">Votre recherche reste dans votre navigateur. Source : INSEE, recensements 1968–2023 (Licence Ouverte 2.0). Calculs Tesselo.</figcaption>
+</figure>
+
+<h2>Les voisins ne décident pas de tout</h2>
+<p>Les alentours aident à prévoir, mais ils n’expliquent pas. Pour les communes d’au moins 2 000 habitants, la taille, les logements, les métiers et les âges de 1968 permettent de prévoir 18 % des écarts d’évolution. En ajoutant le lieu, on arrive à 43 %. Plus de la moitié reste donc sans réponse.</p>
+<p>Et nous ne savons pas pourquoi le lieu compte dans cette prévision. Nous n’avons mesuré ni les emplois, ni les trains, ni les terrains à bâtir. Nous n’avons pas non plus mesuré si l’on vit mieux dans une commune qui grandit : ces chiffres comptent des habitants, rien d’autre.</p>
+
+<details>
+  <summary>Comment nous avons compté</summary>
+  <ul class="note">
+    <li><strong>Les paires.</strong> D’un côté, les 469 communes de 2 000 à 5 000 habitants en 1968 qui étaient à moins de 20 km d’une commune d’au moins 50 000 habitants et avaient au moins 100 000 personnes dans un rayon de 15 km. De l’autre, pour chacune, la plus semblable parmi celles entourées de moins de 25 000 personnes. Une même commune peut servir plusieurs fois : 127 suffisent.</li>
+    <li><strong>« Semblable ».</strong> Taille, parts de logements vacants et de résidences secondaires, d’ouvriers et de cadres, de moins de 15 ans et de 65 ans ou plus, autant que possible. Dans la recherche, nous ne comparons que des communes de même taille à 25 % près ; Paris, Lyon et Marseille n’ont donc pas d’équivalent.</li>
+    <li><strong>Les frontières.</strong> Nos distances et nos comptes s’arrêtent à la France : Genève, Bâle ou Luxembourg n’y figurent pas. Sans les communes à moins de 30 km d’une ville étrangère, le résultat des paires passe de 90 % à 94 %.</li>
+    <li><strong>La prévision.</strong> Pour chacune des 3 283 communes d’au moins 2 000 habitants en 1968 dont les données sont complètes, nous avons regardé si l’évolution des dix plus semblables annonçait la sienne. Sans le lieu, on prévoit 18 % des écarts. Avec lui, 43 %.</li>
+  </ul>
+</details>
+<p class="note">Sources sous Licence Ouverte 2.0 : INSEE, <a href="https://www.insee.fr/fr/statistiques/9003931">séries historiques du recensement 1968–2023</a>, <a href="https://www.insee.fr/fr/statistiques/1893185">métiers et diplômes des actifs de 25 à 54 ans</a>, <a href="https://www.insee.fr/fr/statistiques/1893204">population par sexe et âge</a> ; positions des communes d’après le répertoire SIRENE. Calculs Tesselo, décembre 2026.</p>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · données publiques officielles</span>
+        <p><a href="../../a-propos/">À propos</a></p>
+        <p><a href="../../mentions-legales/">Mentions légales</a></p>
+        <small class="version-note">v0.2.218 · 0b4aa0b</small>
+      </div>
+    </footer>
+  </body>
+</html>

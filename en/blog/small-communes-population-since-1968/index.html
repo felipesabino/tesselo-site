@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>French communes since 1968: guess which grew · Tesselo</title>
+    <meta name="description" content="One almost doubled, the other lost a third of its residents. Guess which, then look up a commune you know." />
+    <meta property="og:title" content="French communes since 1968: guess which grew · Tesselo" />
+    <meta property="og:description" content="One almost doubled, the other lost a third of its residents. Guess which, then look up a commune you know." />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://tesselo.eu/en/blog/small-communes-population-since-1968/" />
+    <link rel="alternate" hreflang="fr" href="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <link rel="alternate" hreflang="en" href="https://tesselo.eu/en/blog/small-communes-population-since-1968/" />
+    <link rel="alternate" hreflang="x-default" href="https://tesselo.eu/blog/population-petites-communes-depuis-1968/" />
+    <meta property="og:url" content="https://tesselo.eu/en/blog/small-communes-population-since-1968/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Almost twins in 1968: which of these two communes grew?","description":"One almost doubled, the other lost a third of its residents. Guess which, then look up a commune you know.","datePublished":"2026-12-29","inLanguage":"en","url":"https://tesselo.eu/en/blog/small-communes-population-since-1968/","author":{"@type":"Person","name":"Felipe Sabino","url":"https://tesselo.eu/en/a-propos/"},"publisher":{"@type":"Organization","name":"Tesselo","url":"https://tesselo.eu/"}}</script>
+    <link rel="stylesheet" href="../../../assets/fonts.css" />
+    <link rel="stylesheet" href="../../../assets/theme.css" />
+    <style>
+      /* Blog pages (src/blog/): the hub's header and footer, the posts' charts and maps (moved from Pignon's site). */
+      :root { --gold: #c8a24a; --indep: #1c3d5a; --display: var(--font); }
+      .post { max-width: 720px; margin: 0 auto; padding: 48px 0 72px; font-size: 16px; line-height: 1.65; }
+      .post p { margin: 0 0 1em; }
+      .post p, .post li { max-width: 68ch; } /* a readable measure; charts, maps and tables keep the full 720 px */
+      .post .lead, .post figcaption { max-width: 60ch; } /* larger or smaller type, about the same line length */
+      .post .postmap figcaption, .post .shots figcaption, .post .timelapse figcaption { max-width: none; } /* full-width figures keep a full-width caption */
+      .post .lead { font-size: 18px; color: var(--muted); }
+      .post .note { font-size: 13px; color: var(--muted); }
+      .post-head { margin-bottom: 32px; }
+      .post-head h1 { font-size: clamp(28px, 4.2vw, 40px); margin-bottom: 14px; }
+      .post-head .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+      .post-head .eyebrow a { color: inherit; }
+      .post h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 1.8em 0 0.6em; }
+      .post li { margin-bottom: 0.5em; }
+      .post table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 15px; }
+      .post th, .post td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+      .post th:first-child, .post td:first-child { text-align: left; }
+      .post thead th { font-weight: 600; color: var(--muted); }
+      .post .table-scroll { overflow-x: auto; }
+      .post-cta { margin-top: 48px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .post-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .post-cta .ts-btn { font-size: 15px; padding: 10px 18px; }
+      .post-list { list-style: none; padding: 0; margin: 0; }
+      .post-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+      .post-list a { text-decoration: none; }
+      .post-list h2 { font-size: 22px; margin: 0 0 0.2em; color: var(--accent); }
+      .post-list p { margin: 0 0 0.4em; }
+
+      /* Charts (assets/charts.js) */
+      .chart { margin: 28px 0; padding: 18px 18px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .chart-title { font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; font-size: 13px; }
+      .chart-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; }
+      .chart svg { display: block; width: 100%; }
+      .chart text { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+      .chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .chart circle { stroke: var(--surface); stroke-width: 2; }
+      .chart-axis { stroke: var(--muted); }
+      .chart-grid { stroke: var(--line); }
+      .chart-band { fill: var(--gold); opacity: 0.16; }
+      .chart figcaption { margin: 10px 0 0; }
+
+      /* Maps (assets/postmap.js) */
+      .postmap { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+      .postmap .chart-title { margin-bottom: 10px; }
+      .map-off { display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--muted); font-size: 14px; text-align: center; height: auto !important; min-height: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+      .pm-map { height: clamp(320px, 62vw, 600px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+      .pm-legend { list-style: none; padding: 0; margin: 10px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+      .pm-legend li { margin: 0; }
+      .pm-legend i { display: inline-block; box-sizing: border-box; width: 24px; border-top: 4px solid; vertical-align: middle; margin-right: 7px; }
+      .pm-legend i.pm-dash { border-top-style: dashed; }
+      .pm-legend i.pm-dot, .pm-legend i.pm-ring { width: 13px; height: 13px; border-radius: 50%; border: 0; background: currentColor; }
+      .pm-legend i.pm-ring { background: #fff; border: 3px solid; }
+      .pm-legend i.pm-sq { border-radius: 2px; }
+      .postmap figcaption { margin: 0; }
+      .pm-popup .maplibregl-popup-content { font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; }
+      .pm-popup span { color: var(--muted); }
+
+      /* App screenshots: <figure class="shots"> with one or more <picture> (desktop image, phone image below 640 px) */
+      .shots { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; gap: 14px; }
+      .shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+      @media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; gap: 8px; } .shots figcaption { grid-column: 1 / -1; } }
+      .shots figcaption { margin: 0; }
+
+      /* Time-lapse map (assets/timelapse.js), wider than the text column on large screens */
+      .timelapse { margin: 32px 0; width: min(1100px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+      .tl-map { position: relative; height: min(620px, 70vh); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+      .tl-base, .tl-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tl-map canvas { pointer-events: none; }
+      .tl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; }
+      .tl-date { font: 600 28px/1.1 var(--display); color: var(--accent); margin: 0; }
+      .tl-date::first-letter { text-transform: uppercase; }
+      .tl-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+      .tl-panel dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .tl-panel dt::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--indep); }
+      .tl-panel dt.tl-in::before { background: var(--accent); }
+      .tl-panel dt.tl-out::before { background: #b3261e; }
+      .tl-panel select { width: 100%; font: inherit; font-size: 14px; padding: 9px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+      .tl-row { display: flex; gap: 10px; align-items: center; }
+      .tl-row .ts-btn { min-width: 92px; justify-content: center; }
+      .tl-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+      .tl-chart { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; }
+      .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 6px; font-size: 14px; }
+      .tl-legend i { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: 2px solid var(--accent); }
+      .tl-legend i.tl-dash { border-top: 2px dashed #b3261e; }
+      .tl-legend b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tl-chart svg { display: block; width: 100%; height: 170px; cursor: pointer; touch-action: pan-y; }
+      .tl-chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .tl-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke: var(--accent); }
+      .tl-chart .tl-line-out { stroke: #b3261e; stroke-dasharray: 5 3; } /* dashed: not told apart by colour alone */
+      .tl-covid { fill: var(--gold); opacity: 0.16; }
+      .tl-grid { stroke: var(--line); }
+      .tl-cursor { stroke: var(--ink); stroke-width: 1.5; }
+      .timelapse figcaption { grid-column: 1 / -1; margin: 0; }
+      @media (max-width: 900px) {
+        .timelapse { grid-template-columns: 1fr; }
+        .tl-map { height: 62vh; }
+        .post { padding-top: 32px; }
+      }
+    </style>
+    <link rel="stylesheet" href="../../../assets/alike-1968.css" />
+    <script src="../../../assets/alike-1968.js" defer></script>
+    <script src="../../../assets/charts.js" defer></script>
+  </head>
+  <body>
+    <header class="ts-header">
+      <div class="wrap">
+        <a class="ts-brand" href="../../../en/">
+          <svg class="ts-mark" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="9.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--accent)" />
+            <rect x="18.5" y="0.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="0.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="9.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="0.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+            <rect x="9.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" />
+            <rect x="18.5" y="18.5" width="7" height="7" rx="1.8" fill="var(--ink)" opacity="0.12" />
+          </svg>
+          Tesselo
+        </a>
+        <nav>
+          <a href="../../../en/sources/">Our sources</a>
+          <a href="../../../en/blog/">Blog</a>
+          <span class="lang-switch"><a href="../../../blog/population-petites-communes-depuis-1968/" hreflang="fr" lang="fr">Français</a></span>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="post">
+        <header class="post-head"><p class="eyebrow"><a href="../">The blog</a> · 29 December 2026 · <span style="white-space: nowrap">By <a href="../../../en/a-propos/" rel="author">Felipe Sabino</a></span></p><h1>Almost twins in 1968: which of these two communes grew?</h1><p class="lead">One almost doubled, the other lost a third of its residents. Guess which, then look up a commune you know.</p></header>
+        <p>Here are two French communes in 1968, without their names. They have the same number of residents, give or take one person. Those residents are of about the same ages and do about the same jobs. One commune will almost double. The other will lose a third of its people.</p>
+<p>Each is the black dot at the centre of its map. Every disc is a neighbouring commune, larger when more people live there. Which one do you choose?</p>
+
+<figure class="al" data-view="game" data-src="../../../assets/data/alike-1968.json">
+  <p class="al-wait note">Loading the maps…</p>
+  <figcaption class="note">The circle is at 15 kilometres. Neighbours abroad are not drawn: a gap at the edge of a map can be the sea or another country. Between two censuses, the animation follows a straight line. Source: INSEE, censuses 1968–2023 (Licence Ouverte 2.0). Calculations: Tesselo.</figcaption>
+</figure>
+
+<p>Try a few pairs. One very simple rule is almost always right: <strong>do not look at the commune, look around it.</strong></p>
+<p>We made 469 pairs like this, each with a small commune that had many people around it and an isolated one that was most like it. The match is often less close than in the first. In 90% of them, the commune with more people around grew more.</p>
+
+<h2>After 1999, one grew while people were leaving, the other shrank while people were coming</h2>
+<p>The first pair was Montluel, near Lyon, and Riom-ès-Montagnes, in the Cantal. In 55 years, the population of Montluel’s circle went from 119,000 to 314,000 people. That of Riom’s circle went from 20,000 to 10,000. It is easy to imagine what followed: people move to the first and leave the second. At first, that is what happened. But between 1999 and 2023, it was the other way round.</p>
+
+<figure class="chart">
+  <p class="chart-title">Residents gained or lost between 1999 and 2023</p>
+  <script type="application/json">{"type": "bars", "labels": ["Montluel", "Riom-ès-Montagnes"], "series": [{"name": "Births minus deaths", "values": [1225, -809]}, {"name": "Arrivals minus departures", "values": [-784, 372]}]}</script>
+  <figcaption class="note">“Arrivals minus departures” is what remains after births and deaths. It also holds errors in the census, whose method changed between 1999 and 2007; counting only from 2007, the signs are the same. Source: INSEE, census and civil registers (Licence Ouverte 2.0). Calculations: Tesselo.</figcaption>
+</figure>
+
+<p>In Montluel, more people left than arrived, but births more than made up for it. In Riom-ès-Montagnes, more people arrived than left, and that was not enough to make up for the deaths.</p>
+<p>The explanation may be a matter of generations. Before 1982, Montluel had gained almost a thousand residents through arrivals. If they were young households, their children and then their grandchildren may have carried the commune long afterwards. Our data does not say who arrived.</p>
+<p>That momentum does not always last. Since 2012, births have no longer been enough in Montluel: the commune went from 7,112 to 6,895 residents.</p>
+
+<h2>Six communes in ten decline, then the blue spreads</h2>
+<p>Now every commune at once. In 1975, six in ten have fewer residents than seven years earlier. Move the years forward: the blue spreads around the cities, until 2012. Many large cities themselves turn red. The map leaves changes under 5% in grey.</p>
+
+<figure class="al" data-view="france" data-src="../../../assets/data/alike-1968.json">
+  <p class="al-wait note">Loading the map…</p>
+  <figcaption class="note">One dot for each commune of mainland France and Corsica, the same size for a village and a large city: the map counts communes, not people. Today’s commune boundaries. Source: INSEE, censuses 1968–2023 (Licence Ouverte 2.0). Calculations: Tesselo.</figcaption>
+</figure>
+
+<p>Decline was not always final. One commune in five was below its 1968 level in 1982 and has passed it since. But there is distance: within 10 kilometres of a city of 50,000 residents, one commune in two has at least doubled. Beyond 50 kilometres, one in ten.</p>
+
+<h2>And yours?</h2>
+<p>Look for a commune you know. If it had at least 2,000 residents in 1968, you will also see, except in Corsica where data is missing, the one most like it among communes of about the same size, and what became of it.</p>
+<p>Or start with those that break the rule. Saint-Jean-Cap-Ferrat has many people around it and lost a third of its residents. Capbreton had few and has more than doubled. Onet-le-Château seems far from any large city: look instead at Rodez, right beside it.</p>
+
+<figure class="al" data-view="yours" data-src="../../../assets/data/alike-1968.json" data-picks="Saint-Jean-Cap-Ferrat,06|Capbreton,40|Onet-le-Château,12|Port-Louis,56">
+  <p class="al-wait note">Loading the maps…</p>
+  <figcaption class="note">Your search stays in your browser. Source: INSEE, censuses 1968–2023 (Licence Ouverte 2.0). Calculations: Tesselo.</figcaption>
+</figure>
+
+<h2>Neighbours do not decide everything</h2>
+<p>The surroundings help to predict, but they do not explain. For communes of at least 2,000 residents, size, housing, occupations and ages in 1968 predict 18% of the differences in growth. Adding place brings that to 43%. More than half is still unanswered.</p>
+<p>Nor do we know why place helps the prediction. We did not measure jobs, trains or land to build on. We did not measure whether life is better in a commune that grows either: these figures count residents, nothing else.</p>
+
+<details>
+  <summary>How we counted</summary>
+  <ul class="note">
+    <li><strong>The pairs.</strong> On one side, the 469 communes with 2,000 to 5,000 residents in 1968 that were under 20 km from a commune of at least 50,000 residents and had at least 100,000 people within 15 km. On the other, for each, the one most like it among those with fewer than 25,000 people around. A commune can serve more than once: 127 are enough.</li>
+    <li><strong>“Like it”.</strong> As close as possible in size and in the shares of vacant and second homes, of manual workers and of managers and professionals, of people under 15 and of people aged 65 or over. In the search, we only compare communes of the same size to within 25%, so Paris, Lyon and Marseille have no match.</li>
+    <li><strong>Borders.</strong> Our distances and counts stop at France: Geneva, Basel and Luxembourg are not in them. Without the communes within 30 km of a city abroad, the result for the pairs goes from 90% to 94%.</li>
+    <li><strong>The prediction.</strong> For each of the 3,283 communes with at least 2,000 residents in 1968 and complete data, we checked whether the change of the ten most like it announced its own. Without place, that predicts 18% of the differences. With it, 43%.</li>
+  </ul>
+</details>
+<p class="note">Sources under Licence Ouverte 2.0: INSEE, <a href="https://www.insee.fr/fr/statistiques/9003931">historical census series 1968–2023</a>, <a href="https://www.insee.fr/fr/statistiques/1893185">occupations and qualifications of working people aged 25 to 54</a>, <a href="https://www.insee.fr/fr/statistiques/1893204">population by sex and age</a>; commune positions from the SIRENE register. Calculations: Tesselo, December 2026.</p>
+
+      </article>
+    </main>
+    <footer class="ts-footer">
+      <div class="wrap">
+        <span>Tesselo · official public data</span>
+        <p><a href="../../../en/a-propos/">About</a></p>
+        <p><a href="../../../en/mentions-legales/">Legal notice</a></p>
+        <small class="version-note">v0.2.218 · 0b4aa0b</small>
+      </div>
+    </footer>
+  </body>
+</html>
